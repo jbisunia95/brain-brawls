@@ -43,6 +43,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .rowc b{display:block;font-size:17px;line-height:1.2;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rowc small{display:block;color:#6b6b6b;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:"Lilita One";font-size:15px;flex:none;line-height:1}
+.tile svg{width:84%;height:84%;display:block}
+.bigtile svg{width:74%;height:74%;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))}
+.tcard .g svg{width:84px;height:84px;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
 .rib{position:absolute;top:9px;right:-30px;transform:rotate(45deg);background:var(--gold);color:var(--ink);font-size:10px;font-weight:900;padding:2px 32px}
 .chev{color:#b5b5b5;flex:none;width:20px;height:20px}
 .lvring{position:relative;width:40px;height:40px;flex:none}
@@ -241,8 +244,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .tb{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;font-size:11px;font-weight:900;color:#9b9b9b;min-height:52px;padding:4px 0}
 .tb svg{width:25px;height:25px}
 .tb[aria-current=page]{color:var(--coral)}
-.tb.go .bolt{width:62px;height:62px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;margin-top:-30px;border:4px solid #fff;box-shadow:0 4px 0 var(--coral-d),0 6px 14px rgba(0,0,0,.18)}
-.tb.go .bolt svg{width:30px;height:30px}
+.tb{-webkit-tap-highlight-color:transparent}
+.tb.go{position:relative;justify-content:center;padding:0}
+.tb.go .bolt{width:66px;height:66px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;margin-top:-34px;border:4px solid #fff;box-shadow:0 5px 14px rgba(0,0,0,.25);box-sizing:border-box}
+.tb.go .bolt svg{width:36px;height:36px;display:block}
+.tb.go:focus-visible{outline:none}.tb.go:focus-visible .bolt{outline:3px solid var(--gold);outline-offset:2px}
 .tb.go:active .bolt{transform:translateY(2px)}
 .app.full .bar,.app.full .tabbar{display:none}
 .av{border-radius:50%;display:grid;place-items:center;font-family:"Lilita One";color:#fff;flex:none;line-height:1}
@@ -1447,6 +1453,878 @@ function cNear(lv,ok){return shuf(CDATA.filter(ok)).sort((a,b)=>Math.abs(a.l-lv)
 function flagQ(lv,used){const c=cNear(lv,x=>!used.has(x))[0];used.add(c);const o=[c.n];for(const x of cNear(lv,x=>x!==c)){if(!o.includes(x.n))o.push(x.n);if(o.length===4)break}return{q:"Which country's flag is this?",f:c.f,c:c.n,o:shuf(o)}}
 /* Landmark photos: each landmark question shows the lead photo of its Wikipedia article (freely licensed, credited in-game). */
 const LM=[['Big Ben','Big_Ben'],['Eiffel','Eiffel_Tower'],['Statue of Liberty','Statue_of_Liberty'],['Colosseum','Colosseum'],['Taj Mahal','Taj_Mahal'],['Machu Picchu','Machu_Picchu'],['Christ the Redeemer','Christ_the_Redeemer_(statue)'],['Rushmore','Mount_Rushmore'],['Angkor','Angkor_Wat'],['Petra','Petra'],['Chichén','Chichen_Itza'],['Golden Gate','Golden_Gate_Bridge'],['Leaning Tower','Leaning_Tower_of_Pisa'],['Opera House','Sydney_Opera_House'],['White House','White_House'],['pyramids of Giza','Giza_pyramid_complex'],['Space Needle','Space_Needle'],['Great Wall','Great_Wall_of_China'],['Stonehenge','Stonehenge'],['Parthenon','Parthenon'],['Kremlin','Moscow_Kremlin'],['Gateway Arch','Gateway_Arch'],['Louvre','Louvre'],['Alamo','Alamo_Mission'],['Fuji','Mount_Fuji'],['Buckingham','Buckingham_Palace'],['Sagrada','Sagrada_Família'],['Brandenburg','Brandenburg_Gate'],['Neuschwanstein','Neuschwanstein_Castle'],['Forbidden City','Forbidden_City'],['Victoria Falls','Victoria_Falls'],['Burj Khalifa','Burj_Khalifa'],['Blue Mosque','Blue_Mosque,_Istanbul'],['Faneuil','Faneuil_Hall'],['Alhambra','Alhambra'],['Moai','Moai'],['Hagia Sophia','Hagia_Sophia'],['Borobudur','Borobudur'],['Shwedagon','Shwedagon_Pagoda'],['Persepolis','Persepolis'],['Potala','Potala_Palace'],['Great Zimbabwe','Great_Zimbabwe']];
+/* ---------- Round 2 topics: one new topic per subject (about 50 questions each; Math is generated) ---------- */
+const NEWT={
+spelling:['plurals','Plurals & Endings',0,`0|What is the plural of "baby"?|babies|babys|babyes|babis
+0|What is the plural of "box"?|boxes|boxs|boxies|boxen
+0|What is the plural of "fox"?|foxes|foxs|foxies|foxxes
+0|What is the plural of "wish"?|wishes|wishs|wishies|wishess
+0|What is the plural of "dress"?|dresses|dresss|dressies|dreses
+0|What is the plural of "lady"?|ladies|ladys|ladyes|ladeis
+0|What is the plural of "leaf"?|leaves|leafs|leavs|leafes
+0|What is the plural of "foot"?|feet|foots|feets|footes
+0|What is the plural of "tooth"?|teeth|tooths|teeths|toothes
+0|Add "-ing" to "run":|running|runing|runnig|runnning
+0|Add "-ed" to "stop":|stopped|stoped|stopt|stoppd
+0|Add "-er" to "happy":|happier|happyer|happiyer|hapier
+0|Add "-ing" to "make":|making|makeing|makking|makin
+1|What is the plural of "knife"?|knives|knifes|knivs|knifs
+1|What is the plural of "wolf"?|wolves|wolfs|wolvs|wolfes
+1|What is the plural of "mouse" (the animal)?|mice|mouses|mices|meese
+1|What is the plural of "goose"?|geese|gooses|geeses|goosen
+1|What is the plural of "potato"?|potatoes|potatos|potatoe|potatose
+1|What is the plural of "tomato"?|tomatoes|tomatos|tomatoe|tomatose
+1|What is the plural of "hero"?|heroes|heros|heroe|heroies
+1|What is the plural of "city"?|cities|citys|cityes|citties
+1|What is the plural of "key"?|keys|keies|kies|keyes
+1|Add "-ing" to "swim":|swimming|swiming|swimmming|swimin
+1|Add "-ed" to "carry":|carried|carryed|caried|carryd
+1|Add "-ly" to "happy":|happily|happyly|happly|happiley
+1|Add "-ful" to "beauty":|beautiful|beautyful|beautifull|beautful
+2|What is the plural of "child"?|children|childs|childes|childrens
+2|What is the plural of "sheep"?|sheep|sheeps|sheepes|sheepies
+2|What is the plural of "deer"?|deer|deers|deeres|dearies
+2|What is the plural of "half"?|halves|halfs|halfes|halvs
+2|What is the plural of "echo"?|echoes|echos|echose|echoies
+2|What is the plural of "studio"?|studios|studioes|studies|studioies
+2|What is the plural of "piano"?|pianos|pianoes|pianose|pianies
+2|What is the plural of "woman"?|women|womans|womens|womanes
+2|Add "-ing" to "begin":|beginning|begining|beginnig|beggining
+2|Add "-ed" to "prefer":|preferred|prefered|preffered|preferd
+2|Add "-able" to "rely":|reliable|relyable|reliabel|relieable
+2|Add "-ness" to "lazy":|laziness|lazyness|lazines|lazziness
+2|Add "-ing" to "lie":|lying|lieing|liing|lyeing
+3|What is the plural of "crisis"?|crises|crisises|crisis|crisi
+3|What is the plural of "analysis"?|analyses|analysises|analysis|analysi
+3|What is the plural of "criterion"?|criteria|criterions|criterias|criterium
+3|What is the plural of "bacterium"?|bacteria|bacteriums|bacterias|bacterii
+3|What is the plural of "thesis"?|theses|thesises|thesis|thesi
+3|What is the plural of "ox"?|oxen|oxes|oxs|oxies
+3|What is the plural of "louse"?|lice|louses|lices|lousen
+3|What is the plural of "passerby"?|passersby|passerbys|passersbys|passerbies
+3|What is the plural of "mother-in-law"?|mothers-in-law|mother-in-laws|mothers-in-laws|mother-ins-law
+3|Add "-ed" to "panic":|panicked|paniced|panicced|panicd
+3|Add "-ing" to "picnic":|picnicking|picnicing|picniking|picniccing
+3|Add "-able" to "notice":|noticeable|noticable|noticeabel|notisable
+3|Add "-ous" to "courage":|courageous|couragous|courageus|courajous`],
+grammar:['meanings','Word Meanings',0,`0|Which word means the opposite of "hot"?|cold|warm|sunny|wet
+0|Which word means the same as "big"?|large|tiny|slow|thin
+0|Which word means the opposite of "happy"?|sad|glad|funny|loud
+0|Which word means the same as "fast"?|quick|slow|late|calm
+0|Which word means the opposite of "up"?|down|over|top|high
+0|Which word means the same as "small"?|little|huge|tall|wide
+0|Which word means the opposite of "open"?|closed|wide|empty|free
+0|Which word means the same as "begin"?|start|end|stop|wait
+0|Which word means the opposite of "day"?|night|noon|sun|week
+0|Which word means the same as "shout"?|yell|whisper|listen|hum
+0|Which word means the opposite of "full"?|empty|heavy|whole|round
+0|Which word means the same as "smart"?|clever|silly|lazy|quiet
+0|Which word means the opposite of "early"?|late|soon|first|quick
+1|What does "enormous" mean?|very big|very old|very loud|very fast
+1|What does "fragile" mean?|easily broken|very heavy|brightly colored|full of air
+1|Which word means the opposite of "ancient"?|modern|old|historic|broken
+1|What does "brave" mean?|showing courage|feeling sleepy|being rude|acting silly
+1|Which word means the same as "difficult"?|hard|easy|simple|quick
+1|What does "predict" mean?|to say what will happen|to forget something|to build something|to break a rule
+1|Which word means the opposite of "generous"?|selfish|kind|giving|friendly
+1|What does "fatigue" mean?|tiredness|hunger|excitement|anger
+1|Which word means the same as "rapid"?|fast|slow|loud|bright
+1|What does "transparent" mean?|see-through|very dark|very soft|shiny gold
+1|Which word means the opposite of "ascend"?|descend|climb|rise|soar
+1|What does "nocturnal" mean?|active at night|active in winter|living underwater|eating only plants
+1|Which word means the same as "annual"?|yearly|daily|monthly|weekly
+2|What does "benevolent" mean?|kind and generous|angry and loud|shy and quiet|lazy and slow
+2|What does "ambiguous" mean?|having more than one meaning|very clear|extremely large|full of energy
+2|Which word means the opposite of "frugal"?|wasteful|thrifty|careful|cheap
+2|What does "candid" mean?|honest and direct|sweet tasting|easily scared|hidden
+2|What does "meticulous" mean?|very careful with details|messy|quick and careless|forgetful
+2|Which word means the same as "obsolete"?|outdated|brand-new|popular|expensive
+2|What does "reluctant" mean?|unwilling|eager|grateful|curious
+2|What does "verbose" mean?|using too many words|using few words|speaking softly|speaking loudly
+2|Which word means the opposite of "optimistic"?|pessimistic|hopeful|cheerful|confident
+2|What does "lethargic" mean?|sluggish and tired|full of energy|very angry|very hungry
+2|What does "hypothesis" mean?|an idea to be tested|a proven law|a type of plant|a final result
+2|Which word means the same as "diligent"?|hardworking|lazy|careless|bored
+3|What does "ubiquitous" mean?|found everywhere|very rare|extremely old|hard to see
+3|What does "ephemeral" mean?|lasting a very short time|lasting forever|very heavy|very colorful
+3|What does "loquacious" mean?|very talkative|very quiet|very wise|very angry
+3|What does "pragmatic" mean?|practical and realistic|dreamy and idealistic|rude and harsh|slow and careful
+3|What does "magnanimous" mean?|generous in forgiving|easily angered|very large in size|full of pride
+3|What does "obfuscate" mean?|to make unclear|to explain simply|to build up|to celebrate
+3|What does "laconic" mean?|using very few words|very lazy|very loud|full of laughter
+3|What does "sycophant" mean?|a flatterer seeking favor|a type of elephant|a skilled musician|a harsh critic
+3|What does "esoteric" mean?|understood by only a few|known by everyone|extremely funny|easy to learn
+3|What does "cacophony" mean?|a harsh mix of sounds|a pleasant melody|complete silence|a type of phone
+3|What does "quixotic" mean?|idealistic but impractical|quick and nimble|strange and scary|calm and quiet
+3|What does "perfunctory" mean?|done with little care or effort|done perfectly|done very slowly|done in secret`],
+science:['weather','Weather & Environment',0,`0|What falls from clouds as liquid water?|Rain|Snow|Hail|Fog
+0|A spinning storm that touches the ground is a…|tornado|drizzle|breeze|rainbow
+0|What appears when sunlight shines through raindrops?|A rainbow|Lightning|Fog|Frost
+0|What makes the loud boom in a thunderstorm?|Thunder|Wind|Hail|Rain
+0|What is the bright flash in a thunderstorm?|Lightning|Thunder|Sunshine|Frost
+0|Which season comes after winter?|Spring|Summer|Fall|Winter
+0|Which tool measures temperature?|Thermometer|Ruler|Scale|Compass
+0|A cloud that forms near the ground is called…|fog|hail|sleet|dew
+0|Reusing materials like paper and cans is called…|recycling|polluting|melting|erosion
+0|Which is a renewable energy source?|Wind|Coal|Oil|Natural gas
+0|Trees help the planet by taking in which gas?|Carbon dioxide|Helium|Neon|Steam
+0|Balls of ice that fall during storms are called…|hail|snow|dew|mist
+0|A gentle wind is called a…|breeze|hurricane|tornado|blizzard
+1|A heavy snowstorm with strong winds is a…|blizzard|monsoon|drought|heat wave
+1|A long period with very little rain is a…|drought|flood|blizzard|monsoon
+1|Which instrument measures wind speed?|Anemometer|Barometer|Thermometer|Hygrometer
+1|The layer of gases around Earth is the…|atmosphere|crust|mantle|core
+1|Which layer protects us from the Sun's UV rays?|Ozone layer|Nitrogen layer|Helium layer|Hydrogen layer
+1|Burning fossil fuels mainly releases which gas?|Carbon dioxide|Oxygen|Helium|Neon
+1|Soil being worn away by wind or water is…|erosion|evaporation|recycling|pollination
+1|Hurricanes form over…|warm ocean water|cold mountains|dry deserts|frozen lakes
+1|Water falling from the sky in any form is called…|precipitation|evaporation|condensation|transpiration
+1|Which energy source uses panels to capture sunlight?|Solar power|Wind power|Coal power|Nuclear power
+1|The average weather of a place over many years is its…|climate|forecast|season|breeze
+1|Puffy white clouds that look like cotton are…|cumulus|cirrus|stratus|nimbus
+1|What is smog?|A haze of air pollution|A type of rain|A cloud on a mountain|A frozen lake
+2|Thin, wispy clouds high in the sky are…|cirrus|cumulus|stratus|nimbostratus
+2|Which scale rates hurricane strength?|Saffir-Simpson scale|Richter scale|Mohs scale|pH scale
+2|What is the greenhouse effect?|Gases trapping heat near Earth|Oceans cooling down|Plants growing in greenhouses|The Moon blocking sunlight
+2|Relative humidity measures…|moisture in the air|wind speed|air pressure|sunlight
+2|A falling barometer usually signals…|stormy weather coming|clear skies coming|an earthquake|low tide
+2|A front where cold air pushes under warm air is a…|cold front|warm front|stationary front|heat dome
+2|Acid rain is mainly caused by…|pollution from burning fuels|salt from the ocean|too much sunlight|melting glaciers
+2|Which gas is the main cause of human-made climate change?|Carbon dioxide|Oxygen|Nitrogen|Argon
+2|The seasonal heavy rains of South Asia are the…|monsoon|tsunami|typhoon|sirocco
+2|The Coriolis effect is caused by…|Earth's rotation|the Moon's gravity|ocean salt|solar flares
+2|A tornado over water is called a…|waterspout|whirlpool|tsunami|typhoon
+2|Which layer of the atmosphere holds the ozone layer?|Stratosphere|Troposphere|Mesosphere|Thermosphere
+3|A hurricane in the western Pacific is called a…|typhoon|monsoon|blizzard|derecho
+3|What is the dew point?|The temperature at which air becomes saturated|The temperature water boils|The hottest temperature of a day|The temperature of the ocean floor
+3|The Enhanced Fujita (EF) scale rates…|tornado strength|earthquake size|hurricane size|snowfall depth
+3|What is El Niño?|Unusual warming of Pacific waters|A cold Arctic wind|A desert sandstorm|A type of hurricane
+3|What is a derecho?|A long-lived, widespread windstorm|A small tornado|A snow squall|A mountain fog
+3|Which 2015 agreement aimed to limit global warming?|Paris Agreement|Kyoto Protocol|Montreal Protocol|Geneva Convention
+3|The Montreal Protocol was made to protect the…|ozone layer|rainforests|ocean fish|polar bears
+3|Air rising up a mountain cools and drops rain on the…|windward side|leeward side|summit only|valley floor
+3|What is permafrost?|Ground that stays frozen year-round|Forest that never loses its leaves|Desert with no rain|A lake that never freezes
+3|What does a hygrometer measure?|Humidity|Wind speed|Rainfall|Air pressure
+3|What is albedo?|How much light a surface reflects|How fast the wind blows|The salt in seawater|The height of clouds
+3|What is the jet stream?|A fast band of wind high in the atmosphere|An ocean current near the equator|A river of melting ice|A line of thunderstorms`],
+history:['presidents','U.S. Presidents',0,`0|Whose face is on the $20 bill?|Andrew Jackson|George Washington|Abraham Lincoln|Alexander Hamilton
+0|Which president was nicknamed "Honest Abe"?|Abraham Lincoln|George Washington|John Adams|Ulysses S. Grant
+0|Whose face is on the quarter?|George Washington|Thomas Jefferson|Abraham Lincoln|John F. Kennedy
+0|Whose face is on the nickel?|Thomas Jefferson|Abraham Lincoln|Franklin D. Roosevelt|George Washington
+0|Whose face is on the dime?|Franklin D. Roosevelt|John F. Kennedy|Thomas Jefferson|Abraham Lincoln
+0|Where does the U.S. president live?|The White House|The Capitol|Mount Vernon|The Pentagon
+0|How many years is one presidential term?|4|2|6|8
+0|How many terms can a president be elected to today?|2|1|3|4
+0|Which president led the army in the Revolutionary War?|George Washington|Abraham Lincoln|Thomas Jefferson|Theodore Roosevelt
+0|The teddy bear is named after which president?|Theodore Roosevelt|Franklin D. Roosevelt|Thomas Jefferson|Woodrow Wilson
+0|Which president was assassinated in Dallas in 1963?|John F. Kennedy|Abraham Lincoln|William McKinley|James Garfield
+0|Which president gave the Gettysburg Address?|Abraham Lincoln|George Washington|Ulysses S. Grant|Andrew Johnson
+0|Mount Rushmore shows Washington, Jefferson, Lincoln and…|Theodore Roosevelt|Franklin D. Roosevelt|John Adams|Andrew Jackson
+1|Who was the third U.S. president?|Thomas Jefferson|John Adams|James Madison|James Monroe
+1|Who is called the "Father of the Constitution"?|James Madison|George Washington|John Adams|Thomas Jefferson
+1|Who was the youngest person ever elected president?|John F. Kennedy|Theodore Roosevelt|Bill Clinton|Barack Obama
+1|Who was the youngest person ever to serve as president?|Theodore Roosevelt|John F. Kennedy|Bill Clinton|Ulysses S. Grant
+1|Which president launched the New Deal?|Franklin D. Roosevelt|Herbert Hoover|Harry S. Truman|Woodrow Wilson
+1|Which president had been the top Union general in the Civil War?|Ulysses S. Grant|Andrew Jackson|Zachary Taylor|Dwight D. Eisenhower
+1|Which WWII general became president in 1953?|Dwight D. Eisenhower|Douglas MacArthur|George Patton|Omar Bradley
+1|During whose presidency did the U.S. buy Alaska?|Andrew Johnson|Abraham Lincoln|Ulysses S. Grant|James K. Polk
+1|Who was president during the Apollo 11 Moon landing?|Richard Nixon|John F. Kennedy|Lyndon B. Johnson|Gerald Ford
+1|Which president resigned after the Watergate scandal?|Richard Nixon|Gerald Ford|Jimmy Carter|Lyndon B. Johnson
+1|Which president was a peanut farmer from Georgia?|Jimmy Carter|Ronald Reagan|Bill Clinton|George H. W. Bush
+1|Which president had been a Hollywood actor?|Ronald Reagan|John F. Kennedy|Richard Nixon|Gerald Ford
+1|Which president ordered the atomic bombings of Japan?|Harry S. Truman|Franklin D. Roosevelt|Dwight D. Eisenhower|Herbert Hoover
+2|Who was the first president to serve two non-consecutive terms?|Grover Cleveland|Benjamin Harrison|Martin Van Buren|Theodore Roosevelt
+2|Which president served the shortest time, about a month?|William Henry Harrison|James Garfield|Zachary Taylor|Warren G. Harding
+2|Who was president during the War of 1812?|James Madison|Thomas Jefferson|James Monroe|John Adams
+2|The Monroe Doctrine is named after which president?|James Monroe|James Madison|John Quincy Adams|Andrew Jackson
+2|Which president signed the Indian Removal Act of 1830?|Andrew Jackson|Martin Van Buren|John Quincy Adams|James K. Polk
+2|Who was president during the Mexican-American War?|James K. Polk|Zachary Taylor|John Tyler|Millard Fillmore
+2|Which president is famous for creating many national parks and forests?|Theodore Roosevelt|Woodrow Wilson|William Howard Taft|Calvin Coolidge
+2|Who was president during World War I?|Woodrow Wilson|Theodore Roosevelt|William Howard Taft|Warren G. Harding
+2|Which president later became Chief Justice of the Supreme Court?|William Howard Taft|John Adams|Woodrow Wilson|Herbert Hoover
+2|Who became president when Kennedy was assassinated?|Lyndon B. Johnson|Richard Nixon|Hubert Humphrey|Gerald Ford
+2|Which president was never elected president or vice president?|Gerald Ford|Chester A. Arthur|Andrew Johnson|John Tyler
+2|Who was the first president to live in the White House?|John Adams|George Washington|Thomas Jefferson|James Madison
+3|Who was the 8th U.S. president?|Martin Van Buren|Andrew Jackson|John Tyler|William Henry Harrison
+3|Who was the first president to die in office?|William Henry Harrison|Zachary Taylor|Abraham Lincoln|James Garfield
+3|Which president was the son of an earlier president?|John Quincy Adams|James Monroe|Andrew Jackson|John Tyler
+3|Which president was the grandson of an earlier president?|Benjamin Harrison|John Quincy Adams|Franklin Pierce|Rutherford B. Hayes
+3|Which president was shot in 1881 and died months later?|James Garfield|William McKinley|Chester A. Arthur|Rutherford B. Hayes
+3|Which president was assassinated in Buffalo in 1901?|William McKinley|James Garfield|Grover Cleveland|Benjamin Harrison
+3|Which president never married?|James Buchanan|Grover Cleveland|Millard Fillmore|Franklin Pierce
+3|Who won the disputed election of 1876?|Rutherford B. Hayes|Samuel Tilden|Ulysses S. Grant|James Garfield
+3|Which president signed the Homestead Act of 1862?|Abraham Lincoln|James Buchanan|Andrew Johnson|Franklin Pierce
+3|Which amendment limits presidents to two terms?|22nd|19th|25th|13th
+3|Who was the first president born a U.S. citizen?|Martin Van Buren|Andrew Jackson|John Quincy Adams|John Tyler
+3|Which president promised Americans a "Square Deal"?|Theodore Roosevelt|Franklin D. Roosevelt|Harry S. Truman|Woodrow Wilson
+3|Whose program was called the "Great Society"?|Lyndon B. Johnson|John F. Kennedy|Richard Nixon|Franklin D. Roosevelt`],
+geography:['cities','World Cities',0,`0|Paris is in which country?|France|Italy|Spain|Belgium
+0|Tokyo is in which country?|Japan|China|South Korea|Thailand
+0|Rome is in which country?|Italy|Greece|France|Spain
+0|Sydney is in which country?|Australia|New Zealand|England|Canada
+0|Which country is Toronto in?|Canada|United States|England|Australia
+0|Cairo is in which country?|Egypt|Morocco|Turkey|Greece
+0|London is in which country?|United Kingdom|Ireland|Australia|Canada
+0|Madrid is in which country?|Spain|Mexico|Portugal|Italy
+0|Moscow is in which country?|Russia|Poland|Ukraine|Germany
+0|Which U.S. city is called the Big Apple?|New York City|Chicago|Boston|Los Angeles
+0|Which U.S. city is called the Windy City?|Chicago|Boston|Denver|Seattle
+0|Hollywood is part of which U.S. city?|Los Angeles|San Francisco|Las Vegas|Miami
+0|Beijing is in which country?|China|Japan|Vietnam|South Korea
+1|Which city is nicknamed the City of Light?|Paris|Venice|Rome|Vienna
+1|Which city is called the Eternal City?|Rome|Athens|Paris|Istanbul
+1|Which Italian city is famous for canals and gondolas?|Venice|Florence|Milan|Naples
+1|Which U.S. city is called the Motor City?|Detroit|Cleveland|Pittsburgh|Chicago
+1|Which U.S. city is nicknamed Beantown?|Boston|Baltimore|Philadelphia|Providence
+1|Which U.S. city is the City of Brotherly Love?|Philadelphia|Boston|Baltimore|Pittsburgh
+1|Which city sits on two continents, Europe and Asia?|Istanbul|Cairo|Moscow|Athens
+1|Rio de Janeiro is in which country?|Brazil|Argentina|Mexico|Portugal
+1|Mumbai is in which country?|India|Pakistan|Bangladesh|Sri Lanka
+1|Dubai is in which country?|United Arab Emirates|Saudi Arabia|Qatar|Oman
+1|Which U.S. city is called the Big Easy?|New Orleans|Nashville|Memphis|Houston
+1|Amsterdam is in which country?|Netherlands|Belgium|Denmark|Germany
+1|Which U.S. city is called Music City?|Nashville|Memphis|Austin|New Orleans
+2|What is Canada's largest city?|Toronto|Montreal|Vancouver|Ottawa
+2|Casablanca is in which country?|Morocco|Algeria|Tunisia|Egypt
+2|Kyoto is in which country?|Japan|China|South Korea|Taiwan
+2|Munich is in which country?|Germany|Austria|Switzerland|Netherlands
+2|Kraków is in which country?|Poland|Czechia|Hungary|Slovakia
+2|Seville is in which country?|Spain|Portugal|Italy|Mexico
+2|Florence is in which country?|Italy|France|Spain|Greece
+2|The city of Lagos is the largest city in which country?|Nigeria|Ghana|Kenya|Senegal
+2|Johannesburg is in which country?|South Africa|Zimbabwe|Botswana|Namibia
+2|Shanghai is in which country?|China|Japan|South Korea|Singapore
+2|Ho Chi Minh City is in which country?|Vietnam|Thailand|Cambodia|Laos
+2|Barcelona is in which country?|Spain|Italy|Portugal|France
+2|Vatican City sits inside which city?|Rome|Milan|Florence|Naples
+3|Timbuktu is in which country?|Mali|Niger|Chad|Mauritania
+3|Chiang Mai is in which country?|Thailand|Vietnam|Laos|Myanmar
+3|Cusco is in which country?|Peru|Bolivia|Ecuador|Chile
+3|Salzburg is in which country?|Austria|Germany|Switzerland|Czechia
+3|Porto is in which country?|Portugal|Spain|Brazil|Italy
+3|Valparaíso is in which country?|Chile|Peru|Argentina|Colombia
+3|Samarkand is in which country?|Uzbekistan|Kazakhstan|Turkmenistan|Afghanistan
+3|Dubrovnik is in which country?|Croatia|Slovenia|Montenegro|Greece
+3|Zanzibar City is in which country?|Tanzania|Kenya|Mozambique|Madagascar
+3|Luang Prabang is in which country?|Laos|Cambodia|Thailand|Vietnam
+3|The walled Caribbean port of Cartagena is in which country?|Colombia|Venezuela|Panama|Cuba
+3|Which city was once called Edo?|Tokyo|Kyoto|Osaka|Nagasaki
+3|Which city was once called Constantinople?|Istanbul|Athens|Cairo|Rome
+3|Which city was formerly called Bombay?|Mumbai|Kolkata|Chennai|Delhi`]};
+for(const s in NEWT)TOPICS[s].push(NEWT[s]);
+TOPICS.math.push(['money','Money & Time']);
+
+/* ---------- Round 3: +20 questions for every hand-written topic ---------- */
+const EXTRA3={
+'spelling/every':`0|where|wher|whare|wehre
+0|there|thare|ther|theer
+0|pretty|pritty|prety|purty
+0|animal|aminal|animel|anamal
+0|family|famly|familly|fammily
+1|doctor|docter|doctur|docktor
+1|several|severel|sevral|severral
+1|remember|rember|remeber|remembur
+1|important|importent|impotant|importint
+1|thought|thougt|thot|thougth
+2|chocolate|chocolat|choclate|chocolette
+2|temperature|temprature|temperture|temperatur
+2|especially|expecially|especialy|espeshally
+2|opportunity|oportunity|opportunaty|oppertunity
+2|exercise|excercise|exersize|exercize
+3|acquire|aquire|acquier|accquire
+3|conscious|concious|consious|conscous
+3|schedule|schedual|scedule|shedule
+3|colleague|collegue|colleag|colleaque
+3|miniature|miniture|minature|miniatur`,
+'spelling/tricky':`1|grammar|grammer|gramar|grammur
+1|forty|fourty|fortey|fortie
+1|ninth|nineth|ninthe|nienth
+1|writing|writting|wrighting|writeing
+1|written|writen|writtin|wrtten
+2|hierarchy|heirarchy|hierachy|hierarchey
+2|foreign|foriegn|forign|foreighn
+2|guard|gaurd|gard|guarde
+2|leisure|liesure|leasure|leisur
+2|recede|receed|receede|resede
+2|sergeant|sargent|sergent|sargeant
+2|thorough|thurough|thorogh|thourough
+2|fluorescent|florescent|flourescent|fluorecent
+3|inoculate|innoculate|inocculate|innocculate
+3|pastime|pasttime|passtime|pastimme
+3|broccoli|brocolli|brocoli|broccolli
+3|surveillance|survaillance|surveilance|surveillence
+3|handkerchief|handkerchef|hankerchief|handkercheif
+3|dumbbell|dumbell|dumbel|dumbbel
+3|nuisance|nusance|nuisanse|newsance`,
+'spelling/silent':`0|climb|clim|climbe|cllimb
+0|know|kno|knowe|noe
+0|hour|houre|howr|hower
+0|kitten|kiten|kittin|kitton
+0|letter|leter|lettr|lettar
+1|whistle|wistle|whisle|whistel
+1|daughter|dauter|doughter|daugter
+1|guitar|gitar|guiter|guittar
+1|muscle|mussle|muscel|musle
+1|across|accross|acros|acrross
+2|debt|dett|debte|deabt
+2|plumber|plumer|plumbur|plummber
+2|yacht|yaht|yatch|yaught
+2|tomb|toomb|tombe|tum
+2|commitment|committment|comitment|commitmant
+3|rendezvous|rondevoo|rendevous|rendezvouz
+3|colonel|cornel|colonal|kernal
+3|Albuquerque|Albequerque|Alburquerque|Albuquerqe
+3|Philadelphia|Philidelphia|Philadelpia|Phillidelphia
+3|Gloucester|Glouster|Gloster|Gloucestor`,
+'spelling/homo':`0|Bake the bread with ___.|flour|flower|flowur|flouer
+0|I picked a pretty ___ for Mom.|flower|flour|flowur|flouer
+0|Let's ___ at the park at noon.|meet|meat|mete|meit
+0|The knight rode home at ___.|night|knight|nite|nyte
+0|A ___ is a fruit shaped like a bell.|pear|pair|pare|peir
+1|I bought a new ___ of shoes.|pair|pear|pare|paire
+1|The boat had a big white ___.|sail|sale|sayle|sael
+1|Shoes are on ___ today, half off!|sale|sail|sayle|sael
+1|I ___ the answer yesterday.|knew|new|gnu|knue
+1|The ___ in the wall let in cold air.|hole|whole|hoal|holle
+2|She ate the ___ pizza by herself.|whole|hole|hoal|wholle
+2|The ___ landed safely at the airport.|plane|plain|plaine|playne
+2|He wore a ___ white shirt.|plain|plane|plaine|playne
+2|A big brown ___ walked across the field.|bear|bare|baer|bair
+2|He walked on the sand in ___ feet.|bare|bear|baer|bair
+3|She used a knife to ___ the apple.|pare|pair|pear|paire
+3|He felt a sharp ___ in his side.|pain|pane|paine|payne
+3|The baseball broke a window ___.|pane|pain|paine|payne
+3|The ___ of the story is "be kind."|moral|morale|morel|morral
+3|The team's ___ was high after the win.|morale|moral|morel|moralle
+3|The judge will ___ out a fair punishment.|mete|meet|meat|meit`,
+'spelling/plurals':`0|What is the plural of "bus"?|buses|buss|busies|busez
+0|What is the plural of "glass"?|glasses|glasss|glassies|glases
+0|What is the plural of "puppy"?|puppies|puppys|puppyes|pupies
+0|What is the plural of "man"?|men|mans|mens|manes
+0|Add "-ing" to "sit":|sitting|siting|sittin|sitteing
+1|What is the plural of "life"?|lives|lifes|livs|lifees
+1|What is the plural of "loaf" (of bread)?|loaves|loafs|loavs|loafes
+1|What is the plural of "church"?|churches|churchs|churchies|churchez
+1|What is the plural of "monkey"?|monkeys|monkies|monkeyes|monkis
+1|Add "-ed" to "hurry":|hurried|hurryed|huried|hurrid
+2|What is the plural of "calf"?|calves|calfs|calvs|calfes
+2|What is the plural of "veto"?|vetoes|vetos|vetoies|vetose
+2|What is the plural of "radio"?|radios|radioes|radies|radioies
+2|What is the plural of "shelf"?|shelves|shelfs|shelvs|shelfes
+2|Add "-ly" to "true":|truly|truely|truley|truelly
+3|What is the plural of "alumnus"?|alumni|alumnuses|alumnis|alumnii
+3|What is the plural of "axis"?|axes|axises|axis|axii
+3|What is the plural of "oasis"?|oases|oasises|oasis|oasi
+3|What is the plural of "parenthesis"?|parentheses|parenthesises|parenthesis|parenthesi
+3|Add "-ed" to "traffic":|trafficked|trafficed|traficked|traffickd
+3|Add "-able" to "manage":|manageable|managable|manageabel|manajable`,
+'grammar/pos':`0|Pick the noun:|pizza|eat|hot|slowly
+0|Pick the verb:|dance|happy|lamp|blue
+0|Pick the adjective:|soft|jump|table|very
+0|Which word names a person?|teacher|sing|green|under
+0|Which word names an animal?|horse|run|loud|above
+1|Which of these is an adverb?|softly|soft|softness|soften
+1|Which of these is a preposition?|above|happy|jump|quickly
+1|Which of these is a conjunction?|but|the|from|very
+1|Which word is a plural pronoun?|we|I|he|she
+1|In "Mia found her keys," which word is a pronoun?|her|Mia|found|keys
+2|Which word is a linking verb?|seems|runs|throws|writes
+2|Which word is a compound noun?|toothbrush|quickly|happiest|unhappy
+2|Which word is an interrogative pronoun?|who|he|this|someone
+2|Which is a proper adjective?|French|happy|tall|quick
+2|In "The dog barked loudly," what is "loudly"?|adverb|adjective|noun|verb
+3|What part of speech is "well" in "She sings well"?|adverb|adjective|noun|verb
+3|In "Running water is clean," what is "running"?|a participle used as an adjective|a gerund|an infinitive|a main verb
+3|What is "That" in "That book is mine"?|a demonstrative adjective|a relative pronoun|a conjunction|an adverb
+3|Which word is a reflexive pronoun?|themselves|their|they|them
+3|What part of speech is "yesterday" in "I left yesterday"?|adverb|noun|adjective|preposition`,
+'grammar/punc':`0|Which sentence ends correctly?|I love dogs.|I love dogs,|I love dogs;|I love dogs:
+0|Which one needs an exclamation point?|Watch out|I like soup|The sky is blue|He is tall
+0|Which name is written correctly?|Emma Lopez|emma lopez|Emma lopez|emma Lopez
+0|What goes between items in a list?|commas|periods|question marks|apostrophes
+0|Which is correct?|Is it time to go?|Is it time to go.|is it time to go?|Is it time to go,
+1|Which contraction means "they are"?|they're|their|there|theyr
+1|Which contraction means "will not"?|won't|willn't|wont'|wo'nt
+1|Which shows one girl's book?|the girl's book|the girls book|the girls' book|the girl,s book
+1|Which address line is correct?|Boston, MA 02108|Boston MA, 02108|Boston. MA 02108|Boston; MA 02108
+1|Which uses a comma correctly?|Sam, come here.|Sam come, here.|Sam come here,|Sam. come here
+2|The office belongs to several bosses. Which is correct?|the bosses' office|the boss's office|the bosses's office|the bosseses office
+2|How should a song title be written in a sentence?|"Yesterday"|Yesterday,|'Yesterday|"Yesterday
+2|Which sentence uses a colon correctly?|You need one thing: patience.|You: need one thing patience.|You need: one thing patience.|You need one: thing patience.
+2|How is 21 written in words?|twenty-one|twenty one-|twentyone-|twen-tyone
+2|Which is punctuated correctly?|Yes, I'll help.|Yes I'll, help.|Yes I'll help,|Yes, I'll, help.
+3|Which is punctuated correctly?|I studied; therefore, I passed.|I studied, therefore; I passed.|I studied therefore; I passed.|I studied; therefore I, passed.
+3|Which sets off the name correctly?|I think, Maria, you're right.|I think Maria, you're right.|I think, Maria you're right.|I, think Maria you're right.
+3|Which uses an ellipsis correctly to show a pause?|Wait… what did you say?|Wait. what… did you say|…Wait what did you say|Wait what… did… you say
+3|Which question in dialogue is punctuated correctly?|"Can you help?" she asked.|"Can you help"? she asked.|"Can you help?," she asked.|"Can you help," she asked?
+3|Which uses parentheses correctly?|I left early (it was late).|I left early (it was late.)|I left early. (it was late)|I left early (it was late.).`,
+'grammar/verbs':`0|They ___ my friends.|are|is|am|be
+0|She ___ a cat and a dog.|has|have|haves|having
+0|Yesterday we ___ pizza.|ate|eat|eated|eats
+0|He ___ fast every day.|runs|run|running|runned
+0|What is the past tense of "play"?|played|playd|plaied|plaid
+1|What is the past tense of "buy"?|bought|buyed|boughted|brought
+1|What is the past tense of "write"?|wrote|writed|written|writ
+1|The dogs ___ barking all night.|were|was|is|be
+1|What is the past tense of "freeze"?|froze|freezed|frozen|frozed
+1|Neither of the boys ___ ready.|is|are|were|be
+2|She has ___ the whole book.|read|readed|red|reading
+2|The children have ___ their lunch.|eaten|ate|eated|eat
+2|Before we arrived, he ___ already left.|had|has|have|having
+2|My brother ___ won three games in a row.|has|have|are|were
+2|What is the past participle of "ring"?|rung|rang|ringed|rinded
+3|What is the past participle of "forsake"?|forsaken|forsook|forsaked|forsoke
+3|Every one of the cookies ___ eaten.|was|were|are|have been
+3|If he ___ studied, he would have passed.|had|has|would have|was
+3|What is the past tense of "seek"?|sought|seeked|saught|sougth
+3|Which sentence uses the future perfect?|By June, I will have graduated.|By June, I graduate.|By June, I graduated.|By June, I was graduating.
+3|What is the past participle of "spring"?|sprung|sprang|springed|sprunged`,
+'grammar/confused':`0|I can't find ___ shoes.|my|me|mine|I
+0|___ is your name?|What|Witch|Wat|Whut
+0|The cat is ___ the box.|in|inn|ine|en
+0|Can you ___ me now?|hear|here|heer|hare
+0|She is my ___ friend.|best|goodest|bestest|most good
+1|You ___ told me sooner!|should have|should of|shoulda of|should has
+1|I need ___ help.|your|you're|yore|youre
+1|There are ___ many cookies to eat.|too|to|two|tow
+1|Please be ___ with that glass.|careful|carefull|carful|careing
+1|___ going to the movies tonight?|Who's|Whose|Whos|Who'se
+2|The new law will ___ thousands of people.|affect|effect|effects|affection
+2|I feel ___ for the losing team.|bad|badly|worse|baddest
+2|Please ___ the book on the table.|lay|lie|laid|lain
+2|The prize was split ___ the two winners.|between|among|amid|beside
+2|___ of the three cakes is the best?|Which|Witch|Whose|Who's
+3|He gave me some good ___.|advice|advise|advices|advize
+3|I ___ you to wear a coat.|advise|advice|advize|adviced
+3|Your argument doesn't make ___.|sense|cents|scents|sence
+3|Can you ___ me your notes?|lend|borrow|lent|lended
+3|___ the rain, the game went on.|Despite|Despite of|In spite|Inspite`,
+'grammar/sent':`0|Which one is a full sentence?|The bird sang.|The little bird.|Sang a song.|In the tree.
+0|What is the subject of "Mom made dinner"?|Mom|made|dinner|the
+0|What is the verb in "The baby cried"?|cried|baby|The|loud
+0|Which sentence starts correctly?|The cat is black.|the cat is black.|tHe cat is black.|the Cat is black.
+0|Which sentence is a question?|Do you like pizza?|I like pizza.|Eat your pizza.|What great pizza!
+1|Find the run-on sentence:|We ran we laughed.|We ran, and we laughed.|We ran and laughed.|Running, we laughed.
+1|What is the simple subject of "The tall girl won"?|girl|tall|won|The tall
+1|Which sentence has a compound verb?|Dad cooked and cleaned.|Dad cooked dinner.|Dad and I cooked.|Dad cooked well.
+1|Which word best joins them: "I was tired ___ I went to bed."?|so|but|or|nor
+1|Which is an exclamatory sentence?|What a beautiful day!|Is it a beautiful day?|Enjoy the day.|The day is beautiful.
+2|What type of sentence is "Close the window."?|imperative|declarative|interrogative|exclamatory
+2|Which is a sentence fragment?|Because it was raining.|It was raining.|It rained all day.|The rain stopped.
+2|Pick the complex sentence:|After we ate, we played.|We ate, and we played.|We ate.|We ate and played.
+2|What is the direct object in "Ava kicked the ball"?|ball|Ava|kicked|the
+2|Which sentence is written in the passive voice?|The letter was mailed by Tom.|Tom mailed the letter.|Tom is mailing the letter.|Tom will mail the letter.
+3|What is the indirect object in "She gave him a book"?|him|She|book|gave
+3|Spot the misplaced modifier:|We saw a fox driving to work.|Driving to work, we saw a fox.|We saw a fox while driving to work.|On our drive to work, we saw a fox.
+3|What is the predicate nominative in "Mr. Lee is our coach"?|coach|Mr. Lee|is|our
+3|Which sentence is compound-complex?|Although it rained, we hiked, and we had fun.|It rained, and we hiked.|Although it rained, we hiked.|We hiked in the rain.
+3|In "The man who lives next door is a chef," what is "who lives next door"?|an adjective clause|an adverb clause|a noun clause|an independent clause`,
+'grammar/meanings':`0|Which word means the opposite of "loud"?|quiet|noisy|big|fast
+0|Which word means the same as "happy"?|glad|sad|angry|tired
+0|Which word means the opposite of "tall"?|short|big|long|high
+0|Which word means the same as "end"?|finish|begin|start|open
+0|Which word means the opposite of "wet"?|dry|cold|damp|soft
+1|What does "timid" mean?|shy|bold|loud|fast
+1|Which word means the same as "huge"?|gigantic|tiny|narrow|light
+1|What does "fortunate" mean?|lucky|sad|poor|angry
+1|Which word means the opposite of "victory"?|defeat|win|triumph|success
+1|What does "conceal" mean?|to hide|to reveal|to break|to find
+2|What does "elated" mean?|extremely happy|very tired|slightly upset|bored
+2|Which word means the same as "abundant"?|plentiful|scarce|tiny|empty
+2|What does "scrutinize" mean?|to examine closely|to ignore|to throw away|to praise
+2|Which word means the opposite of "hostile"?|friendly|angry|aggressive|cold
+2|What does "tedious" mean?|long and boring|short and fun|bright and loud|quick and easy
+3|What does "ostentatious" mean?|showy, meant to impress|shy and modest|old-fashioned|unusually quiet
+3|What does "recalcitrant" mean?|stubbornly uncooperative|easily calmed|very forgetful|full of joy
+3|What does "sanguine" mean?|optimistic|angry|sickly|suspicious
+3|What does "enervate" mean?|to weaken|to energize|to anger|to excite
+3|What does "pulchritude" mean?|beauty|ugliness|bravery|wealth`,
+'science/life':`0|What do caterpillars mostly eat?|Leaves|Rocks|Fish|Bread
+0|What is the largest animal on Earth?|Blue whale|Elephant|Giraffe|Great white shark
+0|Besides sunlight, what do plants need to grow?|Water|Candy|Plastic|Glass
+0|Baby dogs are called…|puppies|kittens|calves|cubs
+0|Which animal has a trunk?|Elephant|Giraffe|Zebra|Lion
+1|Which animal can change color to hide?|Chameleon|Dog|Horse|Owl
+1|Animals that eat only meat are…|carnivores|herbivores|omnivores|producers
+1|Which part of a plant mostly soaks up sunlight?|Leaves|Roots|Seeds|Bark
+1|Which animal is a marsupial?|Kangaroo|Bear|Wolf|Rabbit
+1|How many hearts does an octopus have?|3|1|2|4
+2|Which gas do plants give off during photosynthesis?|Oxygen|Carbon dioxide|Nitrogen|Hydrogen
+2|A caterpillar turning into a butterfly is called…|metamorphosis|photosynthesis|migration|hibernation
+2|Tiny openings on leaves that let gases in and out are…|stomata|roots|petals|xylem
+2|Which part of a flower makes pollen?|Anther|Petal|Sepal|Ovary
+2|Most enzymes are made of…|protein|sugar|fat|salt
+3|Which molecule carries amino acids to the ribosome?|tRNA|mRNA|DNA|ATP
+3|Which organelle packages and ships proteins?|Golgi apparatus|Nucleus|Chloroplast|Vacuole
+3|The study of fungi is called…|mycology|botany|zoology|entomology
+3|Which plant tissue carries water up from the roots?|Xylem|Phloem|Cambium|Epidermis
+3|Who created the two-part naming system for species?|Carl Linnaeus|Charles Darwin|Gregor Mendel|Louis Pasteur`,
+'science/space':`0|A group of stars that forms a picture is a…|constellation|galaxy|planet|comet
+0|Which is the third planet from the Sun?|Earth|Mars|Venus|Jupiter
+0|What is the Moon?|Earth's natural satellite|A star|A planet|A comet
+0|What is the hottest object in our solar system?|The Sun|Venus|Mercury|Jupiter
+0|What do astronauts wear outside their spacecraft?|Spacesuits|Swimsuits|Raincoats|Pajamas
+0|Volcanoes erupt hot melted rock called…|lava|ice|sand|snow
+1|Which planet has the Great Red Spot?|Jupiter|Mars|Saturn|Venus
+1|Which planet is farthest from the Sun?|Neptune|Uranus|Pluto|Saturn
+1|A scientist who studies rocks is a…|geologist|astronomer|botanist|zoologist
+1|Which planet is the smallest?|Mercury|Mars|Venus|Pluto
+1|A ball of ice and dust with a glowing tail is a…|comet|meteor|asteroid|moon
+2|What was the first artificial satellite?|Sputnik 1|Explorer 1|Apollo 11|Hubble
+2|What causes a solar eclipse?|The Moon blocking the Sun|Earth blocking the Moon|Clouds covering the Sun|The Sun dimming
+2|Where is the main asteroid belt?|Between Mars and Jupiter|Between Earth and Mars|Beyond Neptune|Between Venus and Earth
+2|Earth's core is made mostly of…|iron and nickel|gold and silver|rock and water|ice and gas
+3|Which space telescope launched in 2021?|James Webb Space Telescope|Hubble Space Telescope|Kepler|Spitzer
+3|Which planet takes the longest to spin once?|Venus|Jupiter|Mercury|Mars
+3|What is the largest volcano on Mars?|Olympus Mons|Mauna Kea|Valles Marineris|Tharsis Ridge
+3|A star's huge explosion at the end of its life is a…|supernova|nebula|quasar|pulsar
+3|Which moon of Saturn has a thick atmosphere?|Titan|Io|Europa|Phobos`,
+'science/chem':`0|What is water called when it is a gas?|Water vapor|Ice|Rain|Snow
+0|What happens to ice when it warms up?|It melts|It freezes|It burns|It turns to stone
+0|Which of these is a solid?|A rock|Milk|Air|Steam
+0|Which of these dissolves in water?|Sugar|Sand|Plastic|Rocks
+0|Which of these is a liquid?|Juice|Ice|Wood|Air
+1|What is the chemical symbol for carbon?|C|Ca|Co|Cr
+1|What is the chemical symbol for hydrogen?|H|Hy|Hd|He
+1|What is the chemical formula for carbon dioxide?|CO₂|CO|C₂O|O₂C
+1|Which gas makes party balloons float?|Helium|Oxygen|Nitrogen|Carbon dioxide
+1|Which particle has a positive charge?|Proton|Electron|Neutron|Photon
+2|What is the chemical symbol for calcium?|Ca|C|Cl|Cm
+2|What is the chemical symbol for copper?|Cu|Co|Cp|Cr
+2|The number of protons in an atom is its…|atomic number|mass number|charge|isotope
+2|A strong acid has a pH close to…|1|7|10|14
+2|Atoms of the same element with different numbers of neutrons are…|isotopes|ions|molecules|compounds
+3|What is the chemical symbol for mercury?|Hg|Me|Mr|Hy
+3|What is the chemical symbol for antimony?|Sb|An|Am|At
+3|What is the lightest element?|Hydrogen|Helium|Lithium|Oxygen
+3|Which noble gas glows red-orange in classic signs?|Neon|Argon|Xenon|Krypton
+3|A substance that speeds up a reaction without being used up is a…|catalyst|solvent|reactant|precipitate`,
+'science/phys':`0|Which is heavier, 1 kg of feathers or 1 kg of rocks?|They weigh the same|The rocks|The feathers|It depends on the day
+0|What does a bulb need to light up in a circuit?|A complete loop|A broken wire|A magnet|A mirror
+0|What makes a swing slow down and stop?|Friction and air resistance|Gravity turning off|Magnets|Sunlight
+0|What helps you see faraway stars?|Telescope|Microscope|Stethoscope|Periscope
+0|What is the opposite of a push?|A pull|A lift|A spin|A drop
+1|What happens to most materials when they are heated?|They expand|They shrink|They vanish|They freeze
+1|The point a lever pivots on is the…|fulcrum|axle|pulley|wedge
+1|A ramp is which simple machine?|Inclined plane|Lever|Pulley|Screw
+1|What unit measures electric potential?|Volt|Watt|Ohm|Ampere
+1|Light bouncing off a mirror is called…|reflection|refraction|absorption|vibration
+2|What is the formula for speed?|distance ÷ time|time ÷ distance|mass × time|force ÷ mass
+2|Which color of visible light has the shortest wavelength?|Violet|Red|Yellow|Green
+2|What happens to sound in a vacuum?|It cannot travel|It travels faster|It gets louder|It turns into light
+2|Food stores which kind of energy?|Chemical energy|Kinetic energy|Nuclear energy|Sound energy
+2|What does a convex lens do to light rays?|Bends them together|Spreads them apart|Stops them|Speeds them up
+3|What is the SI unit of pressure?|Pascal|Newton|Joule|Watt
+3|Who described the law of universal gravitation?|Isaac Newton|Albert Einstein|Galileo Galilei|Johannes Kepler
+3|The first law of thermodynamics is about…|conservation of energy|entropy always rising|absolute zero|heat flowing cold to hot
+3|Waves bending around obstacles is called…|diffraction|refraction|reflection|interference
+3|An object's resistance to changes in its motion is…|inertia|friction|momentum|velocity`,
+'science/body':`0|Which body part do we hear with?|Ears|Eyes|Nose|Hands
+0|What covers and protects your whole body?|Skin|Hair|Bones|Nails
+0|Which body part helps you see?|Eyes|Ears|Nose|Mouth
+0|What keeps your teeth healthy?|Brushing them|Eating candy all day|Never drinking water|Chewing rocks
+0|Your heart is mostly made of…|muscle|bone|fat|hair
+0|How many fingers are on one hand, counting the thumb?|5|4|6|10
+1|What is the liquid part of blood called?|Plasma|Platelets|Marrow|Lymph
+1|Where are red blood cells made?|Bone marrow|Heart|Lungs|Skin
+1|What is the hardest substance in the human body?|Tooth enamel|Bone|Fingernail|Hair
+1|How many lungs do people have?|2|1|3|4
+1|What does the small intestine mainly absorb?|Nutrients from food|Oxygen|Sound|Light
+2|Which organ stores bile?|Gallbladder|Liver|Stomach|Pancreas
+2|What is the largest muscle in the body?|Gluteus maximus|Biceps|Heart|Tongue
+2|Tiny blood vessels between arteries and veins are…|capillaries|nerves|tendons|ligaments
+2|Which part of the brain is the largest?|Cerebrum|Cerebellum|Brainstem|Pituitary gland
+3|Which hormone lowers blood sugar?|Insulin|Adrenaline|Melatonin|Cortisol
+3|What is the medical name for the kneecap?|Patella|Femur|Tibia|Fibula
+3|How many pairs of ribs do most people have?|12|10|11|14
+3|What is the voice box called?|Larynx|Pharynx|Trachea|Epiglottis
+3|Which cells carry signals through the nervous system?|Neurons|Platelets|Red blood cells|Osteocytes`,
+'history/us':`0|Which holiday remembers the Pilgrims' harvest feast?|Thanksgiving|Halloween|Labor Day|Flag Day
+0|According to legend, who sewed the first American flag?|Betsy Ross|Martha Washington|Abigail Adams|Dolley Madison
+0|What is the national bird of the United States?|Bald eagle|Robin|Turkey|Cardinal
+0|The Liberty Bell is famous for its…|crack|gold color|giant size|glass body
+0|Which colony did the Pilgrims found in 1620?|Plymouth|Jamestown|Boston|New York
+1|What was the first permanent English settlement in America (1607)?|Jamestown|Plymouth|Roanoke|Boston
+1|The secret network that helped people escape slavery was the…|Underground Railroad|Oregon Trail|Santa Fe Trail|Pony Express
+1|Who led many escapes on the Underground Railroad?|Harriet Tubman|Susan B. Anthony|Clara Barton|Rosa Parks
+1|Which war was fought between the North and the South?|Civil War|Revolutionary War|War of 1812|Korean War
+1|The 1849 Gold Rush brought people to which state-to-be?|California|Alaska|Colorado|Nevada
+2|Who wrote "The Star-Spangled Banner"?|Francis Scott Key|Paul Revere|Thomas Paine|John Philip Sousa
+2|Which 1863 battle is called the turning point of the Civil War?|Gettysburg|Bull Run|Antietam|Shiloh
+2|Who wrote the 1776 pamphlet "Common Sense"?|Thomas Paine|Benjamin Franklin|John Adams|Samuel Adams
+2|What was the Trail of Tears?|The forced removal of Native nations|A gold rush route|A Civil War battle|A railroad line
+2|Which amendment ended slavery?|13th|14th|15th|19th
+3|Which 1787 deal created a two-house Congress?|Great Compromise|Missouri Compromise|Three-Fifths Compromise|Compromise of 1850
+3|What was the first U.S. constitution called?|Articles of Confederation|Bill of Rights|Federalist Papers|Mayflower Compact
+3|Which 1820 deal admitted Missouri as a slave state and Maine as a free state?|Missouri Compromise|Great Compromise|Compromise of 1850|Kansas-Nebraska Act
+3|What was Teapot Dome?|A 1920s government bribery scandal|A Boston protest|A Civil War fort|A New Deal program
+3|Which 1964 law banned discrimination based on race, religion or sex?|Civil Rights Act|Voting Rights Act|Fair Housing Act|Social Security Act`,
+'history/ancient':`0|Who made paper from the papyrus plant?|Ancient Egyptians|Vikings|Aztecs|Inca
+0|What were Egypt's giant stone tombs called?|Pyramids|Castles|Igloos|Lighthouses
+0|Which animal did ancient Egyptians famously honor?|Cats|Pandas|Kangaroos|Penguins
+0|What language did the ancient Greeks speak?|Greek|Latin|English|Arabic
+0|Roman soldiers were called…|legionaries|samurai|vikings|knights
+1|Who was the Greek god of the sea?|Poseidon|Zeus|Hades|Apollo
+1|Which ancient wonder stands at Giza?|The Great Pyramid|The Colossus|The Lighthouse|The Hanging Gardens
+1|Who was the Roman god of war?|Mars|Jupiter|Neptune|Apollo
+1|Which ancient civilization invented paper as we know it?|China|Egypt|Greece|Rome
+1|Which boy pharaoh's tomb was found in 1922?|Tutankhamun|Ramesses II|Khufu|Cleopatra
+2|Which Athenian philosopher was sentenced to drink hemlock?|Socrates|Plato|Aristotle|Pythagoras
+2|What was a Roman city's main public square called?|Forum|Agora|Colosseum|Senate
+2|The Code of Hammurabi came from which civilization?|Babylon|Egypt|Rome|China
+2|Which civilization built Chichén Itzá?|Maya|Inca|Aztec|Olmec
+2|The Silk Road linked China with…|the Mediterranean world|the Americas|Australia|Antarctica
+3|Who is called the Father of History?|Herodotus|Thucydides|Homer|Plutarch
+3|Which woman ruled Egypt as pharaoh around 1470 BC?|Hatshepsut|Cleopatra|Nefertiti|Nefertari
+3|Who founded the Persian Achaemenid Empire?|Cyrus the Great|Darius I|Xerxes I|Artaxerxes
+3|Which Roman emperor made Christianity legal in 313 AD?|Constantine|Nero|Augustus|Hadrian
+3|Which emperor built a wall across northern Britain around 122 AD?|Hadrian|Nero|Caligula|Augustus`,
+'history/medieval':`0|Large stone churches of medieval Europe were called…|cathedrals|pyramids|igloos|pagodas
+0|What did medieval knights mostly fight with?|Swords|Laser guns|Water balloons|Baseball bats
+0|Boys training to become knights were called…|squires|jesters|monks|bishops
+0|Who entertained kings with jokes and tricks?|Jesters|Squires|Knights|Bishops
+0|What kind of ships did the Vikings sail?|Longships|Submarines|Steamboats|Hovercraft
+1|The code of honor knights followed was called…|chivalry|feudalism|monarchy|democracy
+1|Which 1215 document limited King John's power?|Magna Carta|Bill of Rights|Domesday Book|Declaration of Arbroath
+1|Who won the Battle of Stirling Bridge for Scotland in 1297?|William Wallace|Robert the Bruce|Macbeth|Malcolm III
+1|Which country was Joan of Arc from?|France|England|Spain|Italy
+1|The Black Death was an outbreak of…|plague|smallpox|flu|measles
+2|Who wrote "The Canterbury Tales"?|Geoffrey Chaucer|William Shakespeare|Dante Alighieri|John Milton
+2|Who wrote "The Divine Comedy"?|Dante Alighieri|Petrarch|Boccaccio|Geoffrey Chaucer
+2|Which English king had six wives?|Henry VIII|Henry V|Richard III|Edward I
+2|What was the Domesday Book?|A survey of England made in 1086|A book of prayers|A map of the Crusades|A list of knights
+2|Which Viking explorer reached North America around 1000 AD?|Leif Erikson|Erik the Red|Ragnar Lothbrok|Harald Hardrada
+3|Which dynasty ruled China when Marco Polo visited?|Yuan|Ming|Tang|Song
+3|Who founded the Ottoman Empire?|Osman I|Suleiman the Magnificent|Mehmed II|Saladin
+3|Which Muslim leader retook Jerusalem in 1187?|Saladin|Suleiman the Magnificent|Osman I|Mehmed II
+3|What were the Wars of the Roses?|English civil wars over the throne|French religious wars|Crusades in Spain|Viking raids
+3|Baghdad was the capital of which empire in its golden age?|Abbasid Caliphate|Ottoman Empire|Mughal Empire|Byzantine Empire`,
+'history/modern':`0|What was the name of the disease behind the 2020 pandemic?|COVID-19|Polio|Measles|Smallpox
+0|Which country hosted the 2008 Summer Olympics?|China|Japan|Brazil|England
+0|Before airplanes, how did people cross oceans?|By ship|By train|By car|By rocket
+0|Which scientist came up with E = mc²?|Albert Einstein|Isaac Newton|Thomas Edison|Marie Curie
+0|Who broke baseball's color line in 1947?|Jackie Robinson|Babe Ruth|Hank Aaron|Willie Mays
+1|In what year did the first iPhone come out?|2007|2001|2012|1998
+1|The Cold War was a rivalry between…|the U.S. and the Soviet Union|France and Spain|China and Japan|Canada and Mexico
+1|Which country first landed people on the Moon?|United States|Soviet Union|China|France
+1|What was D-Day in 1944?|The Allied landing in Normandy|The end of World War I|The attack on Pearl Harbor|The fall of Berlin
+1|Who said "Ask not what your country can do for you"?|John F. Kennedy|Franklin D. Roosevelt|Ronald Reagan|Abraham Lincoln
+2|Who was India's first female prime minister?|Indira Gandhi|Benazir Bhutto|Sonia Gandhi|Sirimavo Bandaranaike
+2|What was the "Iron Curtain"?|The divide between communist East and democratic West Europe|A WWI fortress|A Russian palace|A Berlin museum
+2|In what year was the United Nations founded?|1945|1919|1955|1939
+2|Who led Cuba's 1959 revolution and then the country?|Fidel Castro|Hugo Chávez|Juan Perón|Augusto Pinochet
+2|Which country did the Soviet Union invade in 1979?|Afghanistan|Poland|Iran|Turkey
+3|Who was the last emperor of China?|Puyi|Cixi|Guangxu|Sun Yat-sen
+3|Which country first gave women the national vote, in 1893?|New Zealand|United States|United Kingdom|Finland
+3|What was the name of the Soviet dog launched into orbit in 1957?|Laika|Belka|Strelka|Zvezdochka
+3|In what year did euro coins and notes enter circulation?|2002|1999|1995|2008
+3|Who was the first Secretary-General of the United Nations?|Trygve Lie|Dag Hammarskjöld|U Thant|Kofi Annan`,
+'history/inventors':`0|Which invention keeps food cold at home?|Refrigerator|Oven|Toaster|Kettle
+0|What did Galileo use to study the night sky?|A telescope|A microscope|A compass|A clock
+0|What do we call a machine that runs programs and apps?|A computer|A radio|A toaster|A bicycle
+0|Which invention lets you see tiny germs?|Microscope|Telescope|Periscope|Stethoscope
+0|Whose ships were the Niña, the Pinta and the Santa María?|Christopher Columbus|Ferdinand Magellan|James Cook|Leif Erikson
+1|What did Henry Ford use to build cars faster?|The assembly line|Robots|3D printers|Steam shovels
+1|What did the Montgolfier brothers fly in 1783?|A hot air balloon|An airplane|A rocket|A helicopter
+1|Who was the first American to orbit Earth?|John Glenn|Alan Shepard|Neil Armstrong|Buzz Aldrin
+1|Which inventor came up with the lightning rod?|Benjamin Franklin|Thomas Edison|Nikola Tesla|Eli Whitney
+1|What did Louis Braille create?|A reading system for blind people|A type of bread|A printing press|A sign language
+2|Who was the first American in space?|Alan Shepard|John Glenn|Neil Armstrong|Gus Grissom
+2|What was Thomas Edison's New Jersey lab called?|Menlo Park|Silicon Valley|Bell Labs|Cape Canaveral
+2|Who was the first woman to win a Nobel Prize?|Marie Curie|Rosalind Franklin|Ada Lovelace|Jane Goodall
+2|Which explorer gave the Pacific Ocean its name?|Ferdinand Magellan|James Cook|Vasco Núñez de Balboa|Christopher Columbus
+2|Who built the first commercially successful steamboat in the U.S.?|Robert Fulton|James Watt|Eli Whitney|Samuel Morse
+3|Who worked out the structure of DNA with Francis Crick?|James Watson|Linus Pauling|Gregor Mendel|Louis Pasteur
+3|Who sailed the Kon-Tiki raft across the Pacific in 1947?|Thor Heyerdahl|Jacques Cousteau|Ernest Shackleton|Roald Amundsen
+3|Who co-invented the Aqua-Lung for scuba diving?|Jacques Cousteau|Thor Heyerdahl|William Beebe|Robert Ballard
+3|Who led the team that found the Titanic wreck in 1985?|Robert Ballard|Jacques Cousteau|James Cameron|Thor Heyerdahl
+3|Who first sailed around Africa's southern tip, in 1488?|Bartolomeu Dias|Vasco da Gama|Ferdinand Magellan|Henry the Navigator`,
+'history/presidents':`0|Which president appears on the penny and the $5 bill?|Abraham Lincoln|George Washington|Thomas Jefferson|Andrew Jackson
+0|Which president was nicknamed "Teddy"?|Theodore Roosevelt|Franklin D. Roosevelt|Harry S. Truman|Woodrow Wilson
+0|Which president is called the "Father of His Country"?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams
+0|Who becomes president if the president can no longer serve?|The vice president|The Speaker of the House|The Chief Justice|The Secretary of State
+0|How old must you be to become president?|35|18|25|40
+1|Which president wrote most of the Declaration of Independence?|Thomas Jefferson|George Washington|John Adams|James Madison
+1|Which president was in office during the Great Depression's start in 1929?|Herbert Hoover|Franklin D. Roosevelt|Calvin Coolidge|Warren G. Harding
+1|Which president was the first to reach age 100?|Jimmy Carter|Gerald Ford|Ronald Reagan|George H. W. Bush
+1|Which president said "Speak softly and carry a big stick"?|Theodore Roosevelt|Franklin D. Roosevelt|Woodrow Wilson|William McKinley
+1|Which president's wife Eleanor became a famous activist?|Franklin D. Roosevelt|Theodore Roosevelt|Harry S. Truman|Woodrow Wilson
+2|Which president led the U.S. at the end of World War II in Europe?|Harry S. Truman|Franklin D. Roosevelt|Dwight D. Eisenhower|Herbert Hoover
+2|Which president bought Florida from Spain in 1819?|James Monroe|James Madison|John Quincy Adams|Andrew Jackson
+2|Which president was nicknamed "Old Hickory"?|Andrew Jackson|Zachary Taylor|James K. Polk|William Henry Harrison
+2|Who was the first president to be impeached?|Andrew Johnson|Bill Clinton|Richard Nixon|Ulysses S. Grant
+2|Which president started the Peace Corps in 1961?|John F. Kennedy|Lyndon B. Johnson|Dwight D. Eisenhower|Jimmy Carter
+3|Which president was nicknamed "Rough and Ready"?|Zachary Taylor|Andrew Jackson|Ulysses S. Grant|Franklin Pierce
+3|Which president was the tallest, at about 6 feet 4 inches?|Abraham Lincoln|George Washington|Thomas Jefferson|Chester A. Arthur
+3|Which president was the first born in the 20th century?|John F. Kennedy|Lyndon B. Johnson|Richard Nixon|Gerald Ford
+3|Which president created the Environmental Protection Agency in 1970?|Richard Nixon|Lyndon B. Johnson|Jimmy Carter|Gerald Ford
+3|Who was the only president who had been head of the CIA?|George H. W. Bush|Gerald Ford|Richard Nixon|Dwight D. Eisenhower`,
+'science/weather':`0|What do we call frozen water falling as soft flakes?|Snow|Hail|Sleet|Fog
+0|What color is a clear daytime sky?|Blue|Green|Purple|Orange
+0|What do we use to stay dry in the rain?|An umbrella|Sunglasses|A fan|Sandals
+0|What forms on grass on cool, clear mornings?|Dew|Snow|Hail|Sand
+0|Which season is usually the hottest?|Summer|Winter|Spring|Fall
+1|A tropical storm with winds over 74 mph in the Atlantic is a…|hurricane|blizzard|drought|breeze
+1|Burning gasoline in cars releases which greenhouse gas?|Carbon dioxide|Helium|Neon|Hydrogen
+1|What is a weather forecaster's main job?|Predicting the weather|Measuring earthquakes|Studying stars|Mapping oceans
+1|Planting trees to replace cut forests is…|reforestation|deforestation|erosion|evaporation
+1|Clouds are made of tiny drops of water or…|ice crystals|smoke|sand|salt
+2|Cutting down forests on a large scale is called…|deforestation|reforestation|desertification|irrigation
+2|Gray, sheet-like clouds that cover the sky are…|stratus|cirrus|cumulus|cumulonimbus
+2|Tall thunderstorm clouds are called…|cumulonimbus|cirrus|stratus|altostratus
+2|Which renewable energy uses moving water?|Hydroelectric power|Solar power|Coal power|Geothermal power
+2|Sea levels rise as the climate warms mainly because…|ice melts and warm water expands|the Moon moves closer|rivers get longer|more fish are born
+3|What is a "heat island"?|A city that is warmer than the land around it|A volcanic island|A desert oasis|A warm ocean current
+3|What is the jet stream's typical direction across the U.S.?|West to east|East to west|North to south|South to north
+3|Clouds that look like stacked lenses near mountains are…|lenticular clouds|mammatus clouds|cirrus clouds|fog banks
+3|What is the main greenhouse gas released by cows and landfills?|Methane|Oxygen|Argon|Nitrogen
+3|What does a Stevenson screen hold?|Weather instruments|Movie projectors|Rain barrels|Telescopes`,
+'geography/capitals':`0|What is the capital of India?|New Delhi|Mumbai|Kolkata|Bangalore
+0|What is the capital of Peru?|Lima|Cusco|Quito|Arequipa
+0|What is the capital of Thailand?|Bangkok|Phuket|Chiang Mai|Hanoi
+0|What is the capital of Belgium?|Brussels|Antwerp|Bruges|Amsterdam
+0|What is the capital of Chile?|Santiago|Valparaíso|Lima|Buenos Aires
+1|What is the capital of Austria?|Vienna|Salzburg|Munich|Zurich
+1|What is the capital of Denmark?|Copenhagen|Oslo|Aarhus|Stockholm
+1|What is the capital of Finland?|Helsinki|Oslo|Tampere|Stockholm
+1|What is the capital of Hungary?|Budapest|Vienna|Prague|Debrecen
+1|What is the capital of Czechia?|Prague|Brno|Bratislava|Vienna
+2|What is the capital of Saudi Arabia?|Riyadh|Jeddah|Mecca|Dubai
+2|What is the capital of Iran?|Tehran|Isfahan|Baghdad|Shiraz
+2|What is the capital of Iraq?|Baghdad|Basra|Mosul|Tehran
+2|What is the capital of the Philippines?|Manila|Cebu City|Davao City|Quezon City
+2|What is the capital of Ukraine?|Kyiv|Kharkiv|Lviv|Odesa
+3|What is the capital of Eritrea?|Asmara|Massawa|Djibouti|Mogadishu
+3|What is the capital of Kyrgyzstan?|Bishkek|Osh|Tashkent|Almaty
+3|What is the capital of Mozambique?|Maputo|Beira|Harare|Lusaka
+3|What is the capital of Nicaragua?|Managua|León|Tegucigalpa|San José
+3|What is the capital of Azerbaijan?|Baku|Ganja|Tbilisi|Yerevan`,
+'geography/states':`0|The Statue of Liberty is in which state?|New York|Massachusetts|Florida|Virginia
+0|The Kentucky Derby horse race is held in which state?|Kentucky|Texas|Tennessee|Ohio
+0|Chicago is in which state?|Illinois|Michigan|Ohio|Indiana
+0|Which state is the Peach State?|Georgia|Florida|Alabama|South Carolina
+0|Which state is the Aloha State?|Hawaii|Florida|California|Alaska
+1|What is the capital of Georgia?|Atlanta|Savannah|Augusta|Macon
+1|What is the capital of Ohio?|Columbus|Cleveland|Cincinnati|Toledo
+1|What is the capital of Arizona?|Phoenix|Tucson|Flagstaff|Mesa
+1|Which state is the Golden State?|California|Nevada|Colorado|Alaska
+1|Which state is the Sunflower State?|Kansas|Nebraska|Iowa|Oklahoma
+2|What is the capital of Michigan?|Lansing|Detroit|Grand Rapids|Ann Arbor
+2|What is the capital of Colorado?|Denver|Boulder|Colorado Springs|Aurora
+2|What is the capital of Louisiana?|Baton Rouge|New Orleans|Shreveport|Lafayette
+2|Which state is the Green Mountain State?|Vermont|New Hampshire|Maine|Oregon
+2|Which state is the Granite State?|New Hampshire|Vermont|Maine|Massachusetts
+3|What is the capital of North Dakota?|Bismarck|Fargo|Grand Forks|Pierre
+3|What is the capital of Wyoming?|Cheyenne|Casper|Laramie|Jackson
+3|What is the capital of West Virginia?|Charleston|Morgantown|Wheeling|Huntington
+3|Which state joined the Union first after the original 13?|Vermont|Kentucky|Tennessee|Ohio
+3|Which state borders only one other state?|Maine|Alaska|Hawaii|Florida`,
+'geography/physical':`0|A small stream of water is called a…|creek|ocean|glacier|desert
+0|A tall landform rising high above the land around it is a…|mountain|valley|plain|lake
+0|The low land between hills or mountains is a…|valley|peak|plateau|cliff
+0|Which is the smallest ocean?|Arctic|Pacific|Atlantic|Indian
+0|A wide, flat area of grassland is a…|plain|mountain|canyon|cliff
+1|What is the longest river in Europe?|Volga|Danube|Rhine|Thames
+1|A group of islands is called an…|archipelago|peninsula|isthmus|delta
+1|Mount Everest is part of which mountain range?|Himalayas|Alps|Andes|Rockies
+1|Which ocean lies east of Africa?|Indian|Atlantic|Pacific|Arctic
+1|Which continent has the most countries?|Africa|Asia|Europe|South America
+2|A narrow strip of land joining two larger areas is an…|isthmus|archipelago|atoll|estuary
+2|A ring-shaped coral island is an…|atoll|isthmus|fjord|mesa
+2|Which mountains run down western North America?|Rocky Mountains|Appalachian Mountains|Andes|Ural Mountains
+2|The Strait of Magellan is at the tip of which continent?|South America|Africa|Asia|Australia
+2|The Great Rift Valley runs mostly through which continent?|Africa|Asia|Europe|South America
+3|Which mountain is tallest measured from base to peak?|Mauna Kea|Mount Everest|K2|Kilimanjaro
+3|What is the second-highest mountain in the world?|K2|Kangchenjunga|Lhotse|Makalu
+3|Which river flows through Baghdad?|Tigris|Euphrates|Jordan|Nile
+3|What is the largest lake in Africa?|Lake Victoria|Lake Tanganyika|Lake Malawi|Lake Chad
+3|Which strait separates Asia from North America?|Bering Strait|Strait of Gibraltar|Bosphorus|Strait of Hormuz`,
+'geography/countries':`0|India is on which continent?|Asia|Africa|Europe|Australia
+0|Argentina is on which continent?|South America|Africa|Europe|Asia
+0|Kenya is on which continent?|Africa|Asia|South America|Europe
+0|Which country is famous for maple syrup and moose?|Canada|Mexico|Brazil|Egypt
+0|Giant pandas come from which country?|China|Australia|Brazil|Canada
+1|Which country is famous for windmills and tulips?|Netherlands|Spain|Greece|Poland
+1|Which country shares the island of Hispaniola with Haiti?|Dominican Republic|Cuba|Jamaica|Puerto Rico
+1|Which country includes the island of Luzon?|Philippines|Indonesia|Japan|Malaysia
+1|Which small country sits in the Pyrenees between France and Spain?|Andorra|Monaco|Portugal|Luxembourg
+1|Which ocean borders Brazil?|Atlantic|Pacific|Indian|Arctic
+1|Which country is made of two main islands, North and South?|New Zealand|Japan|Philippines|Indonesia
+2|Which landlocked country lies between India and China?|Nepal|Bangladesh|Myanmar|Sri Lanka
+2|Which country is called the Land of Fire and Ice?|Iceland|Norway|Greenland|Finland
+2|Egypt has land on which two continents?|Africa and Asia|Africa and Europe|Asia and Europe|Africa and Australia
+2|Which country has the most natural lakes?|Canada|Finland|Russia|United States
+2|Most of the Kalahari Desert is in which country?|Botswana|Egypt|Morocco|Kenya
+3|Which country has the most Spanish speakers?|Mexico|Spain|Colombia|Argentina
+3|Which is the largest country lying entirely in Europe?|Ukraine|France|Germany|Spain
+3|Which country is almost surrounded by Senegal?|The Gambia|Guinea-Bissau|Mali|Mauritania
+3|What is the world's largest landlocked country?|Kazakhstan|Mongolia|Chad|Bolivia
+3|The Galápagos Islands belong to which country?|Ecuador|Peru|Chile|Colombia`,
+'geography/landmarks':`0|The Hollywood Sign is in which city?|Los Angeles|San Diego|Las Vegas|Phoenix
+0|The Lincoln Memorial is in which city?|Washington, D.C.|Philadelphia|New York City|Boston
+0|Times Square is in which city?|New York City|Chicago|Los Angeles|Boston
+0|Tower Bridge is in which city?|London|Paris|Dublin|Amsterdam
+0|The Empire State Building is in which city?|New York City|Chicago|Philadelphia|Boston
+1|The Arc de Triomphe is in which city?|Paris|Rome|Madrid|Brussels
+1|Red Square is in which city?|Moscow|Saint Petersburg|Kyiv|Minsk
+1|Table Mountain overlooks which city?|Cape Town|Johannesburg|Nairobi|Durban
+1|Uluru is in which country?|Australia|New Zealand|South Africa|Chile
+1|The CN Tower is in which city?|Toronto|Vancouver|Montreal|Chicago
+2|Ha Long Bay is in which country?|Vietnam|Thailand|Philippines|China
+2|Charles Bridge is in which city?|Prague|Vienna|Budapest|Kraków
+2|The Golden Temple of Amritsar is in which country?|India|Thailand|Myanmar|Nepal
+2|Mont-Saint-Michel is in which country?|France|Belgium|Ireland|Spain
+2|The Matterhorn sits on the border of Switzerland and…|Italy|France|Austria|Germany
+3|The Terracotta Army is near which city?|Xi'an|Beijing|Shanghai|Nanjing
+3|The rock-cut churches of Lalibela are in which country?|Ethiopia|Egypt|Morocco|Sudan
+3|The temples of Bagan are in which country?|Myanmar|Cambodia|Laos|Thailand
+3|Cappadocia's "fairy chimneys" are in which country?|Turkey|Greece|Iran|Morocco
+3|The Sigiriya rock fortress is in which country?|Sri Lanka|India|Nepal|Bangladesh`,
+'geography/cities':`0|Los Angeles is in which U.S. state?|California|Texas|Florida|Nevada
+0|Miami is in which U.S. state?|Florida|Georgia|Texas|California
+0|Venice is in which country?|Italy|France|Spain|Greece
+0|Berlin is in which country?|Germany|Austria|Poland|France
+0|Mexico City is in which country?|Mexico|Spain|Peru|Colombia
+1|Which U.S. city is nicknamed the Mile High City?|Denver|Salt Lake City|Phoenix|Seattle
+1|Which U.S. city is called Sin City?|Las Vegas|Reno|Miami|Atlantic City
+1|Which U.S. city is the Emerald City?|Seattle|Portland|San Francisco|Dublin
+1|Which city is called the Big Smoke?|London|Manchester|Chicago|Paris
+1|Edinburgh is in which country?|Scotland|Ireland|Wales|England
+2|Marseille is in which country?|France|Italy|Spain|Monaco
+2|Zurich is in which country?|Switzerland|Austria|Germany|Sweden
+2|Lyon is in which country?|France|Belgium|Switzerland|Italy
+2|Osaka is in which country?|Japan|China|South Korea|Taiwan
+2|Melbourne is in which country?|Australia|New Zealand|South Africa|Canada
+3|Tbilisi is in which country?|Georgia|Armenia|Azerbaijan|Turkey
+3|Medellín is in which country?|Colombia|Venezuela|Peru|Mexico
+3|Gdańsk is in which country?|Poland|Germany|Lithuania|Denmark
+3|Kathmandu is in which country?|Nepal|Bhutan|India|Bangladesh
+3|Which city was once called Saigon?|Ho Chi Minh City|Hanoi|Bangkok|Phnom Penh
+3|Which city was once called Peking in English?|Beijing|Shanghai|Nanjing|Hong Kong`};
+for(const k in EXTRA3)EXTRA[k]=(EXTRA[k]?EXTRA[k]+'\n':'')+EXTRA3[k];
+LM.push(['Hollywood Sign','Hollywood_Sign'],['Lincoln Memorial','Lincoln_Memorial'],['Times Square','Times_Square'],['Tower Bridge','Tower_Bridge'],['Empire State','Empire_State_Building'],['Arc de Triomphe','Arc_de_Triomphe'],['Red Square','Red_Square'],['Table Mountain','Table_Mountain'],['Uluru','Uluru'],['CN Tower','CN_Tower'],['Ha Long','Ha_Long_Bay'],['Charles Bridge','Charles_Bridge'],['Golden Temple','Golden_Temple'],['Mont-Saint-Michel','Mont-Saint-Michel'],['Matterhorn','Matterhorn'],['Terracotta','Terracotta_Army'],['Lalibela','Lalibela'],['Bagan','Bagan'],['Cappadocia','Cappadocia'],['Sigiriya','Sigiriya']);
+CDATA.push(...`1|Haiti|HT
+1|Dominican Republic|DO
+1|Panama|PA
+1|Costa Rica|CR
+1|Bahamas|BS
+2|Guatemala|GT
+2|Honduras|HN
+2|Bolivia|BO
+2|Algeria|DZ
+2|Tunisia|TN
+2|Serbia|RS
+2|Bulgaria|BG
+2|Luxembourg|LU
+3|Albania|AL
+3|Botswana|BW
+3|Namibia|NA
+3|Zambia|ZM
+3|Rwanda|RW
+3|Oman|OM
+3|Kyrgyzstan|KG
+3|Brunei|BN`.split('\n').map(line=>{const p=line.split('|');return{l:+p[0],n:p[1],f:flagOf(p[2])}}));
+
 const POOL={};
 for(const s in TOPICS){if(s==='math')continue;for(const [id,name,w,txt] of TOPICS[s]){if(s==='geography'&&id==='flags')continue;const lmk=s==='geography'&&id==='landmarks';POOL[s+'/'+id]=(txt.trim()+'\n'+(EXTRA[s+'/'+id]||'')).trim().split('\n').map(line=>{const p=line.split('|');const l=+p[0];if(w)return{l,q:'Which spelling is correct?',c:p[1],o:p.slice(1)};const it={l,q:p[1],c:p[2],o:p.slice(2)};if(lmk){const m=LM.find(x=>p[1].includes(x[0]));if(m)it.img=m[1]}return it})}}
 const topicsOf=s=>TOPICS[s].map(t=>({id:t[0],name:t[1]}));
@@ -1507,14 +2385,38 @@ const MG={
   if(l===2){const m=R(2,9),b=R(1,20);return mq(`${m}x + ${b} = ${m*x+b}. What is x?`,x)}
   if(R(0,1)){const m=R(2,6),b=R(1,9);return mq(`${m}(x + ${b}) = ${m*(x+b)}. What is x?`,x)}
   const y=R(4,15);return mq(`x² = ${y*y}, and x is positive. What is x?`,y)}};
-function getQs(sub,topic,lv){
- if(sub==='geography'&&topic==='flags'){const u=new Set();return Array.from({length:7},()=>flagQ(lv,u))}
- if(sub==='math'){const keys=Object.keys(MG);return Array.from({length:7},()=>MG[topic==='mix'?keys[R(0,keys.length-1)]:topic](lv))}
+MG.money=function(l){const dol=c=>'$'+(c/100).toFixed(2),tm=m=>(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0'),t=R(0,2);
+ if(l===0){if(t===0){const n=R(2,8);return mq(`How many cents are ${n} quarters?`,n*25,25,c=>c+'¢')}
+  if(t===1){const d=R(1,5),k=R(1,5);return mq(`${d} dimes and ${k} nickels make how many cents?`,d*10+k*5,5,c=>c+'¢')}
+  const h=R(1,4);return mq(`How many minutes are in ${h} hour${h>1?'s':''}?`,h*60,15)}
+ if(l===1){if(t===0){const cost=R(5,95)*5;return mq(`You pay $5.00 for a snack that costs ${dol(cost)}. How much change do you get?`,500-cost,25,dol)}
+  if(t===1){const s=R(16,40)*15,d=R(3,10)*15,len=[Math.floor(d/60)?Math.floor(d/60)+' h':'',d%60?d%60+' min':''].filter(Boolean).join(' ');return mq(`A show starts at ${tm(s)} and lasts ${len}. What time does it end?`,s+d,15,tm)}
+  const w=R(2,9);return mq(`How many days are in ${w} weeks?`,w*7,7)}
+ if(l===2){if(t===0){const n=R(2,6),p=R(3,15)*100+[0,25,50,75][R(0,3)];return mq(`${n} tickets cost ${dol(p)} each. What is the total?`,n*p,25,dol)}
+  if(t===1){const m=R(2,20)*5;return mq(`How many seconds are in ${m} minutes?`,m*60,60)}
+  const s=R(24,40)*15,d=R(5,16)*10;return mq(`A train leaves at ${tm(s)} and arrives at ${tm(s+d)}. How many minutes is the trip?`,d,10)}
+ if(t===0){const p=R(2,10)*20,x=[10,20,25,50][R(0,3)];return mq(`A $${p} jacket is ${x}% off. What is the sale price?`,p*(100-x)/100,2,v=>'$'+v)}
+ if(t===1){const P=R(1,10)*100,r=[2,3,4,5,10][R(0,4)],y=R(2,5);return mq(`$${P} earns ${r}% simple interest per year. How much interest after ${y} years?`,P*r*y/100,5,v=>'$'+v)}
+ const n=R(2,4);return R(0,1)?mq(`How many hours are in ${n} days?`,n*24,24):mq(`How many minutes are in ${n} days?`,n*1440,60)};
+
+function getQs(sub,topic){
+ if(sub==='geography'&&topic==='flags'){const u=new Set();return Array.from({length:7},()=>{const l=R(0,3),q=flagQ(l,u);q.l=l;return q})}
+ if(sub==='math'){const keys=Object.keys(MG),out=[],seen=new Set();let tries=0;while(out.length<7&&tries++<200){const l=R(0,3),q=MG[topic==='mix'?keys[R(0,keys.length-1)]:topic](l);if(seen.has(q.q)&&tries<150)continue;seen.add(q.q);q.l=l;out.push(q)}return out}
  const pool=topic==='mix'?TOPICS[sub].flatMap(t=>POOL[sub+'/'+t[0]]||[]):POOL[sub+'/'+topic];
- let qs=shuf(shuf(pool.slice()).sort((a,b)=>Math.abs(a.l-lv)-Math.abs(b.l-lv)).slice(0,7)).map(p=>({q:p.q,c:p.c,img:p.img,o:shuf(p.o.slice())}));
- if(sub==='geography'&&topic==='mix'){const u=new Set();qs=qs.map(q=>Math.random()<1/TOPICS.geography.length?flagQ(lv,u):q)}
+ let qs=shuf(pool.slice()).slice(0,7).map(p=>({q:p.q,c:p.c,img:p.img,l:p.l,o:shuf(p.o.slice())}));
+ if(sub==='geography'&&topic==='mix'){const u=new Set();qs=qs.map(q=>{if(Math.random()<1/TOPICS.geography.length){const l=R(0,3),f=flagQ(l,u);f.l=l;return f}return q})}
  return qs}
 
+
+/* ---------- subject clip-art (hand-drawn SVG, 64×64) ---------- */
+const ICON={
+math:`<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1d1a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="6" width="38" height="52" rx="7" fill="#ffd84d"/><rect x="19" y="12" width="26" height="12" rx="3" fill="#c8f7e1"/><path d="M36 18h5" stroke-width="2.5"/><rect x="19" y="30" width="7" height="6" rx="2" fill="#fff"/><rect x="28.5" y="30" width="7" height="6" rx="2" fill="#fff"/><rect x="38" y="30" width="7" height="6" rx="2" fill="#ff5a5f"/><rect x="19" y="40" width="7" height="6" rx="2" fill="#fff"/><rect x="28.5" y="40" width="7" height="6" rx="2" fill="#fff"/><rect x="38" y="40" width="7" height="12" rx="2" fill="#38bdf8"/><rect x="19" y="49" width="16.5" height="4" rx="2" fill="#fff" stroke-width="2.5"/></svg>`,
+spelling:`<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1d1a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="26" width="30" height="30" rx="5" fill="#fff"/><path d="M13 49l8-17 8 17M16 43h10" stroke="#d62f32" stroke-width="3.5"/><g transform="rotate(40 44 30)"><rect x="38" y="4" width="12" height="36" rx="2" fill="#ffd84d"/><rect x="38" y="4" width="12" height="7" rx="2" fill="#ff9ec8"/><path d="M38 40l6 12 6-12z" fill="#f2d2a9"/><path d="M42.3 48.6l1.7 3.4 1.7-3.4z" fill="#1d1a14"/><path d="M44 14v24" stroke-width="2"/></g></svg>`,
+grammar:`<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1d1a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M30 8h24a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-4l1 7-8-7H30a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#ffd84d"/><path d="M8 22h30a5 5 0 0 1 5 5v17a5 5 0 0 1-5 5H22l-10 8 2-8H8a5 5 0 0 1-5-5V27a5 5 0 0 1 5-5z" fill="#fff"/><circle cx="15" cy="40" r="3.8" fill="#7a45d8" stroke="none"/><path d="M11.6 39.5C11.4 34 15 31 18.5 30" stroke="#7a45d8" stroke-width="3.2"/><circle cx="26" cy="40" r="3.8" fill="#7a45d8" stroke="none"/><path d="M22.6 39.5C22.4 34 26 31 29.5 30" stroke="#7a45d8" stroke-width="3.2"/><path d="M32 40h6" stroke="#7a45d8" stroke-width="3"/><path d="M37 16h14M37 22h9" stroke-width="2.5"/></svg>`,
+science:`<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1d1a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M25 6h14M27 6v16L13 50a5 5 0 0 0 4.5 7.5h29A5 5 0 0 0 51 50L37 22V6" fill="#fff"/><path d="M18.5 40h27l5.5 10a5 5 0 0 1-4.5 7.5h-29A5 5 0 0 1 13 50z" fill="#93f0c8"/><circle cx="26" cy="49" r="2.5" fill="#fff" stroke-width="2"/><circle cx="35" cy="46" r="1.8" fill="#fff" stroke-width="2"/><circle cx="46" cy="14" r="3.5" fill="#93f0c8" stroke-width="2.5"/><circle cx="52" cy="6.5" r="2.3" fill="#93f0c8" stroke-width="2"/><path d="M28 30h4" stroke-width="2.5"/></svg>`,
+history:`<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1d1a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 14h48l-4 6H12z" fill="#fff3c4"/><path d="M14 8h36l6 6H8z" fill="#fff3c4"/><rect x="15" y="20" width="34" height="5" fill="#fff3c4"/><rect x="18" y="25" width="28" height="23" fill="#fff3c4"/><path d="M25 27v19M32 27v19M39 27v19" stroke-width="2.5"/><rect x="13" y="48" width="38" height="5" fill="#fff3c4"/><rect x="9" y="53" width="46" height="6" rx="1.5" fill="#fff3c4"/></svg>`,
+geography:`<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1d1a14" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M47 9a24 24 0 0 1-30 37" stroke-width="3.5"/><path d="M32 47v7M22 58h20" stroke-width="3.5"/><circle cx="30" cy="26" r="19" fill="#8fd8ff"/><path d="M17 18c4-3 9-2 10 2s-3 5-1 9-5 6-8 4-5-11-1-15zM33 11c5 0 9 3 10 7-3 1-6-1-8 1s2 6-2 8-6-3-5-7 1-9 5-9zM36 35c3-2 7-1 8 2s-3 6-6 6-4-6-2-8z" fill="#22b573" stroke-width="2.5"/></svg>`};
+SUBJ.forEach(s=>{s.icon=ICON[s.id]});
 
 /* ================= app shell ================= */
 const app=$('#app'),view=$('#view'),layer=$('#layer');
@@ -1527,6 +2429,7 @@ const lvlFloor=l=>50*(l-1)**2;
 const prog=xp=>{const l=lvlOf(xp);return (xp-lvlFloor(l))/(lvlFloor(l+1)-lvlFloor(l))};
 const title=l=>l<3?'Rookie':l<5?'Contender':l<8?'Challenger':l<12?'Champion':'Legend';
 const SUBOF=id=>SUBJ.find(s=>s.id===id);
+const bestOf=pre=>{let m=-1;for(const k in P.best)if(k.startsWith(pre)&&P.best[k]>m)m=P.best[k];return m};
 const topicName=(s,t)=>t==='mix'?'Mixed '+s.name:topicsOf(s.id).find(x=>x.id===t).name;
 const TAG={math:'Every problem has a solution',spelling:'Letter-perfect or bust',grammar:"Their, there, they're",science:'Lab coats optional',history:'Been there, done that',geography:'Wander the whole world'};
 function qCount(sid,tid){if(sid==='math')return'∞';if(tid==='flags')return CDATA.length;
@@ -1567,7 +2470,7 @@ $('#bar').addEventListener('click',e=>{if(e.target.closest('#bk'))back();else if
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tb');if(!b)return;b.dataset.tab==='quick'?quickPlay():tab(b.dataset.tab)});
 
 /* ---------- rows ---------- */
-const tileOf=(s,size)=>`<div class="tile" style="background:${s.c}${size?`;width:${size}px;height:${size}px`:''}">${s.g}</div>`;
+const tileOf=(s,size)=>`<div class="tile" style="background:${s.c}${size?`;width:${size}px;height:${size}px`:''}">${s.icon}</div>`;
 function rowTopic(sid,tid,rib){const s=SUBOF(sid);return`<button class="rowc" data-act="topic" data-a="${sid}|${tid}">${tileOf(s)}<div class="tx"><b>${esc(topicName(s,tid))}</b><small>${esc(s.name)}</small></div>${rib?`<span class="rib">${rib}</span>`:I.chev}</button>`}
 function rowResult(e){const s=SUBOF(e.s),col=e.r==='win'?'var(--ok)':e.r==='loss'?'var(--bad)':'#9b9b9b';
  return`<button class="rowc" data-act="topic" data-a="${e.s}|${e.t}"><div class="wl" style="background:${col}">${e.r==='win'?'W':e.r==='loss'?'L':'D'}</div><div class="tx"><b>You ${e.r==='win'?'beat':e.r==='loss'?'lost to':'tied'} ${esc(e.o)}</b><small>${Number(e.me)}–${Number(e.op)} · ${esc(e.tn)} · ${ago(e.at)}</small></div>${avatar(e.o,40)}</button>`}
@@ -1591,22 +2494,22 @@ const V={
   <section class="sec purple"><h2>Subjects</h2>${SUBJ.map(rowSubject).join('')}</section>
   <section class="feed"><h2>Your activity</h2>${feed.length?feed.map(feedItem).join(''):'<p class="empty">Your wins, level-ups and rivalries show up here.</p>'}</section>
   <div class="soon"><div class="tile" style="background:var(--coral)">${I.star.replace('<svg','<svg width="22" height="22"')}</div><div><b>Accounts are coming soon!</b><p>Keep your progress on every device and play real people head to head. Until then, opponents are practice bots.</p></div></div>`}},
- topics(){return{title:'Topics',html:`<p class="hint">Pick a subject to see its topics</p><div class="tgrid">${SUBJ.map(s=>`<button class="tcard" data-act="subject" data-a="${s.id}"><div class="g" style="background:${s.c}">${s.g}</div><div class="t"><b>${s.name}</b><small>${topicsOf(s.id).length} topics · Level ${lvlOf(P.sx[s.id]||0)}</small></div></button>`).join('')}</div>`}},
- subject(sid){const s=SUBOF(sid),best=Math.max(-1,...LV.map((_,i)=>P.best[sid+'-'+i]??-1));
+ topics(){return{title:'Topics',html:`<p class="hint">Pick a subject to see its topics</p><div class="tgrid">${SUBJ.map(s=>`<button class="tcard" data-act="subject" data-a="${s.id}"><div class="g" style="background:${s.c}">${s.icon}</div><div class="t"><b>${s.name}</b><small>${topicsOf(s.id).length} topics · Level ${lvlOf(P.sx[s.id]||0)}</small></div></button>`).join('')}</div>`}},
+ subject(sid){const s=SUBOF(sid),best=bestOf(sid+'-');
   return{title:s.name,html:`<div class="hero"><h2>${s.name}</h2><p class="tag">${esc(TAG[sid])}</p>
-   <div class="hgrid"><div class="bigtile" style="background:${s.c}">${s.g}</div><div>
+   <div class="hgrid"><div class="bigtile" style="background:${s.c}">${s.icon}</div><div>
     <button class="hbtn" data-act="play" data-a="${sid}|mix"><span class="ic" style="background:var(--coral)">${I.bolt}</span>Play mixed</button>
     <button class="hbtn" data-act="ranks"><span class="ic" style="background:var(--purple)">${I.trophy}</span>Rankings</button></div></div>
    <div class="stats3"><div><small>YOUR LEVEL</small><b>${lvlOf(P.sx[sid]||0)}</b></div><div><small>BEST SCORE</small><b>${best<0?'–':best}</b></div><div><small>QUESTIONS</small><b>${qCount(sid,'mix')}</b></div></div></div>
    <div class="subl"><h3>Topics in ${s.name}</h3>${rowTopic(sid,'mix')}${topicsOf(sid).map(t=>rowTopic(sid,t.id)).join('')}</div>`}},
- topic(a){const[sid,tid]=a.split('|'),s=SUBOF(sid),fav=P.fav.includes(a),best=Math.max(-1,...LV.map((_,i)=>P.best[sid+'-'+tid+'-'+i]??-1));
+ topic(a){const[sid,tid]=a.split('|'),s=SUBOF(sid),fav=P.fav.includes(a),best=bestOf(sid+'-'+tid+'-');
   return{title:topicName(s,tid),html:`<div class="hero"><h2>${esc(topicName(s,tid))}</h2><p class="tag">${esc(s.name)} · ${esc(TAG[sid])}</p>
-   <div class="hgrid"><div class="bigtile" style="background:${s.c}">${s.g}</div><div>
+   <div class="hgrid"><div class="bigtile" style="background:${s.c}">${s.icon}</div><div>
     <button class="hbtn" data-act="play" data-a="${a}"><span class="ic" style="background:var(--coral)">${I.bolt}</span>Play</button>
     <button class="hbtn" data-act="fav" data-a="${a}"><span class="ic" style="background:${fav?'var(--gold)':'var(--green)'}">${I.star}</span>${fav?'Favorited':'Favorite'}</button>
     <button class="hbtn" data-act="ranks"><span class="ic" style="background:var(--purple)">${I.trophy}</span>Rankings</button></div></div>
    <div class="stats3"><div><small>YOUR LEVEL</small><b>${lvlOf(P.sx[sid]||0)}</b></div><div><small>BEST SCORE</small><b>${best<0?'–':best}</b></div><div><small>QUESTIONS</small><b>${qCount(sid,tid)}</b></div></div></div>
-   <p class="note" style="padding-top:16px">7 questions · 10 seconds each · faster answers score more · round 7 counts double</p>`}},
+   <p class="note" style="padding-top:16px">7 questions from easy to expert, all mixed · 10 seconds each · faster answers score more · round 7 counts double</p>`}},
  ranks(){return{title:'Rankings',html:`<div class="seg" role="group" aria-label="Leaderboard period"><button data-act="seg" data-a="weekly">This week</button><button data-act="seg" data-a="all">All time</button></div><div class="rk" id="rk"></div><p class="note" id="rkN"></p>`,after:loadBoard}},
  profile(){const L=lvlOf(P.xp),since=new Date(P.since).toLocaleDateString(undefined,{month:'short',year:'numeric'});
   return{title:'Profile',html:`<div class="cover"><div class="pav">${avatar(P.name,128)}${BADGES.map((b,i)=>`<span class="badge b${i+1}${b.ok()?'':' off'}" style="background:${b.c}" title="${b.n}">${b.i}</span>`).join('')}</div>
@@ -1614,25 +2517,19 @@ const V={
    <div class="pbtns"><button class="hbtn" data-act="quick"><span class="ic" style="background:var(--coral)">${I.bolt}</span>Play</button><button class="hbtn" data-act="name"><span class="ic" style="background:var(--teal)">${I.pencil}</span>Edit name</button></div></div>
    <div class="ptiles"><div><b>${L}</b><small>LEVEL</small></div><div><b>${P.xp.toLocaleString()}</b><small>XP</small></div><div><b>${P.played}</b><small>PLAYED</small></div><div><b>${P.played?Math.round(P.wins/P.played*100)+'%':'–'}</b><small>WIN RATE</small></div></div>
    <div class="blist"><h3>Badges</h3>${BADGES.map(b=>`<div class="bge"><span class="badge${b.ok()?'':' off'}" style="background:${b.c}">${b.i}</span><div><b>${b.n}</b><small>${b.ok()?'Unlocked':b.d}</small></div></div>`).join('')}</div>
-   <div class="blist"><h3>Best scores</h3>${SUBJ.map(s=>`<div class="rowc" style="cursor:default">${tileOf(s,38)}<div class="tx"><b>${s.name}</b><small>Level ${lvlOf(P.sx[s.id]||0)}</small></div><div class="bests">${LV.map((l,i)=>{const v=P.best[s.id+'-'+i];return`<span class="${v!=null?'has':''}" title="${l}">${l[0]} ${v??'–'}</span>`}).join('')}</div></div>`).join('')}</div>
+   <div class="blist"><h3>Best scores</h3>${SUBJ.map(s=>`<div class="rowc" style="cursor:default">${tileOf(s,38)}<div class="tx"><b>${s.name}</b><small>Level ${lvlOf(P.sx[s.id]||0)}</small></div><div class="bests">${(v=>`<span class="${v>=0?'has':''}">Best ${v>=0?v:'–'}</span>`)(bestOf(s.id+'-'))}</div></div>`).join('')}</div>
    <div class="soon"><div class="tile" style="background:var(--coral)">${I.star.replace('<svg','<svg width="22" height="22"')}</div><div><b>Accounts are coming soon!</b><p>Your progress is saved on this device for now.</p></div></div>`}}};
 const BADGES=[{n:'First win',d:'Win a match',c:'#22b573',i:I.trophy,ok:()=>P.wins>=1},{n:'Regular',d:'Play 10 matches',c:'#3b82f6',i:I.flame,ok:()=>P.played>=10},{n:'Sharpshooter',d:'Get all 7 right in one match',c:'#8b5cf6',i:I.target,ok:()=>(P.perfect||0)>=1},{n:'High flyer',d:'Reach level 5',c:'#ff8a3d',i:I.rocket,ok:()=>lvlOf(P.xp)>=5}];
 
 view.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||!view.contains(el))return;const a=el.dataset.a||'';
  switch(el.dataset.act){case'subject':go('subject',a);break;case'topic':go('topic',a);break;case'ranks':tab('ranks');break;case'quick':quickPlay();break;case'name':askName(null,true);break;
-  case'play':{const[s,t]=a.split('|');openLevels(s,t);break}
+  case'play':{const[s,t]=a.split('|');launch(s,t);break}
   case'fav':{const i=P.fav.indexOf(a);i<0?P.fav.unshift(a):P.fav.splice(i,1);save();const keep=view.scrollTop;render();view.scrollTop=keep;toast(i<0?'Added to favorites':'Removed from favorites');break}
   case'seg':bMode=a;paintRanks();break}});
 
 /* ---------- sheets ---------- */
-function openLevels(sid,tid){const s=SUBOF(sid);
- layer.innerHTML=`<div class="ovl"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lvT"><h2 id="lvT">Pick a level</h2><p class="sub">${esc(topicName(s,tid))}</p>
- ${LV.map((l,i)=>{const b=P.best[sid+'-'+tid+'-'+i];return`<button class="lvopt" data-lv="${i}"><span class="pips">${[0,1,2,3].map(k=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span><span><b>${l}</b><small>${LVD[i]}</small></span><span class="best">${b!=null?'Best '+b:''}</span></button>`}).join('')}
- <button class="sbtn" data-close>Cancel</button></div></div>`;
- layer.querySelector('.lvopt').focus();
- layer.onclick=e=>{const b=e.target.closest('.lvopt');if(b){launch(sid,tid,+b.dataset.lv);return}if(e.target.closest('[data-close]')||e.target.classList.contains('ovl'))closeLayer()}}
-function launch(sid,tid,lv){P.lastLv=lv;save();closeLayer();const go2=()=>startMatch(sid,tid,lv);if(online&&!P.claimed)askName(go2);else go2()}
-function quickPlay(){const s=SUBJ[R(0,SUBJ.length-1)];launch(s.id,'mix',P.lastLv||0)}
+function launch(sid,tid){closeLayer();const go2=()=>startMatch(sid,tid);if(online&&!P.claimed)askName(go2);else go2()}
+function quickPlay(){const s=SUBJ[R(0,SUBJ.length-1)];launch(s.id,'mix')}
 function askName(cb,edit){
  layer.innerHTML=`<div class="ovl mid"><form class="sheet" id="nmF" role="dialog" aria-modal="true" aria-labelledby="nmT"><h2 id="nmT">${edit?'Change your name':'Pick your player name'}</h2>
  <p class="sub">${edit?'Names are one of a kind. Your old name frees up for someone else.':'This is how you show up in Rankings. Every name is one of a kind, so grab yours.'}</p>
@@ -1650,11 +2547,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.innerHTML)clo
 const ROUNDS=7,TIME=10000,ACC=[.55,.6,.66,.72],MAX=ROUNDS*20+20;
 let M=null,rid=0,raf=0;
 function stopMatch(){rid++;cancelAnimationFrame(raf);M=null}
-function startMatch(sid,tid,lv){stopMatch();const my=rid,sub=SUBOF(sid),name=BOTS[R(0,BOTS.length-1)];
- M={sub,lv,topic:tid,tname:topicName(sub,tid),qs:getQs(sid,tid,lv),i:0,me:0,op:0,opp:{name,lv:R(1,4)+lv*3},log:[]};
+function startMatch(sid,tid){stopMatch();const my=rid,sub=SUBOF(sid),name=BOTS[R(0,BOTS.length-1)];
+ M={sub,topic:tid,tname:topicName(sub,tid),qs:getQs(sid,tid),i:0,me:0,op:0,opp:{name,lv:R(2,9)},log:[]};
  M.qs.forEach(q=>{if(q.img)wikiImg(q.img)});
  closeLayer();app.classList.add('full');
- view.innerHTML=`<div class="arena"><div class="mm"><h2>Finding an opponent…</h2><p style="color:#bbb;font-weight:800;margin:0">${esc(M.tname)} · ${LV[lv]}</p>
+ view.innerHTML=`<div class="arena"><div class="mm"><h2>Finding an opponent…</h2><p style="color:#bbb;font-weight:800;margin:0">${esc(M.tname)} · All levels mixed</p>
   <div class="vs">${avatar(P.name,96,'border:5px solid var(--you)')}<div class="vsb">${I.bolt.replace('<svg','<svg width="24" height="24"')}</div><div id="mmO" class="av pulse" style="width:96px;height:96px;font-size:40px;background:#555;border:5px solid var(--them)">?</div></div>
   <div id="mmN" style="min-height:52px"></div></div></div>`;view.scrollTop=0;
  setTimeout(()=>{if(my!==rid)return;const o=$('#mmO');o.classList.remove('pulse');o.style.background=hue(name);o.textContent=name[0];$('#mmN').innerHTML=`<b style="font-size:20px">${esc(name)}</b><br><span class="bot">Practice bot · Level ${M.opp.lv}</span>`},1300);
@@ -1675,7 +2572,7 @@ function round(){const my=rid,q=M.qs[M.i],last=M.i===ROUNDS-1,C=2*Math.PI*26;
  if(q.img){const idx=M.i;wikiImg(q.img).then(u=>{if(my!==rid||!M||M.i!==idx||!u)return;const f=$('#lmF'),im=$('#lmI');if(!f||!im)return;im.onload=()=>f.classList.remove('hide');im.src=u})}
  const st={me:null,op:null,t0:0,done:false,live:false};
  const pts=ms=>{const left=Math.max(0,TIME-ms);return Math.max(2,Math.ceil(20*left/TIME))*(last?2:1)};
- const botMs=R(1500,8800)-M.lv*500,botRight=Math.random()<ACC[M.lv];
+ const ql=q.l==null?1:q.l,botMs=R(1500,8800)-ql*400,botRight=Math.random()<[.75,.66,.56,.46][ql];
  const wrongs=q.o.filter(o=>o!==q.c),botPick=botRight?q.c:wrongs[R(0,wrongs.length-1)];
  const botGo=()=>setTimeout(()=>{if(my!==rid||st.done)return;st.op={pick:botPick,ms:botMs};$('#oSt').textContent='Answered';check()},botMs);
  $('.ans').addEventListener('click',e=>{const b=e.target.closest('.a');if(!b||!st.live||st.me||st.done)return;st.me={pick:q.o[+b.dataset.k],ms:performance.now()-st.t0};b.classList.add('mine');document.querySelectorAll('.a').forEach(x=>x.disabled=true);check()});
@@ -1699,15 +2596,15 @@ function round(){const my=rid,q=M.qs[M.i],last=M.i===ROUNDS-1,C=2*Math.PI*26;
 function results(){const m=M,win=m.me>m.op,draw=m.me===m.op,r=win?'win':draw?'draw':'loss',sid=m.sub.id;
  const bonus=win?50:draw?20:0,gain=m.me+bonus,oldL=lvlOf(P.xp),oldS=lvlOf(P.sx[sid]||0),now=Date.now();
  P.xp+=gain;P.played++;if(win)P.wins++;P.sx[sid]=(P.sx[sid]||0)+gain;
- for(const k of[sid+'-'+m.lv,sid+'-'+m.topic+'-'+m.lv])if(P.best[k]==null||m.me>P.best[k])P.best[k]=m.me;
+ for(const k of[sid+'-all',sid+'-'+m.topic+'-all'])if(P.best[k]==null||m.me>P.best[k])P.best[k]=m.me;
  if(m.log.every(l=>l.ok))P.perfect=(P.perfect||0)+1;
- P.hist.unshift({k:'m',s:sid,t:m.topic,tn:m.tname,l:m.lv,me:m.me,op:m.op,o:m.opp.name,r,at:now});
+ P.hist.unshift({k:'m',s:sid,t:m.topic,tn:m.tname,me:m.me,op:m.op,o:m.opp.name,r,at:now});
  const nl=lvlOf(P.xp),ns=lvlOf(P.sx[sid]);if(ns>oldS)P.hist.unshift({k:'sl',s:sid,v:ns,at:now});if(nl>oldL)P.hist.unshift({k:'lv',v:nl,at:now});
  P.hist=P.hist.slice(0,40);save();
- postScore({type:'match',subject:sid,topic:m.topic,level:m.lv,score:m.me,result:r});
+ postScore({type:'match',subject:sid,topic:m.topic,level:0,score:m.me,result:r}); /* level is kept only because the server checks it */
  const a=lvlFloor(nl),b=lvlFloor(nl+1),f=(P.xp-a)/(b-a),C=2*Math.PI*74,cols=['#38bdf8','#ff5a5f','#22c55e','#ffc53d','#8b5cf6','#ff8a3d'];
  view.innerHTML=`<div class="res">${win?`<div class="conf">${Array.from({length:46},()=>`<i style="left:${R(0,100)}%;background:${cols[R(0,5)]};animation-delay:${R(0,900)}ms"></i>`).join('')}</div>`:''}
- <div style="display:flex;justify-content:space-between;align-items:center"><button class="quit" id="done">✕ Close</button><span class="crumb">${esc(m.tname)} · ${LV[m.lv]}</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><button class="quit" id="done">✕ Close</button><span class="crumb">${esc(m.tname)}</span></div>
  <h2>${win?'YOU WIN!':draw?"IT'S A DRAW!":'YOU LOSE!'}</h2>
  <div class="duo"><div>${avatar(P.name,92,`border:6px solid ${win?'var(--ok)':draw?'#bbb':'var(--bad)'}`)}<b>${esc(P.name)}</b><small>${title(nl)}</small><div class="sc">${m.me}</div></div>
   <div class="z">${I.bolt.replace('<svg','<svg width="30" height="30"')}</div>
@@ -1721,11 +2618,11 @@ function results(){const m=M,win=m.me>m.op,draw=m.me===m.op,r=win?'win':draw?'dr
  <div class="rev hide" id="rev"><ol>${m.log.map(l=>`<li><b>${l.f?`<span class="flag sm">${l.f}</span> `:''}${esc(l.q)}</b><br>${l.ok?`<span class="okc">✓ ${esc(l.c)}</span>`:`<span class="bad">✗ ${l.mine?esc(l.mine):'No answer'}</span> · answer: <span class="okc">${esc(l.c)}</span>`}</li>`).join('')}</ol></div></div>`;
  view.scrollTop=0;
  $('#done').onclick=()=>render();
- $('#again').onclick=()=>startMatch(sid,m.topic,m.lv);
+ $('#again').onclick=()=>startMatch(sid,m.topic);
  $('#other').onclick=()=>{stack=[{v:'topics'},{v:'subject',a:sid}];render()};
  $('#revB').onclick=()=>{const r2=$('#rev');r2.classList.toggle('hide');if(!r2.classList.contains('hide'))r2.scrollIntoView({behavior:'smooth',block:'start'})};
  $('#shr').onclick=()=>{const site=location.protocol.startsWith('http')&&!location.hostname.includes('claude')?' '+location.origin:'';
-  const text=`${win?'I beat':draw?'I tied with':'I just battled'} ${m.opp.name} ${m.me}–${m.op} in ${m.tname} (${LV[m.lv]}) on Brain Brawls!${site}`;
+  const text=`${win?'I beat':draw?'I tied with':'I just battled'} ${m.opp.name} ${m.me}–${m.op} in ${m.tname} on Brain Brawls!${site}`;
   const copy=()=>navigator.clipboard.writeText(text).then(()=>toast('Result copied. Paste it anywhere!')).catch(()=>toast("Couldn't copy here"));
   if(navigator.share)navigator.share({text}).catch(err=>{if(err&&err.name!=='AbortError')copy()});else copy()}}
 
