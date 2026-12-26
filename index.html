@@ -90,6 +90,23 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .ovl{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:30;display:flex;align-items:flex-end;animation:fade .2s both}
 .ovl.mid{align-items:center;justify-content:center;padding:16px}
 @keyframes fade{from{opacity:0}}
+.sec.coral{background:var(--coral)}.sec .wl svg{width:26px;height:26px}
+.lob{padding:14px 14px 4px}
+.lcard{background:#fff;color:var(--ink);border-radius:16px;padding:14px 14px 10px;margin-bottom:14px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.lcard h3{font-family:"Lilita One";font-weight:400;font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.lcard>p{margin:0 0 10px;color:#666;font-weight:700;font-size:14px}
+.lsel{display:flex;align-items:center;gap:10px;margin:0 0 10px}.lsel span{width:62px;flex:none;font-weight:900;font-size:14px;color:#666}
+.lsel select{flex:1;min-width:0;min-height:48px;font:inherit;font-size:16px;font-weight:800;padding:6px 10px;border-radius:12px;border:2.5px solid #ddd;background:#fff;color:var(--ink)}
+.lcard .rowc{box-shadow:none;border:2px solid #eee;margin-bottom:8px;min-height:58px}.lcard .empty{color:#999;padding:6px 4px 8px}
+.ljn{background:var(--coral);color:#fff;font-weight:900;border-radius:10px;padding:8px 14px;font-size:15px;flex:none}
+.ldot{width:10px;height:10px;border-radius:50%;background:var(--ok);display:inline-block;animation:lblink 1.4s infinite}@keyframes lblink{50%{opacity:.25}}
+.mmsub{color:#bbb;font-weight:800;margin:0}.lwait{color:#bbb;font-weight:800;font-size:14px;margin:0 0 10px;max-width:300px}
+.lcode{display:flex;gap:8px;justify-content:center;margin:0 0 16px}
+.lcode span{width:54px;height:64px;border-radius:12px;background:#fff;color:var(--ink);font-family:"Lilita One";font-size:38px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.lacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:340px}
+.lcd{font-family:"Lilita One";font-size:64px;color:var(--gold);line-height:1;margin-top:8px;min-height:64px}.bot.live{background:var(--ok);color:#fff}
+@media(max-height:640px){.lcode span{width:46px;height:54px;font-size:32px}.lcd{font-size:52px;min-height:52px}}
+
 .sheet{width:100%;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .25s both;max-height:90%;overflow:auto}
 .ovl.mid .sheet{border-radius:22px;max-width:420px}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -3280,6 +3297,7 @@ const I={
  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>',
  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>',
+ users:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-4 3.1-6.5 7-6.5s7 2.5 7 6.5z"/><circle cx="17" cy="9" r="2.8"/><path d="M17.5 13.6c2.7.3 4.5 2.4 4.5 5.4h-4.4c0-2-.7-3.9-2.2-5.1.7-.2 1.4-.3 2.1-.3z"/></svg>',
  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
  pencil:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 4.5l4 4L9 19H5v-4z"/></svg>',
  flame:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>',
@@ -3292,7 +3310,7 @@ function closeLayer(){layer.innerHTML=''}
 
 /* ---------- router ---------- */
 let stack=[{v:'home'}];
-const ROOT={home:'home',topics:'topics',subject:'topics',topic:'topics',ranks:'ranks',profile:'profile'};
+const ROOT={home:'home',topics:'topics',subject:'topics',topic:'topics',ranks:'ranks',profile:'profile',lobby:'home'};
 function go(v,a){stack.push({v,a});render()}
 function tab(v){stack=[{v}];render()}
 function back(){if(stack.length>1)stack.pop();render()}
@@ -3325,18 +3343,19 @@ function dailyPicks(){const d=new Date();let x=d.getFullYear()*10000+(d.getMonth
 const V={
  home(){const rec=P.hist.filter(e=>e.k==='m').slice(0,2),feed=P.hist.slice(0,8);
   return{html:`
+  <section class="sec coral"><h2>Play a friend live</h2><button class="rowc" data-act="lobby"><div class="wl" style="background:var(--purple)">${I.users}</div><div class="tx"><b>Lobbies</b><small>Create a game and wait for someone to join</small></div>${I.chev}</button></section>
   <section class="sec teal"><h2>Today's picks</h2>${dailyPicks().map((p,i)=>rowTopic(p.s,p.t,i===0?'TODAY':'')).join('')}</section>
   <section class="sec orange"><h2>Recent results</h2>${rec.length?rec.map(rowResult).join(''):`<button class="rowc" data-act="quick"><div class="wl" style="background:var(--coral)">${I.bolt.replace('<svg','<svg width="24" height="24"')}</div><div class="tx"><b>Play your first match</b><small>Tap for a quick match on a random subject</small></div>${I.chev}</button>`}</section>
   ${P.fav.length?`<section class="sec green"><h2>Favorite topics</h2>${P.fav.map(f=>{const[s,t]=f.split('|');return SUBOF(s)?rowTopic(s,t):''}).join('')}</section>`:''}
   <section class="sec purple"><h2>Subjects</h2>${SUBJ.map(rowSubject).join('')}</section>
   <section class="feed"><h2>Your activity</h2>${feed.length?feed.map(feedItem).join(''):'<p class="empty">Your wins, level-ups and rivalries show up here.</p>'}</section>
-  <div class="soon"><div class="tile" style="background:var(--coral)">${I.star.replace('<svg','<svg width="22" height="22"')}</div><div><b>Accounts are coming soon!</b><p>Keep your progress on every device and play real people head to head. Until then, opponents are practice bots.</p></div></div>`}},
+  <div class="soon"><div class="tile" style="background:var(--coral)">${I.star.replace('<svg','<svg width="22" height="22"')}</div><div><b>Accounts are coming soon!</b><p>Keep your progress on every device. Quick play uses practice bots. Open a lobby to play real people live!</p></div></div>`}},
  topics(){return{title:'Topics',html:`<p class="hint">Pick a subject to see its topics</p><div class="tgrid">${SUBJ.map(s=>`<button class="tcard" data-act="subject" data-a="${s.id}"><div class="g" style="background:${s.c}">${s.icon}</div><div class="t"><b>${s.name}</b><small>${topicsOf(s.id).length} topics · Level ${lvlOf(P.sx[s.id]||0)}</small></div></button>`).join('')}</div>`}},
  subject(sid){const s=SUBOF(sid),best=bestOf(sid+'-');
   return{title:s.name,html:`<div class="hero"><h2>${s.name}</h2><p class="tag">${esc(TAG[sid])}</p>
    <div class="hgrid"><div class="bigtile" style="background:${s.c}">${s.icon}</div><div>
     <button class="hbtn" data-act="play" data-a="${sid}|mix"><span class="ic" style="background:var(--coral)">${I.bolt}</span>Play mixed</button>
-    <button class="hbtn" data-act="ranks"><span class="ic" style="background:var(--purple)">${I.trophy}</span>Rankings</button></div></div>
+    <button class="hbtn" data-act="lobby" data-a="${sid}|mix"><span class="ic" style="background:var(--purple)">${I.users}</span>Lobby</button></div></div>
    <div class="stats3"><div><small>YOUR LEVEL</small><b>${lvlOf(P.sx[sid]||0)}</b></div><div><small>BEST SCORE</small><b>${best<0?'–':best}</b></div><div><small>QUESTIONS</small><b>${qCount(sid,'mix')}</b></div></div></div>
    <div class="subl"><h3>Topics in ${s.name}</h3>${rowTopic(sid,'mix')}${topicsOf(sid).map(t=>rowTopic(sid,t.id)).join('')}</div>`}},
  topic(a){const[sid,tid]=a.split('|'),s=SUBOF(sid),fav=P.fav.includes(a),best=bestOf(sid+'-'+tid+'-');
@@ -3344,7 +3363,7 @@ const V={
    <div class="hgrid"><div class="bigtile" style="background:${s.c}">${s.icon}</div><div>
     <button class="hbtn" data-act="play" data-a="${a}"><span class="ic" style="background:var(--coral)">${I.bolt}</span>Play</button>
     <button class="hbtn" data-act="fav" data-a="${a}"><span class="ic" style="background:${fav?'var(--gold)':'var(--green)'}">${I.star}</span>${fav?'Favorited':'Favorite'}</button>
-    <button class="hbtn" data-act="ranks"><span class="ic" style="background:var(--purple)">${I.trophy}</span>Rankings</button></div></div>
+    <button class="hbtn" data-act="lobby" data-a="${a}"><span class="ic" style="background:var(--purple)">${I.users}</span>Lobby</button></div></div>
    <div class="stats3"><div><small>YOUR LEVEL</small><b>${lvlOf(P.sx[sid]||0)}</b></div><div><small>BEST SCORE</small><b>${best<0?'–':best}</b></div><div><small>QUESTIONS</small><b>${qCount(sid,tid)}</b></div></div></div>
    <p class="note" style="padding-top:16px">7 questions from easy to expert, all mixed · 10 seconds each · faster answers score more · round 7 counts double</p>`}},
  ranks(){return{title:'Rankings',html:`<div class="seg" role="group" aria-label="Leaderboard period"><button data-act="seg" data-a="weekly">This week</button><button data-act="seg" data-a="all">All time</button></div><div class="rk" id="rk"></div><p class="note" id="rkN"></p>`,after:loadBoard}},
@@ -3362,7 +3381,8 @@ view.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el
  switch(el.dataset.act){case'subject':go('subject',a);break;case'topic':go('topic',a);break;case'ranks':tab('ranks');break;case'quick':quickPlay();break;case'name':askName(null,true);break;
   case'play':{const[s,t]=a.split('|');launch(s,t);break}
   case'fav':{const i=P.fav.indexOf(a);i<0?P.fav.unshift(a):P.fav.splice(i,1);save();const keep=view.scrollTop;render();view.scrollTop=keep;toast(i<0?'Added to favorites':'Removed from favorites');break}
-  case'seg':bMode=a;paintRanks();break}});
+  case'seg':bMode=a;paintRanks();break;
+  case'lobby':go('lobby',a);break;case'ljoin':needName(()=>joinLobby(a));break}});
 
 /* ---------- sheets ---------- */
 function launch(sid,tid){closeLayer();const go2=()=>startMatch(sid,tid);if(online&&!P.claimed)askName(go2);else go2()}
@@ -3394,16 +3414,17 @@ function startMatch(sid,tid){stopMatch();const my=rid,sub=SUBOF(sid),name=BOTS[R
  setTimeout(()=>{if(my!==rid)return;const o=$('#mmO');o.classList.remove('pulse');o.style.background=hue(name);o.textContent=name[0];$('#mmN').innerHTML=`<b style="font-size:20px">${esc(name)}</b><br><span class="bot">Practice bot · Level ${M.opp.lv}</span>`},1300);
  setTimeout(()=>{if(my===rid)round()},2800)}
 
-function round(){const my=rid,q=M.qs[M.i],last=M.i===ROUNDS-1,C=2*Math.PI*26;
- view.innerHTML=`<div class="arena"><div class="mtop">
-  <div class="pl l" style="position:relative">${avatar(P.name,46,'border:3px solid var(--you)')}<div><div class="nm">${esc(P.name)}</div><div class="tt">${title(lvlOf(P.xp))}</div><div class="sc" id="sMe">${M.me}</div></div></div>
+function arenaHTML(q,i,on,ol,me,op){const last=i===ROUNDS-1,C=2*Math.PI*26;return`<div class="arena"><div class="mtop">
+  <div class="pl l" style="position:relative">${avatar(P.name,46,'border:3px solid var(--you)')}<div><div class="nm">${esc(P.name)}</div><div class="tt">${title(lvlOf(P.xp))}</div><div class="sc" id="sMe">${me}</div></div></div>
   <div class="clock"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#3a3a3a" stroke-width="6"/><circle id="ringT" cx="30" cy="30" r="26" fill="none" stroke="${last?'var(--gold)':'var(--you)'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><span id="sec">10</span></div>
-  <div class="pl r" style="position:relative">${avatar(M.opp.name,46,'border:3px solid var(--them)')}<div><div class="nm">${esc(M.opp.name)}</div><div class="tt" id="oSt">Level ${M.opp.lv}</div><div class="sc" id="sOp">${M.op}</div></div></div></div>
- <div class="mmeta"><button class="quit" id="quit">✕ Quit</button><span>Round ${M.i+1} of ${ROUNDS} · ${esc(M.tname)}</span></div>
- <div class="mbody"><div class="vbar y"><i id="bMe" style="height:${M.me/MAX*100}%"></i></div><div style="display:flex;flex-direction:column">
+  <div class="pl r" style="position:relative">${avatar(on,46,'border:3px solid var(--them)')}<div><div class="nm">${esc(on)}</div><div class="tt" id="oSt">${esc(ol)}</div><div class="sc" id="sOp">${op}</div></div></div></div>
+ <div class="mmeta"><button class="quit" id="quit">✕ Quit</button><span>Round ${i+1} of ${ROUNDS} · ${esc(M.tname)}</span></div>
+ <div class="mbody"><div class="vbar y"><i id="bMe" style="height:${me/MAX*100}%"></i></div><div style="display:flex;flex-direction:column">
   <div class="qzone">${last?'<div class="bonus">BONUS ROUND · 2× POINTS</div>':''}${q.f?`<div class="flag">${q.f}</div>`:''}${q.img?`<figure class="lm hide" id="lmF"><img id="lmI" alt="Photo of ${esc(q.img.replace(/_/g,' '))}"><figcaption><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(q.img)}" target="_blank" rel="noopener">Photo: Wikipedia</a></figcaption></figure>`:''}<h2>${esc(q.q)}</h2><div class="ready" id="rdy">Get ready…</div></div>
   <div class="ans wait">${q.o.map((o,k)=>`<button class="a" data-k="${k}">${esc(o)}</button>`).join('')}</div>
- </div><div class="vbar o"><i id="bOp" style="height:${M.op/MAX*100}%"></i></div></div></div>`;
+ </div><div class="vbar o"><i id="bOp" style="height:${op/MAX*100}%"></i></div></div></div>`}
+function round(){const my=rid,q=M.qs[M.i],last=M.i===ROUNDS-1,C=2*Math.PI*26;
+ view.innerHTML=arenaHTML(q,M.i,M.opp.name,'Level '+M.opp.lv,M.me,M.op);
  view.scrollTop=0;
  $('#quit').addEventListener('click',()=>{render()});
  if(q.img){const idx=M.i;wikiImg(q.img).then(u=>{if(my!==rid||!M||M.i!==idx||!u)return;const f=$('#lmF'),im=$('#lmI');if(!f||!im)return;im.onload=()=>f.classList.remove('hide');im.src=u})}
@@ -3430,37 +3451,185 @@ function round(){const my=rid,q=M.qs[M.i],last=M.i===ROUNDS-1,C=2*Math.PI*26;
   $('#sMe').textContent=M.me;$('#sOp').textContent=M.op;$('#bMe').style.height=M.me/MAX*100+'%';$('#bOp').style.height=M.op/MAX*100+'%';
   setTimeout(()=>{if(my!==rid)return;M.i++;M.i<ROUNDS?round():results()},1700)}}
 
-function results(){const m=M,win=m.me>m.op,draw=m.me===m.op,r=win?'win':draw?'draw':'loss',sid=m.sub.id;
+function results(){const m=M,win=m.forfeit||m.me>m.op,draw=!m.forfeit&&m.me===m.op,r=win?'win':draw?'draw':'loss',sid=m.sub.id;
  const bonus=win?50:draw?20:0,gain=m.me+bonus,oldL=lvlOf(P.xp),oldS=lvlOf(P.sx[sid]||0),now=Date.now();
  P.xp+=gain;P.played++;if(win)P.wins++;P.sx[sid]=(P.sx[sid]||0)+gain;
  for(const k of[sid+'-all',sid+'-'+m.topic+'-all'])if(P.best[k]==null||m.me>P.best[k])P.best[k]=m.me;
  if(m.log.every(l=>l.ok))P.perfect=(P.perfect||0)+1;
- P.hist.unshift({k:'m',s:sid,t:m.topic,tn:m.tname,me:m.me,op:m.op,o:m.opp.name,r,at:now});
+ P.hist.unshift({k:'m',s:sid,t:m.topic,tn:m.tname,me:m.me,op:m.op,o:m.opp.name,r,at:now,live:m.live?1:0});
  const nl=lvlOf(P.xp),ns=lvlOf(P.sx[sid]);if(ns>oldS)P.hist.unshift({k:'sl',s:sid,v:ns,at:now});if(nl>oldL)P.hist.unshift({k:'lv',v:nl,at:now});
  P.hist=P.hist.slice(0,40);save();
  postScore({type:'match',subject:sid,topic:m.topic,level:0,score:m.me,result:r}); /* level is kept only because the server checks it */
  const a=lvlFloor(nl),b=lvlFloor(nl+1),f=(P.xp-a)/(b-a),C=2*Math.PI*74,cols=['#38bdf8','#ff5a5f','#22c55e','#ffc53d','#8b5cf6','#ff8a3d'];
  view.innerHTML=`<div class="res">${win?`<div class="conf">${Array.from({length:46},()=>`<i style="left:${R(0,100)}%;background:${cols[R(0,5)]};animation-delay:${R(0,900)}ms"></i>`).join('')}</div>`:''}
- <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="quit" id="done">✕ Close</button><span class="crumb">${esc(m.tname)}</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="quit" id="done">✕ Close</button><span class="crumb">${m.forfeit?esc(m.opp.name)+' left · ':''}${esc(m.tname)}</span></div>
  <h2>${win?'YOU WIN!':draw?"IT'S A DRAW!":'YOU LOSE!'}</h2>
  <div class="duo"><div>${avatar(P.name,72,`border:5px solid ${win?'var(--ok)':draw?'#bbb':'var(--bad)'}`)}<b>${esc(P.name)}</b><small>${title(nl)}</small><div class="sc">${m.me}</div></div>
   <div class="z">${I.bolt.replace('<svg','<svg width="26" height="26"')}</div>
-  <div>${avatar(m.opp.name,72,`border:5px solid ${win?'var(--bad)':draw?'#bbb':'var(--ok)'}`)}<b>${esc(m.opp.name)}</b><small>Practice bot</small><div class="sc">${m.op}</div></div></div>
+  <div>${avatar(m.opp.name,72,`border:5px solid ${win?'var(--bad)':draw?'#bbb':'var(--ok)'}`)}<b>${esc(m.opp.name)}</b><small>${m.live?'Live · Level '+Number(m.opp.lv):'Practice bot'}</small><div class="sc">${m.op}</div></div></div>
  <div class="tiles"><div class="st" style="border-color:var(--you)"><small>MATCH SCORE</small><b>${m.me}</b></div><div class="st" style="border-color:var(--ok)"><small>${draw?'DRAW':'VICTORY'} BONUS</small><b>+${bonus}</b></div><div class="st" style="border-color:var(--purple)"><small>TOTAL XP</small><b>${gain}</b></div></div>
  ${nl>oldL?`<div class="lvup">LEVEL UP! You're now level ${nl}</div>`:''}
  <div class="xpbar"><div class="xpt"><b>Level ${nl}</b><span>+${gain} XP · ${(b-P.xp).toLocaleString()} to level ${nl+1}</span></div><div class="trk"><i style="width:${Math.round(f*100)}%"></i></div></div>
- <div class="acts"><button class="act" id="again" style="color:var(--coral)">Rematch ${I.refresh}</button><button class="act" id="other" style="color:var(--orange)">Play another ${I.bolt}</button>
+ <div class="acts"><button class="act" id="again" style="color:var(--coral)">${m.live?'New lobby '+I.users:'Rematch '+I.refresh}</button><button class="act" id="other" style="color:var(--orange)">Play another ${I.bolt}</button>
   <button class="act" id="revB" style="color:var(--teal)">Review ${I.list}</button><button class="act" id="shr">Share ${I.share}</button></div>
  <div class="rev hide" id="rev"><ol>${m.log.map(l=>`<li><b>${l.f?`<span class="flag sm">${l.f}</span> `:''}${esc(l.q)}</b><br>${l.ok?`<span class="okc">✓ ${esc(l.c)}</span>`:`<span class="bad">✗ ${l.mine?esc(l.mine):'No answer'}</span> · answer: <span class="okc">${esc(l.c)}</span>`}</li>`).join('')}</ol></div></div>`;
  view.scrollTop=0;
  $('#done').onclick=()=>render();
- $('#again').onclick=()=>startMatch(sid,m.topic);
+ $('#again').onclick=()=>{if(m.live){stack=[{v:'home'},{v:'lobby',a:sid+'|'+m.topic}];render()}else startMatch(sid,m.topic)};
  $('#other').onclick=()=>{stack=[{v:'topics'},{v:'subject',a:sid}];render()};
  $('#revB').onclick=()=>{const r2=$('#rev');r2.classList.toggle('hide');if(!r2.classList.contains('hide'))r2.scrollIntoView({behavior:'smooth',block:'start'})};
  $('#shr').onclick=()=>{const site=location.protocol.startsWith('http')&&!location.hostname.includes('claude')?' '+location.origin:'';
   const text=`${win?'I beat':draw?'I tied with':'I just battled'} ${m.opp.name} ${m.me}–${m.op} in ${m.tname} on Brain Brawls!${site}`;
   const copy=()=>navigator.clipboard.writeText(text).then(()=>toast('Result copied. Paste it anywhere!')).catch(()=>toast("Couldn't copy here"));
   if(navigator.share)navigator.share({text}).catch(err=>{if(err&&err.name!=='AbortError')copy()});else copy()}}
+
+/* ================= live lobbies ================= */
+const LAPI='/api/lobby',SHOW=2000,GAP=2500,GRACE=1500;
+/* same round rules as the server: a round ends when both have answered, or 1.5 s after the clock runs out */
+function sched(start,ah,ag,now){const rs=[];let t=start;
+ for(let i=0;i<ROUNDS;i++){rs[i]=t;const a=ah.find(x=>x.i===i),b=ag.find(x=>x.i===i),dl=t+SHOW+TIME;let end;
+  if(a&&b)end=Math.max(a.at,b.at);else if(now>dl+GRACE)end=dl;else return{rs,cur:i,done:false};t=end+GAP}
+ return{rs,cur:ROUNDS,done:true,endAt:t}}
+const clk={off:0,rtt:1e9},snow=()=>Date.now()+clk.off;
+async function lreq(q,body){const t0=Date.now();
+ const r=await fetch(LAPI+(q?'?'+q:''),body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({id:P.id},body))}:{cache:'no-store'});
+ const d=await r.json().catch(()=>({})),t1=Date.now();
+ if(d&&d.now){const rtt=t1-t0;if(rtt<=clk.rtt+40){clk.off=d.now-(t0+t1)/2;clk.rtt=Math.min(clk.rtt,rtt)}}
+ d._ok=r.ok;return d}
+const stQ=code=>'code='+code+'&id='+encodeURIComponent(P.id);
+function needName(cb){if(!online){toast('Lobbies work on the live site, brainbrawls.net');return}if(!P.claimed)askName(cb);else cb()}
+const bolt24=()=>I.bolt.replace('<svg','<svg width="24" height="24"');
+
+V.lobby=function(a){const[s0,t0]=String(a||'').split('|'),sid=SUBOF(s0)?s0:SUBJ[0].id,tid=t0&&(t0==='mix'||topicsOf(sid).some(t=>t.id===t0))?t0:'mix';
+ return{title:'Lobbies',html:`<div class="lob">
+ <div class="lcard"><h3>Create a lobby</h3><p>Pick a topic, then share your code with a friend or wait for anyone to join.</p>
+  <label class="lsel"><span>Subject</span><select id="lbS">${SUBJ.map(s=>`<option value="${s.id}"${s.id===sid?' selected':''}>${s.name}</option>`).join('')}</select></label>
+  <label class="lsel"><span>Topic</span><select id="lbT"></select></label>
+  <button class="sbtn pri" id="lbC">Create lobby</button></div>
+ <div class="lcard"><h3>Join with a code</h3><form class="field" id="lbJ"><input id="lbI" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Lobby code"><button class="sbtn pri">Join</button></form><p class="msg" id="lbM" aria-live="polite"></p></div>
+ <div class="lcard"><h3>Open lobbies <i class="ldot"></i></h3><div id="lbL"><p class="empty">Looking for lobbies…</p></div></div></div>`,
+ after(){const S=$('#lbS'),T=$('#lbT');
+  const fill=v=>{T.innerHTML=`<option value="mix">Mixed ${SUBOF(S.value).name}</option>`+topicsOf(S.value).map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');T.value=v||'mix'};
+  fill(tid);S.onchange=()=>fill();
+  $('#lbC').onclick=()=>needName(()=>createLobby(S.value,T.value));
+  $('#lbI').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
+  $('#lbJ').onsubmit=e=>{e.preventDefault();const c=$('#lbI').value.trim().toUpperCase();
+   if(!/^[A-Z0-9]{4}$/.test(c)){msg($('#lbM'),'Codes are 4 letters or numbers.','err');return}needName(()=>joinLobby(c))};
+  listLoop()}}};
+
+function listLoop(){const my=rid;
+ const run=async()=>{if(my!==rid||!$('#lbL'))return;let d=null;try{d=await lreq('list=1&id='+encodeURIComponent(P.id))}catch(e){}
+  const box=$('#lbL');if(my!==rid||!box)return;
+  if(!d||!d._ok||!Array.isArray(d.lobbies)){box.innerHTML='<p class="empty">Lobbies run on the live site, brainbrawls.net. This preview can’t reach them.</p>';return}
+  box.innerHTML=d.lobbies.length?d.lobbies.map(l=>{const s=SUBOF(l.sub);return`<button class="rowc" data-act="ljoin" data-a="${esc(l.code)}">${s?tileOf(s,44):''}<div class="tx"><b>${esc(l.name)}</b><small>${esc(l.tname)} · Level ${Number(l.lv)}</small></div><span class="ljn">Join</span></button>`}).join('')
+   :'<p class="empty">No open lobbies right now. Create one and share the code!</p>';
+  setTimeout(run,3000)};
+ run()}
+
+async function createLobby(sid,tid){const sub=SUBOF(sid);
+ const qs=getQs(sid,tid).map(q=>{const o={q:String(q.q),c:String(q.c),o:q.o.map(String),l:q.l==null?1:q.l};if(q.f)o.f=q.f;if(q.img)o.img=q.img;return o});
+ toast('Creating lobby…');let d;
+ try{d=await lreq('',{act:'create',sub:sid,topic:tid,tname:topicName(sub,tid),qs})}catch(e){toast('No connection. Try again.');return}
+ if(!d._ok){if(d.code==='claim'){P.claimed=false;save();askName(()=>createLobby(sid,tid));return}toast(d.error||'Could not create a lobby.');return}
+ waitRoom(d.code,sid,tid)}
+
+async function joinLobby(code){toast('Joining…');let d;
+ try{d=await lreq('',{act:'join',code})}catch(e){toast('No connection. Try again.');return}
+ if(!d._ok){if(d.code==='claim'){P.claimed=false;save();askName(()=>joinLobby(code));return}
+  const err=d.error||'Could not join that lobby.',m=$('#lbM');if(m)msg(m,err,'err');else toast(err);return}
+ let st=null;try{st=await lreq(stQ(code))}catch(e){}
+ if(!st||!st.qs){toast('Could not load the lobby. Try again.');return}
+ liveMatch(code,st.role||'g',st)}
+
+function waitRoom(code,sid,tid){stopMatch();const my=rid,tn=topicName(SUBOF(sid),tid);closeLayer();app.classList.add('full');
+ const site=location.protocol.startsWith('http')&&!location.hostname.includes('claude')?location.origin:'https://brainbrawls.net',link=site+'/?join='+code;
+ view.innerHTML=`<div class="arena"><div class="mm"><h2>Waiting for an opponent…</h2><p class="mmsub">${esc(tn)} · Lobby</p>
+  <div class="vs">${avatar(P.name,96,'border:5px solid var(--you)')}<div class="vsb">${bolt24()}</div><div class="av pulse" style="width:96px;height:96px;font-size:40px;background:#555;border:5px solid var(--them)">?</div></div>
+  <p class="lwait">Share this code with a friend, or anyone can join from Open lobbies</p>
+  <div class="lcode" aria-label="Lobby code ${code}">${code.split('').map(c=>`<span>${c}</span>`).join('')}</div>
+  <div class="lacts"><button class="act" id="lShare" style="color:var(--teal)">Invite ${I.share}</button><button class="act" id="lCancel" style="color:var(--coral)">Cancel ✕</button></div></div></div>`;
+ view.scrollTop=0;
+ $('#lShare').onclick=()=>{const text=`Join my Brain Brawls lobby! ${tn} · code ${code}: ${link}`;
+  const copy=()=>navigator.clipboard.writeText(text).then(()=>toast('Invite copied. Paste it anywhere!')).catch(()=>toast('Your code is '+code));
+  if(navigator.share)navigator.share({text}).catch(err=>{if(err&&err.name!=='AbortError')copy()});else copy()};
+ $('#lCancel').onclick=()=>{lreq('',{act:'leave',code}).catch(()=>{});render()};
+ let beat=Date.now();
+ const poll=async()=>{if(my!==rid)return;let d=null;try{d=await lreq(stQ(code))}catch(e){}
+  if(my!==rid)return;
+  if(d&&d.status==='gone'){toast('That lobby closed');render();return}
+  if(d&&d.start&&d.qs){liveMatch(code,'h',d);return}
+  if(Date.now()-beat>6000){beat=Date.now();lreq('',{act:'beat',code}).catch(()=>{})}
+  setTimeout(poll,1500)};
+ setTimeout(poll,1000)}
+
+function liveMatch(code,role,st){stopMatch();const my=rid,opp=role==='h'?st.guest:st.host,C=2*Math.PI*26;
+ M={live:true,code,role,sub:SUBOF(st.sub),topic:st.topic,tname:st.tname,qs:st.qs,i:-1,me:0,op:0,opp:{name:opp.name,lv:opp.lv},log:[],pend:{}};
+ M.qs.forEach(q=>{if(q.img)wikiImg(q.img)});
+ closeLayer();app.classList.add('full');
+ let S=st,mode='',rsig='';
+ const lists=()=>{const a=(role==='h'?S.ah:S.ag)||[],b=(role==='h'?S.ag:S.ah)||[];return[a.filter(x=>!x.quit),b.filter(x=>!x.quit)]};
+ const sum=(l,f)=>l.reduce((t,x)=>t+(f(x)?x.pts||0:0),0);
+ const mineAt=(mm,i)=>mm.find(x=>x.i===i)||(M.pend[i]&&M.pend[i].k>=0?M.pend[i]:null);
+ const poll=async()=>{if(my!==rid||mode==='end')return;
+  try{const d=await lreq(stQ(code));if(my===rid&&d&&d.start)S=d}catch(e){}
+  if(my===rid&&mode!=='end')setTimeout(poll,snow()<S.start-1500?1000:600)};
+ poll();
+
+ function scores(upto){const[mm,tt]=lists();let me=sum(mm,x=>x.i<=upto);for(const k in M.pend)if(+k<=upto&&!mm.some(x=>x.i===+k))me+=M.pend[k].pts||0;return[me,sum(tt,x=>x.i<=upto)]}
+ function paintScores(me,op){$('#sMe').textContent=me;$('#sOp').textContent=op;$('#bMe').style.height=me/MAX*100+'%';$('#bOp').style.height=op/MAX*100+'%'}
+
+ function drawRound(i){const q=M.qs[i],[me,op]=scores(i-1);
+  view.innerHTML=arenaHTML(q,i,M.opp.name,'Level '+M.opp.lv,me,op);view.scrollTop=0;
+  $('#quit').onclick=()=>{lreq('',{act:'leave',code}).catch(()=>{});render()};
+  if(q.img)wikiImg(q.img).then(u=>{if(my!==rid||M.i!==i||!u)return;const f=$('#lmF'),im=$('#lmI');if(!f||!im)return;im.onload=()=>f.classList.remove('hide');im.src=u});
+  $('.ans').addEventListener('click',e=>{const b=e.target.closest('.a');if(!b||mode!=='play'||M.i!==i||M.pend[i]||!$('.ans').classList.contains('go'))return;
+   const k=+b.dataset.k;M.pend[i]={k};b.classList.add('mine');document.querySelectorAll('.a').forEach(x=>x.disabled=true);
+   lreq('',{act:'answer',code,i,k}).then(d=>{if(d._ok&&d.pts!=null)M.pend[i].pts=d.pts;else if(!d._ok&&M.i===i)toast('Too late!')}).catch(()=>{})})}
+
+ function play(i,rs,now,tt){if(M.i!==i||mode!=='play'){M.i=i;mode='play';drawRound(i)}
+  const t=now-rs,an=$('.ans');if(!an)return;
+  if(t>=SHOW&&an.classList.contains('wait')){an.classList.remove('wait');an.classList.add('go');const r=$('#rdy');if(r)r.remove()}
+  const left=Math.max(0,TIME-Math.max(0,t-SHOW));$('#ringT').style.strokeDashoffset=C*(1-left/TIME);$('#sec').textContent=Math.ceil(left/1000);
+  const os=$('#oSt'),ot=tt.some(x=>x.i===i)?'Answered':'Level '+M.opp.lv;if(os.textContent!==ot)os.textContent=ot;
+  if(left<=0&&!M.pend[i]){M.pend[i]={k:-1};document.querySelectorAll('.a').forEach(x=>x.disabled=true)}}
+
+ function reveal(i,mm,tt){const a=mineAt(mm,i),b=tt.find(x=>x.i===i),sig=i+'|'+(a?a.k:'-')+'|'+(b?b.k:'-')+'|'+(a&&a.pts!=null?a.pts:'');
+  if(mode==='rev'&&rsig===sig)return;
+  M.i=i;mode='rev';rsig=sig;drawRound(i);
+  const q=M.qs[i],mine=a&&a.k>=0?q.o[a.k]:null,theirs=b&&b.k>=0?q.o[b.k]:null,an=$('.ans');
+  an.classList.remove('wait');an.classList.add('go');const r=$('#rdy');if(r)r.remove();$('#ringT').style.strokeDashoffset=C;$('#sec').textContent='0';
+  document.querySelectorAll('.a').forEach(btn=>{const o=q.o[+btn.dataset.k];btn.disabled=true;
+   if(o===q.c)btn.classList.add('right');else if(mine===o)btn.classList.add('wrong');else btn.classList.add('dim');
+   if(mine===o)btn.insertAdjacentHTML('beforeend',`<span class="pick y">${ini(P.name)}</span>`);
+   if(theirs===o)btn.insertAdjacentHTML('beforeend',`<span class="pick o">${ini(M.opp.name)}</span>`)});
+  $('#oSt').textContent=b?(b.k>=0?'Answered':'Too slow'):'Too slow';
+  const gm=a&&a.pts||0,go=b&&b.pts||0;
+  if(gm)$('.pl.l').insertAdjacentHTML('beforeend',`<span class="plus" style="left:54px;top:30px">+${gm}</span>`);
+  if(go)$('.pl.r').insertAdjacentHTML('beforeend',`<span class="plus" style="right:54px;top:30px">+${go}</span>`);
+  const[me,op]=scores(i);paintScores(me,op)}
+
+ async function finish(){mode='end';cancelAnimationFrame(raf);
+  try{const d=await lreq(stQ(code));if(d&&d.start)S=d}catch(e){}
+  if(my!==rid)return;
+  const[mm,tt]=lists();M.me=sum(mm,()=>1);for(const k in M.pend)if(!mm.some(x=>x.i===+k))M.me+=M.pend[k].pts||0;M.op=sum(tt,()=>1);
+  M.log=M.qs.map((q,i)=>{const a=mineAt(mm,i),pick=a&&a.k>=0?q.o[a.k]:null;return{f:q.f,q:q.q,c:q.c,mine:pick,ok:pick===q.c}});
+  M.forfeit=!!(S.quit&&S.quit!==role);
+  if(M.forfeit)toast(M.opp.name+' left the match');
+  results()}
+
+ function step(){const now=snow();
+  if(S.quit&&S.quit!==role){finish();return}
+  if(now<S.start){if(mode!=='cd'){mode='cd';view.innerHTML=`<div class="arena"><div class="mm"><h2>Opponent found!</h2><p class="mmsub">${esc(M.tname)} · Live match</p>
+   <div class="vs">${avatar(P.name,96,'border:5px solid var(--you)')}<div class="vsb">${bolt24()}</div>${avatar(M.opp.name,96,'border:5px solid var(--them)')}</div>
+   <div style="min-height:52px"><b style="font-size:20px">${esc(M.opp.name)}</b><br><span class="bot live">Live player · Level ${Number(M.opp.lv)}</span></div>
+   <div class="lcd" id="lcd"></div></div></div>`}
+   const e=$('#lcd'),n=String(Math.ceil((S.start-now)/1000));if(e&&e.textContent!==n)e.textContent=n;return}
+  const[mm,tt]=lists(),sc=sched(S.start,mm,tt,now),next=sc.done?sc.endAt:sc.rs[sc.cur];
+  if(sc.cur>0&&now<next){reveal(sc.cur-1,mm,tt);return}
+  if(sc.done){finish();return}
+  play(sc.cur,sc.rs[sc.cur],now,tt)}
+ function frame(){if(my!==rid||mode==='end')return;step();if(mode!=='end')raf=requestAnimationFrame(frame)}
+ raf=requestAnimationFrame(frame)}
 
 /* ================= rankings ================= */
 let bMode='weekly',bData=null;
@@ -3476,6 +3645,10 @@ async function loadBoard(){paintRanksLoading();try{const r=await fetch(API+'?id=
 function paintRanksLoading(){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===bMode));const box=$('#rk');if(box)box.innerHTML='<p class="empty">Loading rankings…</p>'}
 
 render();
+(()=>{const c=(new URLSearchParams(location.search).get('join')||'').toUpperCase();if(!/^[A-Z0-9]{4}$/.test(c))return;
+ try{history.replaceState(null,'',location.pathname)}catch(e){}
+ stack=[{v:'home'},{v:'lobby'}];render();const inp=$('#lbI');if(inp)inp.value=c;
+ const tryJoin=n=>{if(online)needName(()=>joinLobby(c));else if(n<24)setTimeout(()=>tryJoin(n+1),250);else toast('Lobbies only work on brainbrawls.net')};tryJoin(0)})();
 
 }
 </script>
