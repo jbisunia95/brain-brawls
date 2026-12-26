@@ -53,3 +53,9 @@ Netlify Drop (dragging a folder onto the dashboard) uploads files but doesn't bu
 - A name belongs to the device that claimed it. Clearing browser data loses the name, and it stays taken.
 - Clearing browser data or switching phones starts a new player.
 - There's no profanity filter on names yet.
+
+## Live lobbies
+`netlify/functions/lobby.mjs` (served at `/api/lobby`) runs live head-to-head lobbies: create, list, join by code or `?join=CODE` link, and server-timed rounds. It stores lobbies in a Netlify Blobs store called `lobbies`. No extra setup needed.
+
+## Questions
+Questions live in `q/<subject>.json`, one file per subject, and load the first time a player opens or plays that subject. The topic list and question counts are at the top of the script in `index.html` (`const TOPICS`). Upload the whole `q` folder along with `index.html` whenever questions change.
