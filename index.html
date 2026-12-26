@@ -154,32 +154,40 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .a.right{background:var(--ok);color:#fff}.a.wrong{background:var(--bad);color:#fff}.a.dim{opacity:.4}
 .pick{position:absolute;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;border:2.5px solid #fff;font-family:"Lilita One";font-size:14px;display:grid;place-items:center;color:#fff}
 .pick.y{left:8px;background:var(--you)}.pick.o{right:8px;background:var(--them)}
+.arena{min-height:100%}
+@media(max-height:760px){.pl .av{width:40px!important;height:40px!important;font-size:17px!important}.pl .sc{font-size:22px}.clock{width:52px;height:52px}.clock span{font-size:19px}
+ .mmeta{margin-top:6px}.mbody{margin-top:6px}.qzone{min-height:100px;padding:2px 2px 10px}.qzone h2{font-size:clamp(19px,5vw,25px)}
+ .a{min-height:52px;font-size:16px;padding:8px 42px}.ans{gap:9px}.lm img{height:17vh}.flag{font-size:56px}.bonus{font-size:13px;margin-bottom:6px}
+ .mm .av{width:80px!important;height:80px!important;font-size:34px!important}.mm .vs{margin:18px 0 8px}}
+@media(max-height:620px){.hero{padding-top:12px}.hero h2{font-size:30px}.hgrid{margin-top:10px}.bigtile{height:140px;width:auto;justify-self:center}.stats3{margin-top:12px}.stats3 div{padding:7px 4px}.stats3 b{font-size:24px}.hbtn{min-height:44px;margin-bottom:8px}}
+@media(max-height:640px){.a{min-height:46px;font-size:15px}.qzone{min-height:80px}.qzone h2{font-size:clamp(17px,4.6vw,22px)}.lm img{height:13vh}.flag{font-size:46px}.ans{gap:7px}}
 .plus{position:absolute;font-family:"Lilita One";font-size:22px;color:var(--gold);animation:rise 1s both;pointer-events:none}
 @keyframes rise{to{transform:translateY(-26px);opacity:0}}
 /* ---- results ---- */
-.res{position:relative;overflow:hidden;padding:22px 16px 26px;color:#fff;text-align:center;background:#232323;min-height:100%}
-.res .crumb{font-size:13px;font-weight:800;color:#a9a9a9}
-.res h2{font-size:clamp(42px,12vw,60px);margin-top:6px;text-shadow:0 4px 0 rgba(0,0,0,.35)}
-.duo{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,5vw,30px);margin:18px 0 4px}
-.duo>div{width:120px}
-.duo .av{width:92px;height:92px;font-size:38px;border:6px solid;margin:0 auto}
-.duo b{display:block;font-weight:900;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.duo small{color:#a9a9a9;font-weight:700;font-size:12px}
-.duo .sc{font-family:"Lilita One";font-size:30px;line-height:1.1}
-.duo .z{align-self:center;margin-top:-30px;color:var(--gold)}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
-.st{border:2.5px solid;border-radius:12px;padding:7px 4px}
-.st small{display:block;font-size:11px;font-weight:900;color:#bdbdbd;line-height:1.2}
-.st b{display:block;font-family:"Lilita One";font-weight:400;font-size:26px;line-height:1.15}
-.donut{position:relative;width:180px;height:180px;margin:4px auto 18px}
-.donut svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.donut .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.donut .c small{font-size:12px;font-weight:900;color:#bdbdbd}
-.donut .c b{font-family:"Lilita One";font-weight:400;font-size:52px;line-height:1}
-.donut .lab{position:absolute;font-size:12px;font-weight:800;color:#d8d8d8;text-align:left;line-height:1.2}
-.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.act{color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:54px;background:#fff;border:0;border-radius:12px;padding:8px 14px;font-weight:900;font-size:16px;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.4)}
-.act svg{width:22px;height:22px;flex:none}
+.res{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.8vh,14px);padding:12px 14px 14px;color:#fff;text-align:center;background:#232323;min-height:100%}
+.res .crumb{font-size:12px;font-weight:800;color:#a9a9a9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res h2{font-size:clamp(32px,9vw,46px);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.duo>div{display:flex;flex-direction:column;align-items:center;min-width:0}
+.duo .av{width:clamp(52px,8.5vh,72px)!important;height:clamp(52px,8.5vh,72px)!important;font-size:clamp(22px,3.6vh,30px)!important;border:5px solid}
+.duo b{display:block;max-width:100%;font-weight:900;font-size:15px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duo small{color:#a9a9a9;font-weight:700;font-size:11px;line-height:1.2}
+.duo .sc{font-family:"Lilita One";font-size:clamp(24px,4vh,32px);line-height:1.05}
+.duo .z{color:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st{border:2.5px solid;border-radius:12px;padding:5px 4px}
+.st small{display:block;font-size:10px;font-weight:900;color:#bdbdbd;line-height:1.15;white-space:nowrap}
+.st b{display:block;font-family:"Lilita One";font-weight:400;font-size:clamp(20px,3.2vh,26px);line-height:1.1}
+.xpbar{background:#2f2f2f;border-radius:14px;padding:9px 12px;text-align:left}
+.xpt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:800;font-size:13px;color:#d8d8d8}
+.xpt b{font-family:"Lilita One";font-weight:400;font-size:20px;color:#fff;white-space:nowrap}
+.xpt span{text-align:right}
+.trk{height:12px;border-radius:8px;background:#fff;margin-top:6px;overflow:hidden}
+.trk i{display:block;height:100%;background:#a78bfa;border-radius:8px;transition:width .9s}
+.lvup{background:var(--gold);color:var(--ink);font-family:"Lilita One";font-size:15px;padding:5px 10px;border-radius:10px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:4px}
+.act{color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:clamp(44px,6.4vh,52px);background:#fff;border:0;border-radius:12px;padding:6px 12px;font-weight:900;font-size:15px;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.4);white-space:nowrap}
+.act svg{width:20px;height:20px;flex:none}
 .rev{margin-top:18px;text-align:left;background:#2f2f2f;border-radius:16px;padding:6px 14px}
 .rev li{padding:10px 0;border-bottom:1px solid #444;font-size:15px}.rev li:last-child{border:0}
 .rev ol{margin:0;padding-left:20px}
@@ -2325,6 +2333,812 @@ CDATA.push(...`1|Haiti|HT
 3|Kyrgyzstan|KG
 3|Brunei|BN`.split('\n').map(line=>{const p=line.split('|');return{l:+p[0],n:p[1],f:flagOf(p[2])}}));
 
+/* ---------- Round 4: three new topics per subject ---------- */
+const NEWT4={
+spelling:[
+['compound','Compound Words',0,`0|Join "sun" + "flower":|sunflower|sunflour|sunnflower|sunflowr
+0|Join "rain" + "bow":|rainbow|rainebow|rainboe|ranebow
+0|Join "foot" + "ball":|football|footbal|futball|footbawl
+0|Join "butter" + "fly":|butterfly|buterfly|butterflie|buttrfly
+0|Join "cup" + "cake":|cupcake|cupcaik|cupcak|cuppcake
+0|Join "snow" + "man":|snowman|snoman|snowmenn|snowmann
+0|Join "bed" + "room":|bedroom|bedrom|bedroome|beddroom
+0|Join "tooth" + "brush":|toothbrush|tothbrush|toothbrusch|toothbrash
+0|Join "star" + "fish":|starfish|starfis|starrfish|starfich
+0|Join "pop" + "corn":|popcorn|popcorne|poppcorn|popcorm
+0|Join "back" + "pack":|backpack|backpak|bakpack|backpac
+0|Join "door" + "bell":|doorbell|dorebell|doorbel|doorbelle
+0|Join "class" + "room":|classroom|clasroom|classrom|classroum
+1|Join "grand" + "mother":|grandmother|granmother|grandmuther|grandmothur
+1|Join "week" + "end":|weekend|weakend|weekind|weekende
+1|Join "every" + "thing":|everything|everythin|evrything|everythng
+1|Join "some" + "times":|sometimes|somtimes|sometims|sumtimes
+1|Join "home" + "work":|homework|homwork|homeworke|hommework
+1|Join "birth" + "day":|birthday|birfday|bithday|birthdey
+1|Join "news" + "paper":|newspaper|newpaper|newspapper|newsaper
+1|Join "light" + "house":|lighthouse|lightouse|lihthouse|lighthous
+1|Join "water" + "fall":|waterfall|watterfall|waterfal|wotterfall
+1|Join "fire" + "fighter":|firefighter|firefiter|fireflighter|firefightor
+1|Join "earth" + "quake":|earthquake|erthquake|earthquack|earthquayk
+1|Join "skate" + "board":|skateboard|skatebord|skaitboard|skatboard
+1|Join "head" + "ache":|headache|headake|hedache|headach
+2|Join "book" + "keeper":|bookkeeper|bookeeper|bokkeeper|bookkeper
+2|Join "room" + "mate":|roommate|roomate|roommait|rommate
+2|Join "with" + "hold":|withhold|withold|whithold|withholde
+2|Join "night" + "time":|nighttime|nightime|nitetime|nighttyme
+2|Join "over" + "rated":|overrated|overated|ovverrated|overratted
+2|Join "be" + "loved":|beloved|belovd|belloved|beluved
+2|Join "cook" + "book":|cookbook|cokbook|cookbok|cookboock
+2|Join "life" + "time":|lifetime|liftime|lifetyme|lifetimme
+2|Join "short" + "stop":|shortstop|shortsop|shorstop|shortstopp
+2|Join "head" + "quarters":|headquarters|hedquarters|headquaters|headquartors
+2|Join "pass" + "word":|password|pasword|passwerd|passwrd
+2|Join "text" + "book":|textbook|texbook|textbok|textebook
+2|Join "glow" + "worm":|glowworm|glowerm|glowworme|glowwerm
+3|Join "hitch" + "hiker":|hitchhiker|hitchiker|hichhiker|hitchhicker
+3|Join "never" + "the" + "less":|nevertheless|neverthless|nevertheles|neverthelesss
+3|Join "whole" + "some":|wholesome|wholsome|holesome|wholesum
+3|Join "cup" + "board":|cupboard|cubboard|cupbord|cubbord
+3|Join "boat" + "swain":|boatswain|boatswane|botswain|boatswayn
+3|Join "free" + "lance":|freelance|freelanse|frelance|freelancce
+3|Join "night" + "mare":|nightmare|nightmair|nitemare|nightmear
+3|Join "ear" + "ring":|earring|earing|eering|earringg
+3|Join "fish" + "hook":|fishhook|fishook|fischhook|fishhooke
+3|Join "jack" + "knife":|jackknife|jacknife|jackknive|jaccknife
+3|Join "news" + "stand":|newsstand|newstand|newsstande|newssand
+3|Join "bath" + "house":|bathhouse|bathouse|bathhose|bathhous`],
+['affixes','Prefixes & Suffixes',0,`0|Add "un-" to "happy":|unhappy|unnhappy|unhapy|onhappy
+0|Add "re-" to "do":|redo|reedo|rdo|redoo
+0|Add "-ful" to "help":|helpful|helpfull|helpfol|helpfel
+0|Add "-less" to "care":|careless|carless|carelss|carelless
+0|Add "-er" to "teach":|teacher|teachar|techer|teachor
+0|Add "pre-" to "view":|preview|preveiw|perview|previu
+0|Add "dis-" to "like":|dislike|dislik|disslike|diselike
+0|Add "-ly" to "quick":|quickly|quickley|quikly|quicly
+0|Add "-ness" to "kind":|kindness|kindnes|kindniss|kindeness
+0|Add "un-" to "lock":|unlock|unlok|unnlock|onlock
+0|Add "-est" to "big":|biggest|bigest|biggist|bigust
+0|Add "-er" to "fast":|faster|fastter|fastr|fastor
+0|Add "re-" to "write":|rewrite|rewrit|rewright|reewrite
+1|Add "dis-" to "appear":|disappear|dissappear|disapear|dissapear
+1|Add "un-" to "natural":|unnatural|unatural|unnaturall|unnatral
+1|Add "mis-" to "spell":|misspell|mispell|misspel|missspell
+1|Add "-ment" to "enjoy":|enjoyment|enjoiment|enjoyement|enjoymint
+1|Add "-ful" to "plenty":|plentiful|plentyful|plentyfull|plentifull
+1|Add "-ly" to "careful":|carefully|carefuly|carefullly|carfully
+1|Add "-ness" to "happy":|happiness|happyness|hapiness|happines
+1|Add "-ment" to "move":|movement|movment|moovement|movemint
+1|Add "im-" to "possible":|impossible|imposible|impossable|inpossible
+1|Add "il-" to "legal":|illegal|ilegal|illegle|ilegall
+1|Add "ir-" to "regular":|irregular|iregular|irreguler|irregulor
+1|Add "-ion" to "act":|action|acshun|actoin|acttion
+1|Add "-less" to "hope":|hopeless|hopless|hopeles|hopelless
+2|Add "dis-" to "satisfied":|dissatisfied|disatisfied|dissatisfyed|dissatified
+2|Add "un-" to "necessary":|unnecessary|unecessary|unnecesary|unneccessary
+2|Add "mis-" to "step":|misstep|mistep|missteap|missstep
+2|Add "-ly" to "basic":|basically|basicly|basicaly|basiclly
+2|Add "-ful" to "pity":|pitiful|pityful|pitifull|pittiful
+2|Add "-ous" to "fame":|famous|fameous|famos|famus
+2|Add "-ible" to "access":|accessible|accessable|acessible|accesible
+2|Turn "able" into a noun with "-ity":|ability|ablity|abilety|ablelity
+2|Add "-ly" to "gentle":|gently|gentlely|gentley|gentlly
+2|Add "-ence" to "differ":|difference|diffrence|differance|diference
+2|Add "-ance" to "appear":|appearance|appearence|apearance|appearanse
+2|Turn "decide" into a noun with "-sion":|decision|decition|desicion|decission
+2|Add "-ance" to "guide":|guidance|guidence|guideance|giudance
+3|Add "-able" to "change":|changeable|changable|chaingeable|changeible
+3|Add "-ous" to "advantage":|advantageous|advantagous|advantageus|advantagious
+3|Add "-ly" to "due":|duly|duely|duley|dulie
+3|Add "-ary" to "custom":|customary|customery|customory|custumary
+3|Add "-ence" to "refer":|reference|referrence|refference|referance
+3|Add "-ed" to "control":|controlled|controled|controlld|contrrolled
+3|Add "-ing" to "occur":|occurring|occuring|ocurring|occurrin
+3|Add "-able" to "forget":|forgettable|forgetable|forgettible|fourgettable
+3|Add "-ence" to "excel":|excellence|excellance|excelence|exellence
+3|Add "-ary" to "vision":|visionary|visionery|visionairy|visonary
+3|Turn "curious" into a noun with "-ity":|curiosity|curiousity|curiosety|curiocity
+3|Turn "explain" into a noun with "-ation":|explanation|explaination|explanasion|explenation
+3|Add "-ous" to "outrage":|outrageous|outragous|outrageus|outragious
+3|Turn "generous" into a noun with "-ity":|generosity|generousity|generocity|generosety
+3|Add "-ary" to "diction":|dictionary|dictionery|dictionairy|dictonary`],
+['foodwords','Animal & Food Words',1,`0|giraffe|girafe|jiraffe|giraf
+0|elephant|elefant|elephent|eliphant
+0|monkey|monkie|munkey|monky
+0|turtle|turtel|tirtle|turtl
+0|zebra|zebrah|zeebra|zebbra
+0|chicken|chiken|chickin|chickan
+0|banana|bananna|bananah|bannana
+0|pizza|piza|pitza|peetza
+0|orange|orenge|oringe|orang
+0|carrot|carot|carrott|karrot
+0|apple|aple|appel|apel
+0|cheese|chese|cheeze|chease
+0|tiger|tigger|tigur|tigar
+0|sandwich|sandwhich|sanwich|sandwitch
+1|squirrel|squirel|squirrle|squirell
+1|penguin|pengiun|penguine|pengwin
+1|dolphin|dolfin|dolphine|dolphen
+1|kangaroo|kangeroo|kangaru|kangarooe
+1|octopus|octapus|octopuss|ocotpus
+1|lettuce|lettice|letuce|lettus
+1|spaghetti|spagetti|spaghettie|spahgetti
+1|cucumber|cucomber|cucumbur|cucummber
+1|avocado|avacado|avocadoe|avokado
+1|strawberry|strawbery|strawberrie|strawburry
+1|leopard|leapord|lepard|leopardd
+1|cereal|cerial|cereel|sereal
+1|pancake|pankake|pancak|pancaik
+2|cinnamon|cinamon|cinnamin|cinammon
+2|zucchini|zuchini|zucchinni|zuccini
+2|crocodile|crocadile|crocodyle|crockodile
+2|chimpanzee|chimpanzie|chimpanzy|chimpansee
+2|raspberry|rasberry|raspbery|rasbery
+2|mozzarella|mozarella|mozzarela|motzarella
+2|hippopotamus|hippopotamous|hipopotamus|hippopotamas
+2|cauliflower|califlower|cauliflour|cauliflowr
+2|porcupine|porcapine|porcupin|porkupine
+2|sausage|sausege|sasauge|sausadge
+2|vinegar|vinegre|vineger|vinnegar
+2|caterpillar|caterpiller|catapillar|caterpilar
+2|alligator|aligator|alligater|alligatore
+3|chihuahua|chiuahua|chihuaha|chihuahwa
+3|asparagus|asparagas|asperagus|asparagis
+3|pomegranate|pomegrante|pomagranate|pomegranit
+3|pterodactyl|pterodactil|terodactyl|pteradactyl
+3|quinoa|kinoa|quinao|keenwa
+3|cappuccino|cappucino|capuccino|cappuchino
+3|croissant|crossant|croisant|croissent
+3|gnocchi|nyocchi|gnochi|gnocci
+3|platypus|platipus|platapus|plattypus
+3|anemone|anenome|anemony|annemone
+3|mackerel|mackeral|mackrel|makerel
+3|tarantula|tarantela|tarrantula|tarantulla
+3|meringue|meringe|merangue|merringue
+3|bruschetta|brushetta|bruscheta|bruchetta`]],
+grammar:[
+['caps','Capitalization',0,`0|Which is capitalized correctly?|My dog is named Max.|my dog is named Max.|My dog is named max.|My Dog is named max.
+0|Which is capitalized correctly?|I live in Texas.|i live in Texas.|I live in texas.|I Live in texas.
+0|Which of these should be capitalized?|friday|apple|table|green
+0|Which of these should be capitalized?|canada|ocean|river|country
+0|Which of these should be capitalized?|june|summer|month|holiday
+0|Which of these should be capitalized?|sarah|girl|teacher|friend
+0|When should the word "I" be capitalized?|Always|Only at the start of a sentence|Never|Only in titles
+0|Which is capitalized correctly?|We went to the zoo on Saturday.|we went to the zoo on Saturday.|We went to the zoo on saturday.|We Went to the zoo on Saturday.
+0|Which is capitalized correctly?|Mia and I played soccer.|mia and I played soccer.|Mia and i played soccer.|Mia And I played soccer.
+0|Which of these is a proper noun?|Disney World|park|ride|ticket
+0|Which holiday is capitalized correctly?|Thanksgiving|thanksgiving|THanksgiving|thanksGiving
+0|Which day is capitalized correctly?|Tuesday|tuesday|TUesday|tuesDay
+0|Which city name is capitalized correctly?|New York|new york|New york|new York
+1|Which book title is capitalized correctly?|The Cat in the Hat|the Cat in the Hat|The Cat in The Hat|THE cat in the hat
+1|Which is capitalized correctly?|My aunt lives in Ohio.|My Aunt lives in Ohio.|my aunt lives in Ohio.|My aunt lives in ohio.
+1|Which is capitalized correctly?|We visited Aunt Rosa.|We visited aunt Rosa.|We visited Aunt rosa.|we visited Aunt Rosa.
+1|Which is capitalized correctly?|I love summer.|I love Summer.|i love summer.|I Love summer.
+1|Which is capitalized correctly?|She speaks Spanish.|She speaks spanish.|she speaks Spanish.|She Speaks spanish.
+1|Which is capitalized correctly?|The Mississippi River is long.|The mississippi river is long.|The Mississippi river is long.|the Mississippi River is long.
+1|Which is capitalized correctly?|My mom said, "Come inside."|My mom said, "come inside."|my mom said, "Come inside."|My Mom said, "come inside."
+1|Which is capitalized correctly?|We read about World War II.|We read about world war II.|We read about World war II.|we read about World War II.
+1|Which letter greeting is capitalized correctly?|Dear Mr. Brown,|Dear mr. Brown,|dear Mr. Brown,|Dear Mr. brown,
+1|Which is capitalized correctly?|Dr. Lee is our doctor.|dr. Lee is our doctor.|Dr. lee is our doctor.|Dr. Lee is our Doctor.
+1|Which is capitalized correctly?|I go to Lincoln Elementary School.|I go to lincoln elementary school.|I go to Lincoln elementary school.|I go to Lincoln Elementary school.
+1|Which is capitalized correctly?|My team is the Boston Red Sox.|My team is the boston red sox.|My team is the Boston red sox.|My team is The Boston Red Sox.
+1|Which is capitalized correctly?|We celebrate New Year's Day.|We celebrate new year's day.|We celebrate New year's day.|We celebrate New Year's day.
+2|Which is capitalized correctly?|We drove south to Florida.|We drove South to Florida.|we drove south to Florida.|We drove south to florida.
+2|Which is capitalized correctly?|She grew up in the Midwest.|She grew up in the midwest.|she grew up in the Midwest.|She Grew up in the Midwest.
+2|Which is capitalized correctly?|I'm taking biology and French.|I'm taking Biology and French.|I'm taking biology and french.|i'm taking biology and French.
+2|Which is capitalized correctly?|President Lincoln gave a speech.|president Lincoln gave a speech.|President lincoln gave a speech.|PResident Lincoln gave a speech.
+2|Which is capitalized correctly?|I asked Mom for help.|I asked mom for help.|i asked Mom for help.|I Asked Mom for help.
+2|Which is capitalized correctly?|I asked my mom for help.|I asked my Mom for help.|I asked My mom for help.|i asked my mom for help.
+2|Which is capitalized correctly?|The Declaration of Independence was signed in 1776.|The declaration of independence was signed in 1776.|The Declaration Of Independence was signed in 1776.|the Declaration of Independence was signed in 1776.
+2|Which is capitalized correctly?|We studied the Renaissance.|We studied the renaissance.|We Studied the Renaissance.|we studied the Renaissance.
+2|Which is capitalized correctly?|He is Catholic and she is Jewish.|He is catholic and she is jewish.|He is Catholic and she is jewish.|He is catholic and she is Jewish.
+2|Which is capitalized correctly?|We flew on a Boeing 747.|We flew on a boeing 747.|We Flew on a Boeing 747.|we flew on a Boeing 747.
+2|Which is capitalized correctly?|The Pacific Ocean is huge.|The pacific ocean is huge.|The Pacific ocean is huge.|the Pacific Ocean is huge.
+2|Which is capitalized correctly?|My favorite book is Charlotte's Web.|My favorite book is charlotte's web.|My favorite book is Charlotte's web.|My Favorite Book is Charlotte's Web.
+2|Which is capitalized correctly?|Uncle Joe works at the bakery.|uncle Joe works at the bakery.|Uncle joe works at the bakery.|Uncle Joe works at the Bakery.
+3|Which is capitalized correctly?|The Middle Ages ended around 1500.|The middle ages ended around 1500.|The Middle ages ended around 1500.|The middle Ages ended around 1500.
+3|Which is capitalized correctly?|She is a senator from Maine.|She is a Senator from maine.|she is a senator from Maine.|She is a senator from maine.
+3|Which is capitalized correctly?|We met Senator Collins.|We met senator Collins.|We met Senator collins.|We Met Senator Collins.
+3|Which is capitalized correctly?|The Roman Empire was vast.|The roman empire was vast.|The roman Empire was vast.|the Roman Empire was vast.
+3|Which is capitalized correctly?|Many people speak Arabic.|Many people speak arabic.|many people speak Arabic.|Many People speak Arabic.
+3|Which is capitalized correctly?|I'll see you in the fall.|I'll see you in the Fall.|i'll see you in the fall.|I'll See you in the fall.
+3|Which is capitalized correctly?|We toured the White House.|We toured the white house.|We toured the White house.|We toured The White House.
+3|Which is capitalized correctly?|Our trip was in late October.|Our trip was in late october.|Our Trip was in late October.|our trip was in late October.
+3|Which is capitalized correctly?|He served in the U.S. Navy.|He served in the u.s. navy.|He served in the U.S. navy.|He Served in the U.S. Navy.
+3|Which is capitalized correctly?|She studied at Harvard University.|She studied at harvard university.|She studied at Harvard university.|She Studied at Harvard University.
+3|Which is capitalized correctly?|The Constitution protects free speech.|The constitution protects free speech.|The Constitution Protects free speech.|the Constitution protects free speech.
+3|Which is capitalized correctly?|The Industrial Revolution changed work.|The industrial revolution changed work.|The Industrial revolution changed work.|The industrial Revolution changed work.
+3|Which is capitalized correctly?|My grandparents are from the Philippines.|My grandparents are from the philippines.|My Grandparents are from the Philippines.|my grandparents are from the Philippines.`],
+['idioms','Idioms & Expressions',0,`0|What does "it's raining cats and dogs" mean?|It's raining very hard|Pets are falling from the sky|It's sunny out|It's snowing a little
+0|What does "piece of cake" mean?|Something very easy|A dessert to share|Something very hard|A birthday party
+0|What does "break a leg" mean?|Good luck|Get hurt|Run fast|Stop dancing
+0|What does "under the weather" mean?|Feeling sick|Standing outside in the rain|Very happy|Very rich
+0|What does "hit the books" mean?|To study|To throw books|To read comics|To quit school
+0|What does "cold feet" mean?|Being nervous to do something|Needing warm socks|Being very brave|Feeling sick
+0|What does "in hot water" mean?|In trouble|Taking a bath|Very warm|Cooking soup
+0|What does "let the cat out of the bag" mean?|Tell a secret|Free a pet|Go shopping|Get angry
+0|What does "zip your lips" mean?|Stay quiet|Close your coat|Eat less|Smile big
+0|What does "hold your horses" mean?|Wait and be patient|Ride a horse|Hurry up|Go to a farm
+0|What does "the apple of my eye" mean?|Someone very special to me|A tasty snack|Something stuck in my eye|My favorite fruit
+0|What does "all ears" mean?|Listening carefully|Having big ears|Not listening|Hearing music
+0|What does "on cloud nine" mean?|Very happy|Flying in a plane|Very sleepy|Lost
+1|What does "spill the beans" mean?|Reveal a secret|Make a mess|Cook dinner|Waste food
+1|What does "cost an arm and a leg" mean?|Very expensive|Very cheap|Very painful|Free
+1|What does "bite off more than you can chew" mean?|Take on too much|Eat too fast|Talk too much|Be very hungry
+1|What does "once in a blue moon" mean?|Very rarely|Every night|Every month|At midnight
+1|What does "beat around the bush" mean?|Avoid getting to the point|Garden carefully|Win a race|Search a forest
+1|What does "the ball is in your court" mean?|It's your turn to decide|You won the game|You lost the ball|Go play tennis
+1|What does "barking up the wrong tree" mean?|Looking in the wrong place or blaming the wrong person|Owning a loud dog|Climbing a tree|Being very angry
+1|What does "a dime a dozen" mean?|Very common|Very rare|Very valuable|Twelve cents
+1|What does "get the ball rolling" mean?|Start something|Go bowling|Roll downhill|Stop working
+1|What does "see eye to eye" mean?|Agree|Argue|Stare|Wear glasses
+1|What does "burn the midnight oil" mean?|Stay up late working|Cook at night|Light candles|Waste fuel
+1|What does "a blessing in disguise" mean?|Something good that first seemed bad|A secret gift|A costume party|Bad luck
+1|What does "call it a day" mean?|Stop working for now|Name the day|Phone a friend|Start early
+2|What does "the elephant in the room" mean?|An obvious problem nobody mentions|A huge pet|A loud guest|A big surprise gift
+2|What does "bite the bullet" mean?|Do something hard you've been avoiding|Eat quickly|Get angry|Go hunting
+2|What does "jump on the bandwagon" mean?|Join something because it's popular|Ride in a parade|Play the drums|Leave a group
+2|What does "throw in the towel" mean?|Give up|Do the laundry|Clean up|Start a fight
+2|What does "cut corners" mean?|Do something cheaply or carelessly|Make a square|Drive fast|Save time wisely
+2|What does "a taste of your own medicine" mean?|Being treated the way you treat others|Taking vitamins|Feeling sick|A bad flavor
+2|What does "add insult to injury" mean?|Make a bad situation worse|Help someone heal|Tell a joke|Apologize
+2|What does "hit the nail on the head" mean?|Be exactly right|Build a house|Hurt your thumb|Make a mistake
+2|What does "on thin ice" mean?|In a risky situation|Ice skating|Very cold|Feeling calm
+2|What does "pull someone's leg" mean?|Joke with them|Help them walk|Trip them|Ask a favor
+2|What does "kill two birds with one stone" mean?|Get two things done at once|Go hunting|Throw rocks|Waste time
+2|What does "the last straw" mean?|The final problem that makes you give up|The end of a drink|A farm chore|A lucky charm
+2|What does "sit on the fence" mean?|Stay undecided|Fix a fence|Rest outside|Pick a side
+3|What is a "Pyrrhic victory"?|A win that costs too much|An easy win|A tie|A surprise win
+3|What does "the writing on the wall" mean?|A sign of coming trouble|Graffiti|A to-do list|Good news
+3|What are "crocodile tears"?|Fake sadness|Real grief|Tears of joy|Allergies
+3|What is someone's "Achilles' heel"?|A weak spot|A strong point|A foot injury|A fast runner
+3|What is a "red herring"?|A misleading clue|A tasty fish|A warning sign|An embarrassing moment
+3|What does "to cross the Rubicon" mean?|To pass a point of no return|To go swimming|To win a war|To change your mind
+3|What is a "wild goose chase"?|A hopeless search|A farm race|A fun game|A quick trip
+3|What does "to rest on your laurels" mean?|To rely on past success and stop trying|To take a nap|To garden|To win an award
+3|What is a "white elephant"?|A costly thing nobody wants|A rare animal|A great gift|A secret
+3|What does "to bury the hatchet" mean?|To make peace|To hide a weapon|To dig a hole|To start a fight
+3|What does "to have a chip on your shoulder" mean?|To hold a grudge|To be hungry|To be injured|To be lucky
+3|What does "to steal someone's thunder" mean?|To take the attention or credit from them|To cause a storm|To rob them|To shout louder
+3|What is "the lion's share"?|The biggest part|A small part|An equal part|A dangerous part`],
+['figures','Figures of Speech',0,`0|"As busy as a bee" is an example of a…|simile|metaphor|question|command
+0|"The wind whispered" gives the wind human traits. This is…|personification|simile|rhyme|alliteration
+0|"Buzz," "pop" and "bang" are examples of…|onomatopoeia|simile|metaphor|idiom
+0|"Sally sells seashells" repeats the same starting sound. This is…|alliteration|simile|onomatopoeia|metaphor
+0|A simile compares two things using…|"like" or "as"|"and" or "but"|"if" or "then"|"why" or "how"
+0|"I'm so hungry I could eat a horse" is an example of…|hyperbole|simile|onomatopoeia|alliteration
+0|Words that end with the same sound, like "cat" and "hat," are said to…|rhyme|clash|blend|split
+0|"Her smile was as bright as the sun" is a…|simile|metaphor|personification|pun
+0|"Moo" is an example of…|onomatopoeia|metaphor|simile|hyperbole
+0|"The stars danced in the sky" is an example of…|personification|simile|alliteration|onomatopoeia
+0|"Big brown bears" is an example of…|alliteration|simile|rhyme|hyperbole
+0|"He runs like a cheetah" is a…|simile|metaphor|pun|idiom
+0|"I've told you a million times!" is an example of…|hyperbole|simile|personification|onomatopoeia
+0|"Sizzle" is an example of…|onomatopoeia|alliteration|metaphor|simile
+1|"The classroom was a zoo" is a…|metaphor|simile|onomatopoeia|alliteration
+1|How is a simile different from a metaphor?|A simile uses "like" or "as"; a metaphor doesn't|A metaphor uses "like" or "as"|They are exactly the same|A simile must rhyme
+1|"Time is money" is an example of a…|metaphor|simile|hyperbole|onomatopoeia
+1|"The leaves danced in the wind" is an example of…|personification|simile|alliteration|hyperbole
+1|"This backpack weighs a ton" is an example of…|hyperbole|metaphor|simile|personification
+1|A pun is a joke that plays on…|words with more than one meaning|rhyming lines|long sentences|big numbers
+1|"I used to be a baker, but I couldn't make enough dough" is a…|pun|simile|metaphor|hyperbole
+1|"Life is a rollercoaster" is a…|metaphor|simile|pun|alliteration
+1|"Peter Piper picked a peck of pickled peppers" is famous for…|alliteration|onomatopoeia|hyperbole|metaphor
+1|"As cold as ice" is a…|simile|metaphor|hyperbole|pun
+1|"The thunder grumbled angrily" is an example of…|personification|simile|alliteration|hyperbole
+1|"My brother is a couch potato" is a…|metaphor|simile|pun|onomatopoeia
+1|Which is a simile?|She swims like a fish.|She is a fish in the water.|She swims fast.|She swam all day.
+1|Which is a metaphor?|He is a shining star.|He shines like a star.|He sees the stars.|He loves stars.
+2|"Jumbo shrimp" is an example of an…|oxymoron|idiom|alliteration|allusion
+2|An oxymoron puts together…|two words with opposite meanings|two rhyming words|two similar sounds|two long words
+2|"She has the patience of Job" is an example of an…|allusion|oxymoron|onomatopoeia|alliteration
+2|Saying "Great weather!" during a thunderstorm is…|verbal irony|a simile|personification|alliteration
+2|"Deafening silence" is an example of an…|oxymoron|allusion|hyperbole|simile
+2|Repeating vowel sounds, as in "the light of the fire is a sight," is…|assonance|alliteration|onomatopoeia|metaphor
+2|"A sea of troubles" is a…|metaphor|simile|oxymoron|pun
+2|A story where characters stand for big ideas is an…|allegory|anecdote|oxymoron|acronym
+2|Exaggerating for effect is called…|hyperbole|understatement|irony|alliteration
+2|Saying "It's a bit warm" in a 110°F heat wave is…|understatement|hyperbole|a simile|onomatopoeia
+2|A fire station burning down is an example of…|situational irony|personification|a metaphor|a simile
+2|In "The pen is mightier than the sword," the pen and sword stand for…|writing and force|kinds of tools|rhyming words|sounds
+2|"Bittersweet" is an example of an…|oxymoron|onomatopoeia|allusion|idiom
+3|Using a part to stand for the whole, as in "all hands on deck," is…|synecdoche|an oxymoron|apostrophe|assonance
+3|Calling the king "the crown" is an example of…|metonymy|an oxymoron|hyperbole|assonance
+3|Speaking directly to something absent or not alive, as in "O Death," is…|apostrophe|allusion|anaphora|ellipsis
+3|Repeating a word at the start of lines, as in "We shall fight… we shall fight…," is…|anaphora|assonance|alliteration|chiasmus
+3|"Ask not what your country can do for you—ask what you can do for your country" uses…|chiasmus|onomatopoeia|hyperbole|a simile
+3|Understatement using a negative, like calling something great "not bad," is…|litotes|hyperbole|anaphora|euphemism
+3|Saying "passed away" instead of "died" is a…|euphemism|hyperbole|oxymoron|litotes
+3|Repeating consonant sounds inside words, as in "pitter-patter," is…|consonance|assonance|anaphora|litotes
+3|When the audience knows something a character doesn't, it's…|dramatic irony|verbal irony|situational irony|satire
+3|Using humor to criticize society or people in power is…|satire|a eulogy|an elegy|an ode
+3|A short saying that states a truth, like "Less is more," is an…|aphorism|anecdote|allegory|oxymoron
+3|Giving human feelings to nature, like a "cruel sea," is called the…|pathetic fallacy|red herring|straw man|deus ex machina
+3|Placing things side by side to show contrast is…|juxtaposition|onomatopoeia|alliteration|hyperbole`]],
+science:[
+['animals','Animal Kingdom',0,`0|What is the fastest land animal?|Cheetah|Lion|Horse|Ostrich
+0|A baby cow is called a…|calf|kid|foal|cub
+0|A baby horse is called a…|foal|calf|kitten|chick
+0|Which animal is called the "king of the jungle"?|Lion|Tiger|Elephant|Gorilla
+0|How many legs does a spider have?|8|6|10|4
+0|Which bird cannot fly?|Penguin|Eagle|Robin|Parrot
+0|What sweet food do bees make?|Honey|Milk|Silk|Butter
+0|Which animal has black and white stripes?|Zebra|Giraffe|Lion|Hippo
+0|What is the tallest animal?|Giraffe|Elephant|Horse|Camel
+0|Which animal goes "hoot"?|Owl|Cow|Duck|Dog
+0|Where do polar bears live?|The Arctic|The Sahara|The Amazon|Antarctica
+0|Which animal carries its home on its back?|Snail|Dog|Rabbit|Frog
+0|Which animal carries its baby in a pouch?|Kangaroo|Lion|Bear|Deer
+1|A group of lions is called a…|pride|pack|herd|flock
+1|A group of wolves is called a…|pack|pride|school|swarm
+1|A group of fish swimming together is a…|school|herd|pack|gaggle
+1|Which mammal lays eggs?|Platypus|Kangaroo|Bat|Dolphin
+1|What do giant pandas mainly eat?|Bamboo|Fish|Insects|Berries
+1|How many humps does a dromedary camel have?|1|2|3|0
+1|Which animal sleeps hanging upside down?|Bat|Owl|Monkey|Squirrel
+1|Which spotted big cat lives in South America?|Jaguar|Cheetah|Tiger|Lion
+1|What is the largest bird in the world?|Ostrich|Eagle|Emu|Albatross
+1|Which animal can drop and regrow its tail?|Lizard|Dog|Cat|Rabbit
+1|A baby goat is called a…|kid|lamb|calf|foal
+1|Which sea creature has eight arms?|Octopus|Starfish|Crab|Jellyfish
+1|How do fish breathe?|With gills|With lungs|Only through their skin|With a blowhole
+2|A group of crows is called a…|murder|pride|school|pod
+2|A group of whales is called a…|pod|herd|pack|troop
+2|Which of these animals can live the longest?|Giant tortoise|Elephant|Horse|Parrot
+2|Which continent has no native ants?|Antarctica|Australia|Europe|South America
+2|Which ocean animal breathes air through a blowhole?|Dolphin|Shark|Tuna|Octopus
+2|Animals most active at dawn and dusk are called…|crepuscular|nocturnal|diurnal|migratory
+2|Which bird is a well-known symbol of peace?|Dove|Crow|Eagle|Owl
+2|A female deer is called a…|doe|mare|ewe|sow
+2|A male duck is called a…|drake|gander|rooster|buck
+2|A baby swan is called a…|cygnet|gosling|duckling|kit
+2|What is the largest member of the deer family?|Moose|Elk|Caribou|Reindeer
+2|Which animal's fingerprints look almost exactly like a human's?|Koala|Lion|Dolphin|Parrot
+2|A group of geese on the ground is a…|gaggle|murder|pod|pride
+2|Which bird can fly backward?|Hummingbird|Eagle|Penguin|Pigeon
+3|A group of owls is called a…|parliament|murder|gaggle|pod
+3|What is the largest species of shark?|Whale shark|Great white shark|Hammerhead|Tiger shark
+3|Which animal has the strongest bite ever measured?|Saltwater crocodile|Great white shark|Lion|Hyena
+3|What is the scientific name of the gray wolf?|Canis lupus|Felis catus|Ursus arctos|Panthera leo
+3|Which bird has the largest wingspan?|Wandering albatross|Andean condor|Bald eagle|Ostrich
+3|A group of flamingos is called a…|flamboyance|parliament|murder|gaggle
+3|The study of birds is called…|ornithology|entomology|ichthyology|herpetology
+3|The study of insects is called…|entomology|ornithology|mycology|zoology
+3|The study of reptiles and amphibians is called…|herpetology|ichthyology|ornithology|entomology
+3|Which tiny animal can survive freezing, boiling and even space?|Tardigrade|Ant|Jellyfish|Spider
+3|Animals that are active during the day are…|diurnal|nocturnal|crepuscular|arboreal
+3|Which big cat cannot fully pull in its claws?|Cheetah|Lion|Tiger|Leopard
+3|An animal that lives in trees is described as…|arboreal|aquatic|terrestrial|subterranean`],
+['dinos','Dinosaurs & Fossils',0,`0|The preserved remains of ancient life in rock are called…|fossils|crystals|minerals|shells
+0|Which dinosaur had three horns on its face?|Triceratops|Stegosaurus|T. rex|Velociraptor
+0|Which famous dinosaur had tiny arms and huge teeth?|Tyrannosaurus rex|Brachiosaurus|Triceratops|Stegosaurus
+0|Which dinosaur had plates on its back and spikes on its tail?|Stegosaurus|Triceratops|T. rex|Ankylosaurus
+0|A scientist who studies fossils is a…|paleontologist|astronomer|chemist|botanist
+0|Dinosaurs that ate only plants were…|herbivores|carnivores|omnivores|insectivores
+0|Which long-necked dinosaur was one of the tallest?|Brachiosaurus|Velociraptor|Triceratops|Stegosaurus
+0|Did dinosaurs and people live at the same time?|No|Yes|Only in Europe|Only small dinosaurs
+0|Which animals alive today are related to dinosaurs?|Birds|Cats|Fish|Frogs
+0|What does the word "dinosaur" mean?|Terrible lizard|Big bird|Old bones|Giant dragon
+0|Which flying reptile lived alongside dinosaurs?|Pteranodon|Eagle|Bat|Parrot
+0|Fossilized dinosaur poop is called…|coprolite|geode|amber|crystal
+0|Dinosaur footprints preserved in rock are called…|trackways|craters|bones|eggs
+1|In which period did T. rex live?|Cretaceous|Jurassic|Triassic|Cambrian
+1|About when did the non-bird dinosaurs die out?|66 million years ago|6,000 years ago|1 million years ago|500 million years ago
+1|What most likely wiped out the dinosaurs?|A huge asteroid impact|A giant flood|Humans hunting them|A cold winter
+1|Which dinosaur had a bony club at the end of its tail?|Ankylosaurus|Stegosaurus|Brachiosaurus|Velociraptor
+1|Hardened tree sap that can trap insects is called…|amber|coal|quartz|lava
+1|Which turkey-sized dinosaur was fast and clever?|Velociraptor|Brachiosaurus|Triceratops|Spinosaurus
+1|Which dinosaur had a large sail on its back?|Spinosaurus|Stegosaurus|Triceratops|T. rex
+1|What are the three periods of the age of dinosaurs?|Triassic, Jurassic, Cretaceous|Ice, Stone, Bronze|Cambrian, Silurian, Devonian|Early, Middle, Late Stone
+1|The age of dinosaurs is also called the…|Mesozoic Era|Paleozoic Era|Cenozoic Era|Precambrian
+1|Which kind of dinosaur had a duck-like bill?|Hadrosaur|T. rex|Stegosaurus|Velociraptor
+1|Woolly mammoths were close relatives of…|elephants|bears|rhinos|horses
+1|Which animal lived during the last Ice Age?|Woolly mammoth|T. rex|Stegosaurus|Triceratops
+1|Most fossils are found in which kind of rock?|Sedimentary|Igneous|Metamorphic|Volcanic glass
+2|Where is the crater linked to the dinosaurs' extinction?|Mexico's Yucatán Peninsula|Arizona|Siberia|Australia
+2|What is that crater called?|Chicxulub|Meteor Crater|Vredefort|Sudbury
+2|Long-necked giants like Brachiosaurus belong to which group?|Sauropods|Theropods|Ceratopsians|Hadrosaurs
+2|Two-legged meat-eaters like T. rex were…|theropods|sauropods|ankylosaurs|ceratopsians
+2|What is the nickname of one of the most complete T. rex skeletons?|Sue|Lucy|Rex|Dino
+2|"Lucy" is a famous fossil of an early…|human ancestor|dinosaur|mammoth|whale
+2|Which dinosaur's name means "three-horned face"?|Triceratops|Stegosaurus|Pachycephalosaurus|Styracosaurus
+2|Which period came right before the Jurassic?|Triassic|Cretaceous|Permian|Cambrian
+2|Which dinosaur had a thick, domed skull?|Pachycephalosaurus|Parasaurolophus|Iguanodon|Diplodocus
+2|How do scientists usually find the age of rocks around fossils?|Radiometric dating|A thermometer|A ruler|Counting the bones
+2|Which dinosaur had a long, hollow crest on its head?|Parasaurolophus|Ankylosaurus|Velociraptor|Diplodocus
+2|What were ichthyosaurs?|Sea reptiles|Flying reptiles|Early birds|Giant insects
+2|Petrified wood forms when the wood is replaced by…|minerals like silica|gold|salt|sugar
+3|Which feathered fossil links dinosaurs and birds?|Archaeopteryx|Pteranodon|Allosaurus|Iguanodon
+3|Who coined the word "dinosaur" in 1842?|Richard Owen|Charles Darwin|Mary Anning|Othniel Marsh
+3|Which English fossil hunter found early ichthyosaur skeletons as a young woman?|Mary Anning|Marie Curie|Jane Goodall|Rachel Carson
+3|The fierce 1800s rivalry between Cope and Marsh was called the…|Bone Wars|Fossil Feud|Dino Rush|Rock Race
+3|Which was the first dinosaur to be scientifically named, in 1824?|Megalosaurus|Iguanodon|T. rex|Stegosaurus
+3|Which mass extinction about 252 million years ago is called the "Great Dying"?|Permian–Triassic extinction|K–Pg extinction|Last Ice Age|Cambrian explosion
+3|The rock layer that marks the dinosaurs' extinction is the…|K–Pg boundary|Moho|ozone layer|tree line
+3|Which rare element in that layer points to an asteroid impact?|Iridium|Helium|Copper|Neon
+3|Which giant dinosaur may have been over 100 feet long?|Argentinosaurus|Velociraptor|Triceratops|Stegosaurus
+3|Which raptor's name means "terrible claw"?|Deinonychus|Troodon|Allosaurus|Compsognathus
+3|What was Quetzalcoatlus?|One of the largest flying reptiles|A sea monster|A long-necked dinosaur|An early mammal
+3|Which "living fossil" fish, thought extinct, was found alive in 1938?|Coelacanth|Goldfish|Piranha|Salmon
+3|Which dinosaur group had frills and horns, like Triceratops?|Ceratopsians|Sauropods|Theropods|Hadrosaurs`],
+['ocean','Oceans & Sea Life',0,`0|What is the largest animal in the ocean?|Blue whale|Great white shark|Giant octopus|Dolphin
+0|A baby whale is called a…|calf|pup|kit|cub
+0|Which ocean animal has a shell and walks sideways?|Crab|Fish|Octopus|Seal
+0|Why is the ocean salty?|Minerals wash into it from land|Fish make salt|Sugar from plants|Snow melting
+0|Which sea creature usually has five arms?|Starfish|Octopus|Crab|Squid
+0|Shark skeletons are made of…|cartilage|feathers|shells|wood
+0|Which ocean animal is known for its long, spiral tusk?|Narwhal|Dolphin|Seal|Turtle
+0|What kind of animal is a seahorse?|A fish|A horse|A mammal|A bird
+0|The daily rise and fall of the sea is called the…|tide|wave|current|storm
+0|Which of these sea animals is a mammal?|Dolphin|Shark|Tuna|Eel
+0|Coral reefs grow best in…|warm, shallow seas|frozen seas|deep dark trenches|rivers
+0|Which bird is famous for scooping fish in its big bill pouch?|Pelican|Robin|Owl|Parrot
+0|Sea turtles have flippers instead of…|feet with toes|fins on their backs|wings|tails
+1|What gives coral reefs their bright colors?|Tiny algae living in the coral|Paint|Sand|Sunburn
+1|When stressed coral turns white, it's called…|coral bleaching|coral freezing|coral melting|coral painting
+1|Which fish puffs up into a spiky ball?|Pufferfish|Salmon|Tuna|Goldfish
+1|Clownfish live among the tentacles of…|sea anemones|seaweed nests|shipwrecks|sand castles
+1|How do whales breathe?|Through a blowhole|With gills|Through their tails|They don't need air
+1|Which ink-squirting sea animal is related to the octopus?|Squid|Jellyfish|Starfish|Crab
+1|Which sea animal has no brain, heart or bones?|Jellyfish|Shark|Octopus|Seal
+1|What is plankton?|Tiny drifting plants and animals|A kind of whale|Ocean rocks|Seaweed forests
+1|What do blue whales mainly eat?|Krill|Sharks|Seaweed|Seals
+1|Which sea animal can change color and shape to hide?|Octopus|Starfish|Clam|Sea urchin
+1|Which fish swims upriver to lay its eggs?|Salmon|Tuna|Shark|Cod
+1|Where a river meets the sea and fresh and salt water mix is an…|estuary|glacier|canyon|oasis
+1|Sea otters float on their backs and crack shells open with…|rocks|sticks|bottles|their teeth only
+1|Tiny animals called polyps build…|coral reefs|sand dunes|kelp forests|icebergs
+2|About how much of Earth's surface is ocean?|About 71%|About 30%|About 50%|About 90%
+2|The "sunlight zone" is the ocean's…|top layer where light reaches|sea floor|hot vents|whirlpools
+2|Deep-sea animals that make their own light show…|bioluminescence|photosynthesis|echolocation|camouflage
+2|Dolphins find food by bouncing sound off objects. This is…|echolocation|photosynthesis|bioluminescence|migration
+2|What is the Great Pacific Garbage Patch?|A huge area of floating plastic waste|A coral reef|An underwater volcano|A fishing town
+2|Which warm ocean current keeps Western Europe mild?|Gulf Stream|Humboldt Current|Kuroshio Current|California Current
+2|What are hydrothermal vents?|Hot springs on the ocean floor|Whale breathing holes|Ship engines|Cold currents
+2|What is a "red tide"?|A bloom of harmful algae|A sunset reflection|A whale migration|Rusty water from ships
+2|How does a sea star eat a clam?|It pushes its stomach out to digest it|It bites it with teeth|It swallows it whole|It uses tools
+2|What is the heaviest animal without a backbone?|Colossal squid|Octopus|Jellyfish|Lobster
+2|Where do sea turtles lay their eggs?|On sandy beaches|In coral reefs|On icebergs|In kelp forests
+2|Underwater forests of giant brown seaweed are…|kelp forests|coral reefs|mangroves|sandbars
+2|Which tree grows with its roots in salty coastal water?|Mangrove|Oak|Maple|Pine
+3|What is the deepest known point in the ocean called?|Challenger Deep|Puerto Rico Trench|Java Trench|Mariana Ridge
+3|About how deep is the Challenger Deep?|About 11,000 meters|About 1,000 meters|About 4,000 meters|About 25,000 meters
+3|About how salty is average seawater?|About 3.5% salt|About 10% salt|About 0.5% salt|About 25% salt
+3|The deep, dark "midnight zone" is also called the…|bathypelagic zone|epipelagic zone|intertidal zone|photic zone
+3|Huge rotating systems of ocean currents are called…|gyres|tides|swells|monsoons
+3|What causes most ocean waves?|Wind|The Moon|Earthquakes|Fish
+3|A tsunami is usually caused by…|an undersea earthquake|strong wind|the Moon|a whale
+3|A scientist who studies the ocean is an…|oceanographer|ornithologist|astronomer|entomologist
+3|Animals living on the ocean floor are called…|benthic|pelagic|terrestrial|arboreal
+3|Water pressure rises by about one atmosphere for every…|10 meters of depth|100 meters|1 meter|1,000 meters
+3|Which jellyfish can turn back into a young stage, earning the name "immortal"?|Turritopsis dohrnii|Box jellyfish|Moon jellyfish|Lion's mane jellyfish
+3|Oceans absorbing carbon dioxide and becoming less basic is called…|ocean acidification|coral bleaching|upwelling|desalination
+3|Cold, nutrient-rich water rising toward the surface is called…|upwelling|downwelling|evaporation|the thermocline
+3|Removing salt from seawater to make drinking water is…|desalination|condensation|precipitation|acidification`]],
+history:[
+['ww2','World War II',0,`0|In what year did World War II begin?|1939|1914|1945|1950
+0|Which of these was one of the Allied powers?|United States|Germany|Japan|Hungary
+0|Which of these was one of the Axis powers?|Germany|Britain|United States|Canada
+0|Women working in WWII factories were symbolized by…|Rosie the Riveter|Betsy Ross|Lady Liberty|Annie Oakley
+0|Home vegetable gardens planted to help the war effort were called…|victory gardens|rose gardens|rock gardens|zen gardens
+0|What were ration books used for during WWII?|Limiting food and supplies|Borrowing library books|Voting|Paying taxes
+0|What city was the capital of Nazi Germany?|Berlin|Munich|Vienna|Hamburg
+0|Which country did Japan attack at Pearl Harbor?|United States|Britain|China|Australia
+0|Which armored vehicles fought in big land battles?|Tanks|Bicycles|Trolleys|Hot air balloons
+0|Which young girl wrote a famous diary while hiding during WWII?|Anne Frank|Helen Keller|Amelia Earhart|Rosa Parks
+0|Soldiers who jumped from planes with parachutes were…|paratroopers|sailors|marines|tank crews
+0|What hand sign did Winston Churchill make famous?|V for victory|A thumbs up|A peace dove|A heart
+0|In which ocean did the U.S. and Japan fight major naval battles?|Pacific|Atlantic|Indian|Arctic
+1|Which Native American language was used in a code that was never broken?|Navajo|Cherokee|Sioux|Apache
+1|Germany's lightning-fast attacks were called…|blitzkrieg|kamikaze|barbarossa|blockade
+1|Japanese pilots who crashed their planes into ships were called…|kamikaze|samurai|ninja|shogun
+1|Which 1942 battle was a turning point in the Pacific?|Midway|Pearl Harbor|Iwo Jima|Okinawa
+1|Which battle was the turning point on the Eastern Front?|Stalingrad|Normandy|The Bulge|El Alamein
+1|Germany's last big offensive in Belgium, 1944–45, was the…|Battle of the Bulge|Battle of Britain|Battle of Midway|Battle of Stalingrad
+1|The 1940 air battle over England was the…|Battle of Britain|Battle of the Bulge|Battle of the Atlantic|Battle of Normandy
+1|Who commanded the Allied forces on D-Day?|Dwight D. Eisenhower|George Patton|Douglas MacArthur|Erwin Rommel
+1|What was the code name for the D-Day invasion?|Operation Overlord|Operation Barbarossa|Operation Torch|Operation Market Garden
+1|The secret U.S. project to build the atomic bomb was the…|Manhattan Project|Apollo Program|Marshall Plan|Operation Overlord
+1|What does V-J Day celebrate?|Victory over Japan|Victory in Europe|Veterans' Day|Victory in June
+1|Which U.S. general promised "I shall return" to the Philippines?|Douglas MacArthur|George Patton|Omar Bradley|Chester Nimitz
+1|The famous 1945 flag-raising photo was taken on…|Iwo Jima|Okinawa|Midway|Guadalcanal
+2|The 1938 deal letting Germany take part of Czechoslovakia was the…|Munich Agreement|Treaty of Versailles|Yalta Conference|Potsdam Declaration
+2|Which British prime minister promised "peace for our time" in 1938?|Neville Chamberlain|Winston Churchill|Clement Attlee|Anthony Eden
+2|What was Operation Barbarossa?|Germany's 1941 invasion of the Soviet Union|The D-Day landing|The bombing of Britain|Japan's attack on Hawaii
+2|Which German general was nicknamed the "Desert Fox"?|Erwin Rommel|Heinz Guderian|Hermann Göring|Karl Dönitz
+2|Who was Japan's prime minister for much of the war?|Hideki Tojo|Hirohito|Isoroku Yamamoto|Tomoyuki Yamashita
+2|Which Japanese admiral planned the attack on Pearl Harbor?|Isoroku Yamamoto|Hideki Tojo|Chester Nimitz|Hirohito
+2|Roosevelt, Churchill and Stalin met in February 1945 at…|Yalta|Potsdam|Casablanca|Munich
+2|Britain's top-secret codebreaking center was at…|Bletchley Park|Scotland Yard|Buckingham Palace|Whitehall
+2|Which German cipher machine did the Allies crack?|Enigma|Colossus|Sputnik|Morse
+2|Which mathematician was a leading codebreaker at Bletchley Park?|Alan Turing|Albert Einstein|Robert Oppenheimer|Werner Heisenberg
+2|Who directed the Los Alamos lab of the Manhattan Project?|J. Robert Oppenheimer|Albert Einstein|Enrico Fermi|Niels Bohr
+2|The famous unit of Black American fighter pilots was the…|Tuskegee Airmen|Flying Tigers|Doolittle Raiders|Rough Riders
+2|The 1941 U.S. program that sent weapons to the Allies was…|Lend-Lease|the New Deal|the Marshall Plan|the Truman Doctrine
+3|Which 1939 pact had Germany and the USSR agree not to fight?|Molotov–Ribbentrop Pact|Munich Agreement|Warsaw Pact|Anti-Comintern Pact
+3|Who led the Free French during WWII?|Charles de Gaulle|Philippe Pétain|François Mitterrand|Georges Clemenceau
+3|Who was head of state of Vichy France?|Philippe Pétain|Charles de Gaulle|Léon Blum|Paul Reynaud
+3|The 1940 rescue of Allied troops from France's beaches was at…|Dunkirk|Normandy|Calais|Marseille
+3|Which 1944 airborne operation failed to hold the bridge at Arnhem?|Operation Market Garden|Operation Torch|Operation Cobra|Operation Husky
+3|Operation Torch was the Allied invasion of…|North Africa|Italy|Normandy|Norway
+3|Which 1942–43 island campaign was the first major U.S. land offensive against Japan?|Guadalcanal|Iwo Jima|Okinawa|Saipan
+3|The 1942 Doolittle Raid bombed which city?|Tokyo|Berlin|Rome|Hiroshima
+3|Who took command of the U.S. Pacific Fleet after Pearl Harbor?|Chester Nimitz|Douglas MacArthur|William Halsey|Raymond Spruance
+3|What was the name of the plane that dropped the bomb on Hiroshima?|Enola Gay|Bockscar|Memphis Belle|Spirit of St. Louis
+3|Which German battleship was sunk in 1941 after a famous chase?|Bismarck|Tirpitz|Admiral Graf Spee|Scharnhorst
+3|The siege of which Soviet city lasted nearly 900 days?|Leningrad|Stalingrad|Moscow|Kyiv
+3|Which July 1945 conference demanded Japan's surrender?|Potsdam|Yalta|Tehran|Casablanca`],
+['women','Women in History',0,`0|Which nurse was known as "The Lady with the Lamp"?|Florence Nightingale|Clara Barton|Marie Curie|Jane Addams
+0|Who founded the American Red Cross?|Clara Barton|Florence Nightingale|Susan B. Anthony|Harriet Tubman
+0|Who was the first woman in space?|Valentina Tereshkova|Sally Ride|Mae Jemison|Amelia Earhart
+0|Who was deaf and blind but became a famous author and speaker?|Helen Keller|Anne Sullivan|Louisa May Alcott|Emily Dickinson
+0|Who wrote "Little Women"?|Louisa May Alcott|Jane Austen|Emily Brontë|Harriet Beecher Stowe
+0|Which scientist studied wild chimpanzees in Tanzania?|Jane Goodall|Dian Fossey|Rachel Carson|Marie Curie
+0|Who won the Nobel Peace Prize at 17 for standing up for girls' education?|Malala Yousafzai|Greta Thunberg|Benazir Bhutto|Mother Teresa
+0|Who was the first female vice president of the United States?|Kamala Harris|Hillary Clinton|Nancy Pelosi|Sarah Palin
+0|Which gymnast won four Olympic gold medals for the U.S. in 2016?|Simone Biles|Serena Williams|Mia Hamm|Lindsey Vonn
+0|Which sharpshooter starred in Buffalo Bill's Wild West show?|Annie Oakley|Calamity Jane|Sacagawea|Pocahontas
+0|Which nun won the Nobel Peace Prize for helping the poor in Kolkata?|Mother Teresa|Florence Nightingale|Joan of Arc|Clara Barton
+0|Which queen ruled Britain for 70 years, until 2022?|Elizabeth II|Victoria|Elizabeth I|Mary I
+0|Which tennis star won 23 Grand Slam singles titles?|Serena Williams|Venus Williams|Billie Jean King|Martina Navratilova
+1|Which women's rights leader was arrested for voting in 1872?|Susan B. Anthony|Elizabeth Cady Stanton|Sojourner Truth|Alice Paul
+1|Who gave the famous speech "Ain't I a Woman?"|Sojourner Truth|Harriet Tubman|Susan B. Anthony|Ida B. Wells
+1|Which queen ruled Britain for most of the 1800s?|Victoria|Elizabeth I|Mary II|Anne
+1|Who was the first woman on the U.S. Supreme Court?|Sandra Day O'Connor|Ruth Bader Ginsburg|Sonia Sotomayor|Elena Kagan
+1|Whose book "Silent Spring" helped start the environmental movement?|Rachel Carson|Jane Goodall|Dian Fossey|Wangari Maathai
+1|Who was the first African American woman in space?|Mae Jemison|Sally Ride|Katherine Johnson|Valentina Tereshkova
+1|Which NASA mathematician is featured in "Hidden Figures"?|Katherine Johnson|Ada Lovelace|Grace Hopper|Hedy Lamarr
+1|Which Mexican painter is famous for her self-portraits?|Frida Kahlo|Georgia O'Keeffe|Mary Cassatt|Tamara de Lempicka
+1|Which English queen saw the Spanish Armada defeated in 1588?|Elizabeth I|Victoria|Mary I|Anne Boleyn
+1|Who wrote "Pride and Prejudice"?|Jane Austen|Charlotte Brontë|Mary Shelley|Virginia Woolf
+1|Who wrote "Frankenstein"?|Mary Shelley|Jane Austen|Emily Brontë|Agatha Christie
+1|Who founded the Girl Scouts in the U.S. in 1912?|Juliette Gordon Low|Clara Barton|Eleanor Roosevelt|Jane Addams
+1|Which Russian empress was known as "the Great"?|Catherine the Great|Anastasia|Elizabeth of Russia|Alexandra
+1|Which aviator vanished over the Pacific in 1937?|Amelia Earhart|Bessie Coleman|Harriet Quimby|Jacqueline Cochran
+2|Who was the first woman elected to the U.S. Congress, in 1916?|Jeannette Rankin|Shirley Chisholm|Margaret Chase Smith|Nancy Pelosi
+2|Who was the first Black woman elected to Congress, in 1968?|Shirley Chisholm|Barbara Jordan|Maxine Waters|Jeannette Rankin
+2|Who was the first African American woman to earn a pilot's license?|Bessie Coleman|Amelia Earhart|Mae Jemison|Harriet Quimby
+2|Which computer pioneer built an early compiler and made "debugging" popular?|Grace Hopper|Ada Lovelace|Hedy Lamarr|Katherine Johnson
+2|Which actress co-invented frequency hopping, an idea behind Wi-Fi?|Hedy Lamarr|Marilyn Monroe|Grace Kelly|Audrey Hepburn
+2|Whose X-ray images helped reveal the structure of DNA?|Rosalind Franklin|Marie Curie|Barbara McClintock|Dorothy Hodgkin
+2|Who was Israel's first female prime minister?|Golda Meir|Indira Gandhi|Margaret Thatcher|Benazir Bhutto
+2|Who became Pakistan's prime minister in 1988, the first woman to lead a Muslim-majority country?|Benazir Bhutto|Indira Gandhi|Golda Meir|Tansu Çiller
+2|Which queen of the Iceni led a revolt against Rome?|Boudica|Cleopatra|Zenobia|Hatshepsut
+2|Which Kenyan won the Nobel Peace Prize for planting millions of trees?|Wangari Maathai|Ellen Johnson Sirleaf|Leymah Gbowee|Malala Yousafzai
+2|Who was the first woman to serve as U.S. Secretary of State?|Madeleine Albright|Hillary Clinton|Condoleezza Rice|Frances Perkins
+2|Who was the first woman in a U.S. president's Cabinet?|Frances Perkins|Madeleine Albright|Eleanor Roosevelt|Janet Reno
+2|Who organized the 1913 women's suffrage parade in Washington?|Alice Paul|Susan B. Anthony|Lucretia Mott|Jane Addams
+3|Who wrote "A Vindication of the Rights of Woman" in 1792?|Mary Wollstonecraft|Mary Shelley|Jane Austen|Virginia Woolf
+3|Which 1848 meeting launched the U.S. women's rights movement?|Seneca Falls Convention|Boston Tea Party|Continental Congress|Montgomery Bus Boycott
+3|Who was the main author of the Declaration of Sentiments at Seneca Falls?|Elizabeth Cady Stanton|Susan B. Anthony|Sojourner Truth|Harriet Tubman
+3|Which empress dowager controlled China's Qing court for decades?|Cixi|Wu Zetian|Soong Mei-ling|Ci'an
+3|Who was the only woman to rule China as emperor in her own name?|Wu Zetian|Cixi|Hatshepsut|Murasaki Shikibu
+3|Who wrote "The Tale of Genji," often called the first novel?|Murasaki Shikibu|Sei Shōnagon|Wu Zetian|Lady Jane Grey
+3|Who was the first woman to earn a medical degree in the U.S., in 1849?|Elizabeth Blackwell|Clara Barton|Florence Nightingale|Mary Walker
+3|Who was Hawaii's last queen, overthrown in 1893?|Liliʻuokalani|Kaʻahumanu|Kapiʻolani|Emma
+3|Who was the first woman to climb Mount Everest, in 1975?|Junko Tabei|Wanda Rutkiewicz|Arlene Blum|Lynn Hill
+3|Whose daughter Irène also won a Nobel Prize?|Marie Curie|Lise Meitner|Rosalind Franklin|Dorothy Hodgkin
+3|Which physicist helped explain nuclear fission but was left out of the Nobel Prize?|Lise Meitner|Marie Curie|Chien-Shiung Wu|Emmy Noether
+3|Which mathematician proved the theorem linking symmetry and conservation laws?|Emmy Noether|Ada Lovelace|Sophie Germain|Hypatia
+3|Which ancient Alexandrian was a famous mathematician and teacher?|Hypatia|Sappho|Aspasia|Cleopatra
+3|Who founded Chicago's Hull House and won the Nobel Peace Prize?|Jane Addams|Eleanor Roosevelt|Frances Perkins|Clara Barton`],
+['sports','Sports History',0,`0|In which sport would you hit a home run?|Baseball|Soccer|Tennis|Golf
+0|How often are the Summer Olympics held?|Every 4 years|Every year|Every 2 years|Every 10 years
+0|Which sport is played at Wimbledon?|Tennis|Golf|Cricket|Soccer
+0|What is the NFL's championship game called?|Super Bowl|World Series|Stanley Cup Final|NBA Finals
+0|Which trophy is awarded in the NHL?|Stanley Cup|Lombardi Trophy|Larry O'Brien Trophy|Davis Cup
+0|In which sport do players score touchdowns?|American football|Basketball|Hockey|Baseball
+0|How many players does a soccer team have on the field?|11|9|10|12
+0|The five Olympic rings stand for…|the continents united|five sports|five cities|five winners
+0|Which sport uses a puck?|Ice hockey|Basketball|Volleyball|Golf
+0|In which sport could you make a hole-in-one?|Golf|Tennis|Bowling|Baseball
+0|How many points is a basketball shot from behind the arc?|3|1|2|4
+0|Which sport is called "America's pastime"?|Baseball|Football|Basketball|Hockey
+0|Three strikes in a row in bowling is called a…|turkey|strikeout|hat trick|grand slam
+0|What color medal goes to first place?|Gold|Silver|Bronze|Platinum
+1|Which boxer said "Float like a butterfly, sting like a bee"?|Muhammad Ali|Mike Tyson|Joe Frazier|George Foreman
+1|Which basketball star won six NBA titles with the Chicago Bulls?|Michael Jordan|LeBron James|Kobe Bryant|Magic Johnson
+1|Where were the first modern Olympics held, in 1896?|Athens, Greece|Paris, France|London, England|St. Louis, USA
+1|Three goals by one player in a game is a…|hat trick|grand slam|turkey|triple-double
+1|Which swimmer has won the most Olympic gold medals ever?|Michael Phelps|Mark Spitz|Ryan Lochte|Ian Thorpe
+1|Which sprinter holds the 100-meter world record?|Usain Bolt|Carl Lewis|Jesse Owens|Tyson Gay
+1|Which country has won the most FIFA World Cups?|Brazil|Germany|Argentina|Italy
+1|Which sport did Babe Ruth play?|Baseball|Football|Boxing|Golf
+1|Which athlete won four gold medals at the 1936 Berlin Olympics?|Jesse Owens|Jim Thorpe|Carl Lewis|Babe Ruth
+1|What is a perfect score in bowling?|300|100|200|500
+1|Which tennis tournament is played on clay in Paris?|French Open|Wimbledon|US Open|Australian Open
+1|In golf, one stroke under par is a…|birdie|bogey|eagle|albatross
+1|Which hockey player is called "The Great One"?|Wayne Gretzky|Mario Lemieux|Bobby Orr|Sidney Crosby
+2|Which team broke an 86-year World Series drought in 2004?|Boston Red Sox|Chicago Cubs|New York Yankees|Chicago White Sox
+2|Which team ended a 108-year World Series drought in 2016?|Chicago Cubs|Boston Red Sox|Cleveland Indians|Texas Rangers
+2|Which quarterback won seven Super Bowls?|Tom Brady|Peyton Manning|Joe Montana|Patrick Mahomes
+2|Who was the first gymnast to score a perfect 10 at the Olympics, in 1976?|Nadia Comăneci|Olga Korbut|Mary Lou Retton|Simone Biles
+2|Which golfer won the Masters at age 21 in 1997?|Tiger Woods|Jack Nicklaus|Phil Mickelson|Arnold Palmer
+2|In what year did the U.S. hockey "Miracle on Ice" happen?|1980|1972|1988|1996
+2|Who beat Bobby Riggs in the 1973 "Battle of the Sexes" tennis match?|Billie Jean King|Chris Evert|Martina Navratilova|Serena Williams
+2|Which Brazilian is often called the "King of Football"?|Pelé|Ronaldinho|Neymar|Romário
+2|Whose 755 career home runs stood as the record until 2007?|Hank Aaron|Babe Ruth|Willie Mays|Barry Bonds
+2|Who played a record 2,632 straight MLB games?|Cal Ripken Jr.|Lou Gehrig|Derek Jeter|Pete Rose
+2|Which city hosted the 1996 Summer Olympics?|Atlanta|Los Angeles|Sydney|Barcelona
+2|Who invented basketball in 1891?|James Naismith|Abner Doubleday|Walter Camp|William G. Morgan
+2|Which is the world's oldest annual marathon, first run in 1897?|Boston Marathon|New York City Marathon|London Marathon|Chicago Marathon
+3|Who won Olympic gold in 1912 but lost his medals, which were later restored?|Jim Thorpe|Jesse Owens|Carl Lewis|Bob Beamon
+3|Who invented volleyball in 1895?|William G. Morgan|James Naismith|Walter Camp|Abner Doubleday
+3|Which country won the first FIFA World Cup, in 1930?|Uruguay|Brazil|Argentina|Italy
+3|Who ran the first mile under four minutes, in 1954?|Roger Bannister|John Landy|Jim Ryun|Sebastian Coe
+3|Which Bruins defenseman scored a famous flying goal in the 1970 Stanley Cup Final?|Bobby Orr|Wayne Gretzky|Gordie Howe|Mario Lemieux
+3|Which NBA team won eight straight titles from 1959 to 1966?|Boston Celtics|Los Angeles Lakers|Chicago Bulls|Philadelphia Warriors
+3|Who scored 100 points in one NBA game in 1962?|Wilt Chamberlain|Bill Russell|Kareem Abdul-Jabbar|Kobe Bryant
+3|Whose 1968 long jump stood as the world record for almost 23 years?|Bob Beamon|Carl Lewis|Mike Powell|Jesse Owens
+3|Which tennis player won the "Golden Slam" in 1988?|Steffi Graf|Martina Navratilova|Chris Evert|Monica Seles
+3|Who was the first African American to win a Wimbledon singles title, in 1957?|Althea Gibson|Arthur Ashe|Venus Williams|Serena Williams
+3|Which horse won the 1973 Belmont Stakes by 31 lengths to take the Triple Crown?|Secretariat|Seabiscuit|Man o' War|American Pharoah
+3|Which town hosted the first Winter Olympics, in 1924?|Chamonix|St. Moritz|Lake Placid|Oslo
+3|Who scored the "Hand of God" goal at the 1986 World Cup?|Diego Maradona|Pelé|Lionel Messi|Zinedine Zidane`]],
+geography:[
+['islands','Islands of the World',0,`0|Hawaii is in which ocean?|Pacific|Atlantic|Indian|Arctic
+0|The Statue of Liberty stands on which island?|Liberty Island|Ellis Island|Long Island|Staten Island
+0|Which island country is famous for sushi and Mount Fuji?|Japan|Philippines|Iceland|Cuba
+0|Puerto Rico sits between the Atlantic Ocean and which sea?|Caribbean Sea|Mediterranean Sea|North Sea|Red Sea
+0|Which New York City island is home to Central Park?|Manhattan|Long Island|Staten Island|Rhode Island
+0|A very small island is called an…|islet|peninsula|gulf|canyon
+0|Which island lies at the "toe" of Italy's boot?|Sicily|Sardinia|Corsica|Crete
+0|Ireland is an island in which ocean?|Atlantic|Pacific|Indian|Arctic
+0|Cuba lies just south of which U.S. state?|Florida|Texas|California|Georgia
+0|Honolulu is on which Hawaiian island?|Oahu|Maui|Kauai|Molokai
+0|Martha's Vineyard is off the coast of which state?|Massachusetts|Maine|New York|Florida
+0|Which island country lies just off the southern tip of India?|Sri Lanka|Madagascar|Japan|Iceland
+0|Which Caribbean island country is famous for reggae music?|Jamaica|Iceland|Japan|Fiji
+0|Which big island lies off the southeast coast of Africa?|Madagascar|Iceland|Cuba|Tasmania
+1|Which Australian island state lies south of the mainland?|Tasmania|Sicily|Borneo|Sumatra
+1|Which three countries share the island of Borneo?|Indonesia, Malaysia and Brunei|Indonesia, Thailand and Vietnam|Malaysia, Singapore and the Philippines|Japan, Korea and China
+1|What is the largest island in the Mediterranean Sea?|Sicily|Sardinia|Crete|Cyprus
+1|What is the largest Greek island?|Crete|Rhodes|Corfu|Santorini
+1|Napoleon was born on which French island?|Corsica|Sicily|Sardinia|Malta
+1|Iceland lies in which ocean?|Atlantic|Pacific|Indian|Southern
+1|Which Southeast Asian country is made of about 7,600 islands?|Philippines|Japan|Malaysia|Sri Lanka
+1|Which huge island is a self-governing part of Denmark?|Greenland|Iceland|Baffin Island|Svalbard
+1|The island of Bali is part of which country?|Indonesia|Thailand|Philippines|Malaysia
+1|What is the largest island in the British Isles?|Great Britain|Ireland|Isle of Man|Isle of Wight
+1|Sardinia is part of which country?|Italy|France|Spain|Greece
+1|What is the largest island in the Caribbean?|Cuba|Jamaica|Hispaniola|Puerto Rico
+1|Which country owns the Canary Islands?|Spain|Portugal|Morocco|France
+1|Which Portuguese Atlantic island is famous for its sweet wine?|Madeira|Tenerife|Mallorca|Corfu
+2|Which island is shared by Haiti and the Dominican Republic?|Hispaniola|Cuba|Jamaica|Puerto Rico
+2|What is the second-largest island in the world?|New Guinea|Borneo|Madagascar|Baffin Island
+2|Mallorca and Ibiza belong to which island group?|Balearic Islands|Canary Islands|Azores|Faroe Islands
+2|Which country do the Faroe Islands belong to?|Denmark|Norway|Iceland|United Kingdom
+2|Jakarta is on which Indonesian island?|Java|Sumatra|Bali|Borneo
+2|Which Indian Ocean country is made of low coral atolls?|Maldives|Sri Lanka|Madagascar|Mauritius
+2|Which island chain stretches west from Alaska?|Aleutian Islands|Kuril Islands|Hawaiian Islands|Channel Islands
+2|What is Japan's largest island?|Honshu|Hokkaido|Kyushu|Shikoku
+2|The dodo once lived only on which island?|Mauritius|Madagascar|Maldives|Seychelles
+2|Jersey and Guernsey are part of which island group?|Channel Islands|Orkney Islands|Shetland Islands|Hebrides
+2|Tasmania is named after which explorer?|Abel Tasman|James Cook|Ferdinand Magellan|Vasco da Gama
+2|The island of Crete belongs to which country?|Greece|Italy|Turkey|Cyprus
+2|What is the largest island in the Mariana Islands?|Guam|Saipan|Tinian|Rota
+3|What is the largest island in Canada?|Baffin Island|Victoria Island|Ellesmere Island|Banks Island
+3|Which island country lies south of Sicily in the Mediterranean?|Malta|Cyprus|Crete|Rhodes
+3|Nicosia is the capital of which divided island?|Cyprus|Crete|Malta|Sardinia
+3|Which Norwegian Arctic archipelago holds a global seed vault?|Svalbard|Lofoten|Faroe Islands|Jan Mayen
+3|Which island country of about 115 islands lies off East Africa?|Seychelles|Maldives|Comoros|Mauritius
+3|Which strait separates Sumatra from Java?|Sunda Strait|Strait of Malacca|Lombok Strait|Torres Strait
+3|Which island is the only place where lemurs live in the wild?|Madagascar|Borneo|Sri Lanka|New Guinea
+3|Komodo dragons live on islands in which country?|Indonesia|Australia|Philippines|Papua New Guinea
+3|Tierra del Fuego is shared by which two countries?|Argentina and Chile|Chile and Peru|Argentina and Uruguay|Brazil and Argentina
+3|What is the largest island in the Philippines?|Luzon|Mindanao|Palawan|Cebu
+3|Which Portuguese archipelago lies in the middle of the Atlantic?|Azores|Canary Islands|Cape Verde|Bermuda
+3|Which British territory in the Atlantic is famous for pink-sand beaches?|Bermuda|Bahamas|Barbados|Jamaica
+3|The island of Sakhalin belongs to which country?|Russia|Japan|China|South Korea`],
+['languages','Languages Around the World',0,`0|What language is mainly spoken in Mexico?|Spanish|Portuguese|French|English
+0|What language is mainly spoken in Brazil?|Portuguese|Spanish|French|Italian
+0|What language do most people in France speak?|French|German|Spanish|Italian
+0|"Hola" means hello in which language?|Spanish|French|German|Italian
+0|"Bonjour" means hello in which language?|French|Spanish|Italian|Portuguese
+0|"Ciao" is a greeting in which language?|Italian|Spanish|French|German
+0|What language is mainly spoken in Germany?|German|Dutch|French|Polish
+0|"Konnichiwa" means hello in which language?|Japanese|Chinese|Korean|Thai
+0|"Gracias" means thank you in which language?|Spanish|Italian|French|Portuguese
+0|What is the most widely spoken language in China?|Mandarin Chinese|Cantonese|Japanese|English
+0|"Merci" means thank you in which language?|French|Spanish|German|Italian
+0|What language is mainly spoken in Italy?|Italian|Spanish|Greek|Latin
+0|"Danke" means thank you in which language?|German|Dutch|Swedish|French
+1|What is the official language of Egypt?|Arabic|Egyptian|Persian|Turkish
+1|What is the main language of Iran?|Persian|Arabic|Turkish|Urdu
+1|Which two languages are official across Canada?|English and French|English and Spanish|French and German|English and Inuktitut
+1|"Arigato" means thank you in which language?|Japanese|Korean|Chinese|Vietnamese
+1|"Obrigado" means thank you in which language?|Portuguese|Spanish|Italian|Romanian
+1|What language is mainly spoken in Argentina?|Spanish|Portuguese|Italian|English
+1|"Shalom" is a greeting in which language?|Hebrew|Arabic|Greek|Turkish
+1|"Namaste" is a greeting in which language?|Hindi|Japanese|Thai|Arabic
+1|What is the official language of Austria?|German|Austrian|French|Italian
+1|What language is mainly spoken in the Netherlands?|Dutch|German|Danish|Swedish
+1|Which alphabet is used to write Russian?|Cyrillic|Latin|Greek|Arabic
+1|"Jambo" means hello in which language?|Swahili|Zulu|Amharic|Yoruba
+1|"Annyeonghaseyo" means hello in which language?|Korean|Japanese|Chinese|Thai
+2|Which language has the most native speakers?|Mandarin Chinese|English|Spanish|Hindi
+2|Which language has the most total speakers worldwide?|English|Spanish|Hindi|Arabic
+2|Besides French, what is Haiti's official language?|Haitian Creole|Spanish|English|Portuguese
+2|Which is Switzerland's fourth national language?|Romansh|Dutch|Swiss|Latin
+2|Besides English, what is Pakistan's national language?|Urdu|Hindi|Arabic|Persian
+2|Which language is written with the Hangul alphabet?|Korean|Japanese|Chinese|Thai
+2|Which of these languages is written right to left?|Arabic|Greek|Russian|Hindi
+2|What language do most people in Belgium's Flanders region speak?|Dutch|French|German|English
+2|What is the official language of Suriname?|Dutch|Spanish|Portuguese|English
+2|Which Japanese writing system uses characters borrowed from Chinese?|Kanji|Hiragana|Katakana|Hangul
+2|What is the main language of Quebec?|French|English|Spanish|Italian
+2|What language is spoken in Greece?|Greek|Latin|Turkish|Italian
+2|What is the national language of Indonesia?|Indonesian|Javanese|Dutch|Tagalog
+3|Which language family includes Hindi, Spanish and English?|Indo-European|Sino-Tibetan|Afro-Asiatic|Austronesian
+3|Finnish is most closely related to which language?|Estonian|Swedish|Russian|Norwegian
+3|Hungarian belongs to the same family as…|Finnish|German|Romanian|Polish
+3|Which European language is not related to any other known language?|Basque|Spanish|French|Portuguese
+3|In which South American country is Guaraní spoken by most people?|Paraguay|Chile|Colombia|Venezuela
+3|Which South African language is famous for its click sounds?|Xhosa|Afrikaans|English|Swahili
+3|Afrikaans grew mainly out of which language?|Dutch|German|English|Portuguese
+3|What is the most spoken language in India?|Hindi|Bengali|Tamil|English
+3|Filipino, the Philippines' national language, is based on…|Tagalog|Spanish|Malay|Cebuano
+3|What language do the Māori people speak?|Te Reo Māori|Hawaiian|Samoan|Tongan
+3|What is Esperanto?|A language invented for worldwide use|An ancient language|A language of Spain|A sign language
+3|Which of these UN languages is written in the Cyrillic alphabet?|Russian|Arabic|Chinese|French
+3|Which Romance language is spoken in Eastern Europe?|Romanian|Polish|Hungarian|Bulgarian
+3|Which language has the longest alphabet, with over 70 letters?|Khmer|English|Greek|Italian`],
+['food','Food Around the World',0,`0|Sushi comes from which country?|Japan|China|Thailand|Korea
+0|Pizza was born in which country?|Italy|France|Greece|United States
+0|Tacos come from which country?|Mexico|Spain|Brazil|Peru
+0|Croissants are most closely linked with which country?|France|Italy|Spain|Germany
+0|Which country is famous for pasta like spaghetti?|Italy|Japan|Mexico|India
+0|Curry dishes are especially loved in which country?|India|Norway|Canada|Argentina
+0|Which country is known for fish and chips?|United Kingdom|Mexico|Japan|Brazil
+0|Hamburgers are a classic food of which country?|United States|India|China|Peru
+0|Kimchi comes from which country?|South Korea|Japan|China|Vietnam
+0|Which country is famous for its waffles and chocolate?|Belgium|Egypt|Kenya|Peru
+0|Paella is a rice dish from which country?|Spain|Italy|Mexico|India
+0|Dim sum comes from which country?|China|Japan|India|Italy
+0|Pad thai is a noodle dish from which country?|Thailand|Japan|China|India
+0|Soft pretzels are a famous snack from which country?|Germany|Japan|Brazil|Egypt
+1|Pho is a noodle soup from which country?|Vietnam|Thailand|Japan|Korea
+1|Goulash is a traditional dish of which country?|Hungary|Spain|Ireland|Portugal
+1|Poutine (fries, gravy and cheese curds) comes from which country?|Canada|France|United States|Belgium
+1|Ramen is especially famous in which country?|Japan|Italy|Mexico|India
+1|Hummus is a popular dip in which region?|The Middle East|Scandinavia|South America|Siberia
+1|Feta cheese comes from which country?|Greece|Netherlands|Mexico|Japan
+1|Gouda cheese comes from which country?|Netherlands|Italy|France|Greece
+1|Bratwurst is a sausage from which country?|Germany|Italy|Brazil|Japan
+1|Ceviche, raw fish cured in citrus, is a national dish of which country?|Peru|Norway|Japan|Egypt
+1|Tapas are small dishes from which country?|Spain|Italy|Mexico|Greece
+1|Baklava is a sweet pastry famous in which country?|Turkey|Sweden|Japan|Brazil
+1|Haggis is a traditional dish of which country?|Scotland|Wales|Ireland|England
+1|Borscht, a beet soup, is popular in which region?|Eastern Europe|South America|Southeast Asia|North Africa
+2|Jollof rice is a famous dish of which region?|West Africa|East Asia|South America|Scandinavia
+2|Pierogi, filled dumplings, are a classic dish of which country?|Poland|Spain|Thailand|Ireland
+2|Bibimbap, a mixed rice bowl, comes from which country?|South Korea|Japan|Thailand|Vietnam
+2|Moussaka is a baked dish from which country?|Greece|Germany|Japan|Mexico
+2|Couscous is a staple food of which region?|North Africa|Scandinavia|East Asia|Central America
+2|Feijoada, a black bean stew, is a national dish of which country?|Brazil|Spain|Mexico|India
+2|Wiener schnitzel is a famous dish of which country?|Austria|Brazil|Japan|Egypt
+2|Smørrebrød, open-faced sandwiches, come from which country?|Denmark|Spain|Greece|Turkey
+2|Pavlova is a meringue dessert claimed by Australia and…|New Zealand|Canada|Ireland|South Africa
+2|Gelato is a frozen dessert from which country?|Italy|France|Sweden|Japan
+2|Injera, a spongy flatbread, comes from which country?|Ethiopia|Morocco|India|Peru
+2|Arepas, corn cakes, are a staple in Venezuela and…|Colombia|Spain|Portugal|Chile
+2|Kebabs are especially linked with which country?|Turkey|Norway|Japan|Chile
+3|Which spice, taken from crocus flowers, is the priciest by weight?|Saffron|Cinnamon|Pepper|Paprika
+3|Mole poblano, a chili-and-chocolate sauce, comes from which country?|Mexico|Spain|Peru|Colombia
+3|Which country grows the most coffee?|Brazil|Colombia|Vietnam|Ethiopia
+3|Which country grows the most cocoa beans?|Côte d'Ivoire|Ghana|Brazil|Ecuador
+3|Wasabi, the spicy green paste, comes from which country?|Japan|Korea|China|Thailand
+3|Halloumi cheese comes from which island?|Cyprus|Crete|Sicily|Malta
+3|Bobotie is a national dish of which country?|South Africa|Indonesia|Brazil|Morocco
+3|Chicken adobo is a beloved national dish of which country?|Philippines|Mexico|Spain|Peru
+3|Nasi goreng, a fried rice dish, is a national dish of which country?|Indonesia|Japan|India|Vietnam
+3|Parmigiano-Reggiano cheese comes from which country?|Italy|France|Switzerland|Spain
+3|Gravlax, salt-cured salmon, comes from which region?|Scandinavia|South America|West Africa|Central Asia
+3|Laksa, a spicy noodle soup, is popular in Malaysia and…|Singapore|Mexico|Peru|Egypt
+3|Peking duck is a famous dish from which country?|China|Japan|Korea|Thailand
+3|Tagine, a stew named after its clay pot, comes from which country?|Morocco|Turkey|India|Greece`]]};
+for(const s in NEWT4)TOPICS[s].push(...NEWT4[s]);
+TOPICS.math.push(['roman','Roman Numerals'],['round','Rounding & Place Value'],['pow','Powers & Roots']);
+
 const POOL={};
 for(const s in TOPICS){if(s==='math')continue;for(const [id,name,w,txt] of TOPICS[s]){if(s==='geography'&&id==='flags')continue;const lmk=s==='geography'&&id==='landmarks';POOL[s+'/'+id]=(txt.trim()+'\n'+(EXTRA[s+'/'+id]||'')).trim().split('\n').map(line=>{const p=line.split('|');const l=+p[0];if(w)return{l,q:'Which spelling is correct?',c:p[1],o:p.slice(1)};const it={l,q:p[1],c:p[2],o:p.slice(2)};if(lmk){const m=LM.find(x=>p[1].includes(x[0]));if(m)it.img=m[1]}return it})}}
 const topicsOf=s=>TOPICS[s].map(t=>({id:t[0],name:t[1]}));
@@ -2398,6 +3212,29 @@ MG.money=function(l){const dol=c=>'$'+(c/100).toFixed(2),tm=m=>(Math.floor(m/60)
  if(t===0){const p=R(2,10)*20,x=[10,20,25,50][R(0,3)];return mq(`A $${p} jacket is ${x}% off. What is the sale price?`,p*(100-x)/100,2,v=>'$'+v)}
  if(t===1){const P=R(1,10)*100,r=[2,3,4,5,10][R(0,4)],y=R(2,5);return mq(`$${P} earns ${r}% simple interest per year. How much interest after ${y} years?`,P*r*y/100,5,v=>'$'+v)}
  const n=R(2,4);return R(0,1)?mq(`How many hours are in ${n} days?`,n*24,24):mq(`How many minutes are in ${n} days?`,n*1440,60)};
+
+const toRoman=n=>{let s='';for(const[v,r]of[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){s+=r;n-=v}return s};
+const SUP=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
+const fmtN=v=>v.toLocaleString('en-US');
+MG.roman=function(l){const n=[R(1,12),R(13,50),R(40,500),R(500,3700)][l],step=[1,1,10,50][l];
+ return R(0,1)?mq(`What number is the Roman numeral ${toRoman(n)}?`,n,step,fmtN):mq(`How is ${fmtN(n)} written in Roman numerals?`,n,step,toRoman)};
+MG.round=function(l){const t=R(0,1);
+ const placeQ=(lo,hi,places)=>{for(let k=0;k<50;k++){const n=R(lo,hi),s=String(n),i=R(0,s.length-1),d=+s[i];if(d===0||s.indexOf(s[i])!==s.lastIndexOf(s[i]))continue;
+  const val=d*10**(s.length-1-i),opts=places.map(p=>d*p);if(!opts.includes(val))continue;return{q:`What is the value of the ${d} in ${fmtN(n)}?`,c:fmtN(val),o:shuf(opts.map(fmtN))}}return null};
+ if(l===0){const n=R(11,99);return mq(`Round ${n} to the nearest ten.`,Math.round(n/10)*10,10)}
+ if(l===1){if(t){const n=R(101,999);return mq(`Round ${n} to the nearest hundred.`,Math.round(n/100)*100,100)}
+  return placeQ(1000,9999,[1,10,100,1000])||mq('Round 87 to the nearest ten.',90,10)}
+ if(l===2){if(t){const n=R(1001,99999);return mq(`Round ${fmtN(n)} to the nearest thousand.`,Math.round(n/1000)*1000,1000,fmtN)}
+  const x=R(101,999);return mq(`Round ${(x/100).toFixed(2)} to the nearest tenth.`,Math.round(x/10),1,v=>(v/10).toFixed(1))}
+ if(t){const a=R(11,99),b=R(11,99),ra=Math.round(a/10)*10,rb=Math.round(b/10)*10;return mq(`Estimate ${a} × ${b} by rounding each number to the nearest ten.`,ra*rb,100,fmtN)}
+ return placeQ(1000000,9999999,[1000,10000,100000,1000000])||mq('Round 4,550 to the nearest hundred.',4600,100,fmtN)};
+MG.pow=function(l){const t=R(0,1);
+ if(l===0){const n=R(1,10);return mq(`What is ${n}${SUP(2)}?`,n*n,n>1?n:1)}
+ if(l===1){if(t){const n=R(2,12);return mq(`What is √${n*n}?`,n)}const n=R(2,5);return mq(`What is ${n}${SUP(3)}?`,n**3,n)}
+ if(l===2){const k=R(0,2);if(k===0){const e=R(4,10);return mq(`What is 2${SUP(e)}?`,2**e,2**(e-2),fmtN)}if(k===1){const e=R(2,6);return mq(`What is 10${SUP(e)}?`,10**e,10**(e-1),fmtN)}const n=R(2,10);return mq(`What is the cube root of ${fmtN(n**3)}?`,n)}
+ const k=R(0,2);if(k===0){const a=R(2,6),b=R(2,6),base=[2,3,5,7][R(0,3)];return mq(`${base}${SUP(a)} × ${base}${SUP(b)} = ${base} to what power?`,a+b)}
+ if(k===1){const a=R(2,5),b=R(2,4),base=[2,3,5][R(0,2)];return mq(`(${base}${SUP(a)})${SUP(b)} = ${base} to what power?`,a*b)}
+ const n=R(11,25);return mq(`What is ${n}${SUP(2)}?`,n*n,n,fmtN)};
 
 function getQs(sub,topic){
  if(sub==='geography'&&topic==='flags'){const u=new Set();return Array.from({length:7},()=>{const l=R(0,3),q=flagQ(l,u);q.l=l;return q})}
@@ -2604,17 +3441,16 @@ function results(){const m=M,win=m.me>m.op,draw=m.me===m.op,r=win?'win':draw?'dr
  postScore({type:'match',subject:sid,topic:m.topic,level:0,score:m.me,result:r}); /* level is kept only because the server checks it */
  const a=lvlFloor(nl),b=lvlFloor(nl+1),f=(P.xp-a)/(b-a),C=2*Math.PI*74,cols=['#38bdf8','#ff5a5f','#22c55e','#ffc53d','#8b5cf6','#ff8a3d'];
  view.innerHTML=`<div class="res">${win?`<div class="conf">${Array.from({length:46},()=>`<i style="left:${R(0,100)}%;background:${cols[R(0,5)]};animation-delay:${R(0,900)}ms"></i>`).join('')}</div>`:''}
- <div style="display:flex;justify-content:space-between;align-items:center"><button class="quit" id="done">✕ Close</button><span class="crumb">${esc(m.tname)}</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="quit" id="done">✕ Close</button><span class="crumb">${esc(m.tname)}</span></div>
  <h2>${win?'YOU WIN!':draw?"IT'S A DRAW!":'YOU LOSE!'}</h2>
- <div class="duo"><div>${avatar(P.name,92,`border:6px solid ${win?'var(--ok)':draw?'#bbb':'var(--bad)'}`)}<b>${esc(P.name)}</b><small>${title(nl)}</small><div class="sc">${m.me}</div></div>
-  <div class="z">${I.bolt.replace('<svg','<svg width="30" height="30"')}</div>
-  <div>${avatar(m.opp.name,92,`border:6px solid ${win?'var(--bad)':draw?'#bbb':'var(--ok)'}`)}<b>${esc(m.opp.name)}</b><small>Practice bot</small><div class="sc">${m.op}</div></div></div>
+ <div class="duo"><div>${avatar(P.name,72,`border:5px solid ${win?'var(--ok)':draw?'#bbb':'var(--bad)'}`)}<b>${esc(P.name)}</b><small>${title(nl)}</small><div class="sc">${m.me}</div></div>
+  <div class="z">${I.bolt.replace('<svg','<svg width="26" height="26"')}</div>
+  <div>${avatar(m.opp.name,72,`border:5px solid ${win?'var(--bad)':draw?'#bbb':'var(--ok)'}`)}<b>${esc(m.opp.name)}</b><small>Practice bot</small><div class="sc">${m.op}</div></div></div>
  <div class="tiles"><div class="st" style="border-color:var(--you)"><small>MATCH SCORE</small><b>${m.me}</b></div><div class="st" style="border-color:var(--ok)"><small>${draw?'DRAW':'VICTORY'} BONUS</small><b>+${bonus}</b></div><div class="st" style="border-color:var(--purple)"><small>TOTAL XP</small><b>${gain}</b></div></div>
- ${nl>oldL?`<div class="bonus" style="animation:none;margin-bottom:14px">LEVEL UP! You're now level ${nl}</div>`:''}
- <div class="donut"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="74" fill="none" stroke="#fff" stroke-width="24"/><circle cx="90" cy="90" r="74" fill="none" stroke="#a78bfa" stroke-width="24" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-f)}"/></svg><div class="c"><small>LEVEL</small><b>${nl}</b></div></div>
- <p style="margin:-6px 0 18px;font-weight:800;color:#d8d8d8">+${gain} XP · ${(b-P.xp).toLocaleString()} XP to level ${nl+1}</p>
+ ${nl>oldL?`<div class="lvup">LEVEL UP! You're now level ${nl}</div>`:''}
+ <div class="xpbar"><div class="xpt"><b>Level ${nl}</b><span>+${gain} XP · ${(b-P.xp).toLocaleString()} to level ${nl+1}</span></div><div class="trk"><i style="width:${Math.round(f*100)}%"></i></div></div>
  <div class="acts"><button class="act" id="again" style="color:var(--coral)">Rematch ${I.refresh}</button><button class="act" id="other" style="color:var(--orange)">Play another ${I.bolt}</button>
-  <button class="act" id="revB" style="color:var(--teal)">Review answers ${I.list}</button><button class="act" id="shr">Share ${I.share}</button></div>
+  <button class="act" id="revB" style="color:var(--teal)">Review ${I.list}</button><button class="act" id="shr">Share ${I.share}</button></div>
  <div class="rev hide" id="rev"><ol>${m.log.map(l=>`<li><b>${l.f?`<span class="flag sm">${l.f}</span> `:''}${esc(l.q)}</b><br>${l.ok?`<span class="okc">✓ ${esc(l.c)}</span>`:`<span class="bad">✗ ${l.mine?esc(l.mine):'No answer'}</span> · answer: <span class="okc">${esc(l.c)}</span>`}</li>`).join('')}</ol></div></div>`;
  view.scrollTop=0;
  $('#done').onclick=()=>render();
