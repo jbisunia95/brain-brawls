@@ -9,7 +9,7 @@
 //   host/ID     the open lobby a player is hosting (so they only ever host one)
 import { getStore } from "@netlify/blobs";
 
-const SUBJECTS = ["math", "spelling", "grammar", "science", "history", "geography"];
+const SUBJECTS = ["general", "math", "spelling", "grammar", "science", "history", "geography", "sports"];
 const ROUNDS = 7;
 const SHOW_MS = 2000;    // question shows alone before the answers appear
 const TIME = 10000;      // time to answer
@@ -50,8 +50,10 @@ function cleanQs(qs) {
   if (!Array.isArray(qs) || qs.length !== ROUNDS) return null;
   const out = [];
   for (const q of qs) {
-    if (!q || !str(q.q, 300) || !str(q.c, 120) || !Array.isArray(q.o) || q.o.length !== 4) return null;
-    if (!q.o.every((o) => str(o, 120)) || new Set(q.o).size !== 4 || !q.o.includes(q.c)) return null;
+    if (!q || !str(q.q, 300) || !str(q.c, 120) || !Array.isArray(q.o)) return null;
+    const tf = q.o.length === 2 && q.o[0] === "True" && q.o[1] === "False"; // true/false questions have two answers
+    if (!tf && q.o.length !== 4) return null;
+    if (!q.o.every((o) => str(o, 120)) || new Set(q.o).size !== q.o.length || !q.o.includes(q.c)) return null;
     const c = { q: q.q, c: q.c, o: q.o, l: [0, 1, 2, 3].includes(q.l) ? q.l : 1 };
     if (q.f != null) { if (!str(q.f, 16)) return null; c.f = q.f; }
     if (q.img != null) { if (!str(q.img, 80) || !/^[^\s<>"\\/?#]+$/.test(q.img)) return null; c.img = q.img; }
@@ -179,7 +181,7 @@ export default async (req) => {
   if (body.act === "answer") {
     if (!role || !m.start) return json({ error: "Not in this match" }, 403);
     const i = body.i, k = body.k;
-    if (!Number.isInteger(i) || i < 0 || i >= ROUNDS || !Number.isInteger(k) || k < -1 || k > 3) return json({ error: "Bad answer" }, 400);
+    if (!Number.isInteger(i) || i < 0 || i >= ROUNDS || !Number.isInteger(k) || k < -1 || k >= m.qs[i].o.length) return json({ error: "Bad answer" }, 400);
     const ans = await getAns(code);
     if (ans.h.some((x) => x.quit) || ans.g.some((x) => x.quit)) return json({ error: "Match over", now }, 409);
     const s = schedule(m.start, ans.h, ans.g, now);

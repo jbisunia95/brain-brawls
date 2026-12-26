@@ -2,7 +2,7 @@
 // Storage: Netlify Blobs (no extra service or account needed).
 import { getStore } from "@netlify/blobs";
 
-const SUBJECTS = ["math", "spelling", "grammar", "science", "history", "geography"];
+const SUBJECTS = ["general", "math", "spelling", "grammar", "science", "history", "geography", "sports"];
 const MAX_SCORE = 160;        // 6 rounds x 20 points + bonus round x 40
 const MIN_GAP_MS = 15_000;    // a real match can't finish faster than this
 const MAX_PER_HOUR = 40;      // per device
