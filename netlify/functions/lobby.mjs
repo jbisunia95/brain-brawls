@@ -9,7 +9,7 @@
 //   host/ID     the open lobby a player is hosting (so they only ever host one)
 import { getStore } from "@netlify/blobs";
 
-const SUBJECTS = ["general", "math", "spelling", "grammar", "science", "history", "geography", "sports"];
+const SUBJECTS = ["general", "ent", "math", "spelling", "grammar", "science", "history", "geography", "sports"];
 const ROUNDS = 7;
 const SHOW_MS = 2000;    // question shows alone before the answers appear
 const TIME = 10000;      // time to answer
@@ -86,7 +86,7 @@ export default async (req) => {
       const list = [];
       for (const [key, v] of cards) {
         if (!v || now - v.seen > JOIN_TTL || now - v.created > MAX_AGE) { await store.delete(key); continue; }
-        if (v.hostId !== id && now - v.seen <= LIST_TTL) list.push({ code: v.code, name: v.name, lv: v.lv, sub: v.sub, tname: v.tname, created: v.created });
+        if (v.hostId !== id && !v.private && now - v.seen <= LIST_TTL) list.push({ code: v.code, name: v.name, lv: v.lv, sub: v.sub, tname: v.tname, created: v.created });
       }
       list.sort((a, b) => b.created - a.created);
       return json({ now, lobbies: list.slice(0, 20) });
@@ -98,6 +98,7 @@ export default async (req) => {
     if (!m) return json({ now, status: "gone" });
     const role = m.host.id === id ? "h" : m.guest && m.guest.id === id ? "g" : null;
     if (!m.start) {
+      if (m.declined) return json({ now, status: "declined", code, role });
       const open = await store.get(`open/${code}`, { type: "json" });
       const stale = !open || now - open.seen > JOIN_TTL;
       return json({ now, status: stale ? "gone" : "open", code, role, host: m.host, sub: m.sub, topic: m.topic, tname: m.tname });
@@ -105,7 +106,9 @@ export default async (req) => {
     const ans = await getAns(code);
     const quit = ans.h.some((x) => x.quit) ? "h" : ans.g.some((x) => x.quit) ? "g" : null;
     const s = schedule(m.start, ans.h.filter((x) => !x.quit), ans.g.filter((x) => !x.quit), now);
+    const rm = s.done || quit ? await store.get(`rm/${code}`, { type: "json" }) : null;
     return json({
+      rematch: rm ? { code: rm.code, fromId: rm.fromId, fromName: rm.fromName, declined: !!rm.declined } : null,
       now, status: quit || s.done ? "done" : "live", quit, code, role, host: m.host, guest: m.guest,
       sub: m.sub, topic: m.topic, tname: m.tname, start: m.start,
       qs: role ? m.qs : undefined, ah: ans.h, ag: ans.g,
@@ -151,6 +154,7 @@ export default async (req) => {
 
   if (body.act === "join") {
     if (m.host.id === body.id) return json(m.start ? { ok: true, now } : { error: "That's your own lobby." }, m.start ? 200 : 409);
+    if (m.invite && m.invite !== body.id) return json({ error: "That rematch is for someone else.", code: "gone" }, 403);
     if (m.guest) return json(m.guest.id === body.id ? { ok: true, now } : { error: "Someone already joined that lobby.", code: "full" }, m.guest.id === body.id ? 200 : 409);
     const open = await store.get(`open/${code}`, { type: "json" });
     if (!open || now - open.seen > JOIN_TTL) return json({ error: "That lobby is gone.", code: "gone" }, 404);
@@ -168,8 +172,39 @@ export default async (req) => {
 
   const role = m.host.id === body.id ? "h" : m.guest && m.guest.id === body.id ? "g" : null;
 
+  // Rematch: either player of a finished match asks; the other gets a pop-up. `code` is the finished match.
+  if (body.act === "rematch") {
+    if (!role || !m.start) return json({ error: "Not in this match" }, 403);
+    const rm = await store.get(`rm/${code}`, { type: "json" });
+    if (rm && !rm.declined) return json(rm.fromId === body.id ? { ok: true, now, code: rm.code, waiting: true } : { ok: true, now, code: rm.code, join: true });
+    const qs = cleanQs(body.qs);
+    if (!qs) return json({ error: "Bad questions" }, 400);
+    const me = (await player(body.id)) || (role === "h" ? m.host : m.guest), other = role === "h" ? m.guest : m.host;
+    let c = "";
+    for (let k = 0; k < 20 && !c; k++) {
+      const t = Array.from({ length: 4 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join("");
+      if (!(await store.get(`m/${t}`))) c = t;
+    }
+    if (!c) return json({ error: "Busy. Try again." }, 503);
+    await store.setJSON(`m/${c}`, { code: c, host: me, guest: null, invite: other.id, rematchOf: code, sub: m.sub, topic: m.topic, tname: m.tname, qs, created: now, start: null });
+    await store.setJSON(`open/${c}`, { code: c, hostId: me.id, name: me.name, lv: me.lv, sub: m.sub, tname: m.tname, created: now, seen: now, private: true });
+    await store.setJSON(`rm/${code}`, { code: c, fromId: me.id, fromName: me.name, at: now });
+    return json({ ok: true, now, code: c, waiting: true });
+  }
+
+  if (body.act === "decline") { // the invited player says no; `code` is the finished match
+    const rm = await store.get(`rm/${code}`, { type: "json" });
+    if (role && rm && rm.fromId !== body.id && !rm.declined) {
+      await store.setJSON(`rm/${code}`, { ...rm, declined: true });
+      const nm = await store.get(`m/${rm.code}`, { type: "json" });
+      if (nm && !nm.start) { await store.setJSON(`m/${rm.code}`, { ...nm, declined: true }); await store.delete(`open/${rm.code}`); }
+    }
+    return json({ ok: true, now });
+  }
+
   if (body.act === "leave") {
     if (role === "h" && !m.start) {
+      if (m.rematchOf) { const rm = await store.get(`rm/${m.rematchOf}`, { type: "json" }); if (rm && rm.code === code) await store.setJSON(`rm/${m.rematchOf}`, { ...rm, declined: true }); }
       await Promise.all([store.delete(`open/${code}`), store.delete(`m/${code}`), store.delete(`host/${body.id}`)]);
     } else if (role && m.start) {
       const mine = (await store.get(`a/${code}/${role}`, { type: "json" })) || [];
