@@ -90,6 +90,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .ovl{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:30;display:flex;align-items:flex-end;animation:fade .2s both}
 .ovl.mid{align-items:center;justify-content:center;padding:16px}
 @keyframes fade{from{opacity:0}}
+.arena.twait{padding:10px 14px;gap:8px;justify-content:flex-start}.twh{display:flex;align-items:center;gap:10px;color:#fff;width:100%}.twh h2{margin:0}.twh .mmsub{text-align:left}
+.twait .tchips{margin:0;max-height:64px;overflow:auto;max-width:none;justify-content:flex-start;width:100%}
+.tchat{display:flex;flex-direction:column;gap:6px;width:100%;flex:1;min-height:0}
+.tcl{flex:1;min-height:120px;overflow:auto;background:#1b1b1b;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;color:#eee;font-size:15px;line-height:1.35}
+.tce{color:#888;margin:auto;font-weight:700}.cm{overflow-wrap:anywhere}.cm b{font-weight:900}.cm.me{background:rgba(255,216,77,.08);border-radius:8px;padding:0 4px}
+.blur{filter:blur(4px);user-select:none;-webkit-user-select:none;background:#555;border-radius:4px;padding:0 2px;color:#ddd}
+.tcf{display:flex;gap:8px}.tcf input{flex:1;min-width:0;min-height:46px;border-radius:12px;border:2px solid #444;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:700;padding:0 12px}
+.tcf .sbtn{width:52px;min-height:46px;padding:0;display:grid;place-items:center;flex:none}.tcf .sbtn svg{width:22px;height:22px}
+.tcn{margin:0;color:#888;font-size:12px;font-weight:700;text-align:center}
+.tcb{margin-left:auto}.tcb i{font-style:normal;background:var(--coral);color:#fff;border-radius:10px;padding:0 6px;font-size:12px}.tcb i:empty{display:none}
+.tsheet{height:min(80vh,560px);display:flex;flex-direction:column}.tsh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.tsh h3{margin:0;font-family:"Lilita One";font-weight:400;font-size:22px}.tsh .sbtn{width:44px;min-height:40px;padding:0}
+.tsheet .tcl{background:#f1f1f1;color:var(--ink)}.tsheet .tce{color:#999}
+
 .hb4 .hbtn{min-height:42px;margin-bottom:8px;font-size:17px;padding:6px 12px}.hb4 .hbtn:last-child{margin-bottom:0}
 .b5{left:50%;margin-left:-19px;top:-18px}
 .tn{gap:6px}.ttop{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px}.tcup svg{width:84px;height:84px}.tcup.sm svg{width:56px;height:56px}
@@ -301,7 +314,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
   <nav class="tabbar" id="tabs" aria-label="Main">
     <button class="tb" data-tab="home"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2.5 11h2.7v9.5h5.3v-6h3v6h5.3V11h2.7z"/></svg>Home</button>
     <button class="tb" data-tab="topics"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Topics</button>
-    <button class="tb go" data-tab="quick" aria-label="Quick match"><span class="bolt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6z"/></svg></span></button>
+    <button class="tb go" data-tab="quick" aria-label="Quick match"><span class="bolt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 0 0-5.5-1.6A3 3 0 0 0 4 7.6a3.2 3.2 0 0 0 .6 5.5A3.2 3.2 0 0 0 8 18.7 3 3 0 0 0 12 20z"/><path d="M12 5a3 3 0 0 1 5.5-1.6A3 3 0 0 1 20 7.6a3.2 3.2 0 0 1-.6 5.5 3.2 3.2 0 0 1-3.4 5.6A3 3 0 0 1 12 20z"/><path d="M12 5v15M7.6 9.8c1.3 0 2.2.9 2.2 2.2M16.4 9.8c-1.3 0-2.2.9-2.2 2.2"/></svg></span></button>
     <button class="tb" data-tab="ranks"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4zm0 4H5v1a3 3 0 0 0 2 2.8zm10 0v3.8A3 3 0 0 0 19 8V7z"/></svg>Rankings</button>
     <button class="tb" data-tab="profile"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c.6-4.6 4.2-7 8.5-7s7.9 2.4 8.5 7z"/></svg>Profile</button>
   </nav>
@@ -327,8 +340,8 @@ const LVD=['Warm up','Solid knowledge','Tough stuff','Only the best'];
    (one file per subject) and load the first time someone opens or plays that subject.
    Lines: level|question|right answer|wrong|wrong|wrong. Word-list topics (flag 1): level|right spelling|wrong|wrong|wrong.
    True/false topics (flag 2): level|statement|True or False. */
-const QV='20261227e';
-const TOPICS={"general":[["gk","General Knowledge",0,51],["pub","Pub Quiz",0,52],["hard","Hard Trivia",0,50],["tf","True or False",2,51],["chess","Chess",0,52],["nonsense","Nonsense",0,50],["absurd","Absolute Nonsense",0,50]],"ent":[["tv","TV Shows",0,52],["movies","Movies",0,52],["music","Music",0,52],["games","Video Games",0,52],["cartoons","Cartoons & Animation",0,52],["celebs","Celebrities & Pop Culture",0,52],["friends","Friends",0,52],["friendsq","Friends Quotes",0,50]],"math":[["addsub","Add & Subtract"],["muldiv","Multiply & Divide"],["frac","Fractions & Percents"],["shapes","Shapes & Geometry"],["seq","Sequences & Patterns"],["alg","Algebra"],["money","Money & Time"],["roman","Roman Numerals"],["round","Rounding & Place Value"],["pow","Powers & Roots"]],"spelling":[["every","Everyday Words",1,120],["tricky","Tricky Words",1,118],["silent","Silent Letters & Doubles",1,118],["homo","Homophones",0,122],["plurals","Plurals & Endings",0,123],["compound","Compound Words",0,102],["affixes","Prefixes & Suffixes",0,105],["foodwords","Animal & Food Words",1,104]],"grammar":[["pos","Parts of Speech",0,116],["punc","Punctuation",0,116],["verbs","Verbs & Agreement",0,118],["confused","Commonly Confused Words",0,118],["sent","Sentence Structure",0,117],["meanings","Word Meanings",0,120],["caps","Capitalization",0,104],["idioms","Idioms & Expressions",0,102],["figures","Figures of Speech",0,104]],"science":[["life","Life Science",0,116],["space","Earth & Space",0,115],["chem","Chemistry",0,118],["phys","Physics",0,117],["body","Human Body",0,116],["weather","Weather & Environment",0,121],["animals","Animal Kingdom",0,105],["dinos","Dinosaurs & Fossils",0,104],["ocean","Oceans & Sea Life",0,106]],"history":[["us","U.S. History",0,117],["ancient","Ancient World",0,114],["medieval","Medieval & Empires",0,115],["modern","Modern World",0,113],["inventors","Explorers & Inventors",0,112],["presidents","U.S. Presidents",0,123],["ww2","World War II",0,104],["women","Women in History",0,106],["sports","Sports History",0,105]],"geography":[["flags","Flags",0,0],["capitals","World Capitals",0,116],["states","U.S. States",0,114],["physical","Physical Geography",0,115],["countries","Countries & Continents",0,117],["landmarks","Famous Landmarks",0,114],["cities","World Cities",0,126],["islands","Islands of the World",0,106],["languages","Languages Around the World",0,105],["food","Food Around the World",0,106]],"sports":[["soccer","Football (Soccer)",0,52],["epl","Premier League",0,52],["worldcup","FIFA World Cup",0,52],["ucl","Champions League",0,52],["nba","NBA",0,52],["nfl","NFL",0,52],["nhl","NHL",0,52],["mlb","MLB",0,52]]};
+const QV='20261230a';
+const TOPICS={"general":[["gk","General Knowledge",0,102],["pub","Pub Quiz",0,103],["hard","Hard Trivia",0,102],["tf","True or False",2,103],["chess","Chess",0,105],["nonsense","Nonsense",0,100],["absurd","Absolute Nonsense",0,102]],"ent":[["tv","TV Shows",0,103],["movies","Movies",0,104],["music","Music",0,103],["games","Video Games",0,104],["cartoons","Cartoons & Animation",0,104],["celebs","Celebrities & Pop Culture",0,104],["friends","Friends",0,104],["friendsq","Friends Quotes",0,71]],"math":[["addsub","Add & Subtract"],["muldiv","Multiply & Divide"],["frac","Fractions & Percents"],["shapes","Shapes & Geometry"],["seq","Sequences & Patterns"],["alg","Algebra"],["money","Money & Time"],["roman","Roman Numerals"],["round","Rounding & Place Value"],["pow","Powers & Roots"]],"spelling":[["every","Everyday Words",1,170],["tricky","Tricky Words",1,169],["silent","Silent Letters & Doubles",1,169],["homo","Homophones",0,177],["plurals","Plurals & Endings",0,173],["compound","Compound Words",0,153],["affixes","Prefixes & Suffixes",0,157],["foodwords","Animal & Food Words",1,154]],"grammar":[["pos","Parts of Speech",0,167],["punc","Punctuation",0,166],["verbs","Verbs & Agreement",0,170],["confused","Commonly Confused Words",0,170],["sent","Sentence Structure",0,167],["meanings","Word Meanings",0,172],["caps","Capitalization",0,155],["idioms","Idioms & Expressions",0,154],["figures","Figures of Speech",0,156]],"science":[["life","Life Science",0,166],["space","Earth & Space",0,167],["chem","Chemistry",0,168],["phys","Physics",0,172],["body","Human Body",0,167],["weather","Weather & Environment",0,176],["animals","Animal Kingdom",0,155],["dinos","Dinosaurs & Fossils",0,154],["ocean","Oceans & Sea Life",0,156]],"history":[["us","U.S. History",0,167],["ancient","Ancient World",0,168],["medieval","Medieval & Empires",0,173],["modern","Modern World",0,168],["inventors","Explorers & Inventors",0,163],["presidents","U.S. Presidents",0,174],["ww2","World War II",0,161],["women","Women in History",0,161],["sports","Sports History",0,158]],"geography":[["flags","Flags",0,0],["capitals","World Capitals",0,170],["states","U.S. States",0,165],["physical","Physical Geography",0,165],["countries","Countries & Continents",0,167],["landmarks","Famous Landmarks",0,166],["cities","World Cities",0,181],["islands","Islands of the World",0,158],["languages","Languages Around the World",0,156],["food","Food Around the World",0,157]],"sports":[["soccer","Football (Soccer)",0,103],["epl","Premier League",0,104],["worldcup","FIFA World Cup",0,104],["ucl","Champions League",0,102],["nba","NBA",0,104],["nfl","NFL",0,104],["nhl","NHL",0,104],["mlb","MLB",0,104]]};
 const flagOf=c=>String.fromCodePoint(...[...c].map(ch=>127397+ch.charCodeAt(0)));
 const CDATA=[[0,"United States","US"],[0,"Canada","CA"],[0,"Mexico","MX"],[0,"Brazil","BR"],[0,"United Kingdom","GB"],[0,"France","FR"],[0,"Germany","DE"],[0,"Italy","IT"],[0,"Spain","ES"],[0,"China","CN"],[0,"Japan","JP"],[0,"India","IN"],[0,"Australia","AU"],[0,"Russia","RU"],[0,"Egypt","EG"],[0,"South Korea","KR"],[1,"Argentina","AR"],[1,"Ireland","IE"],[1,"Greece","GR"],[1,"Portugal","PT"],[1,"Netherlands","NL"],[1,"Sweden","SE"],[1,"Norway","NO"],[1,"Switzerland","CH"],[1,"Turkey","TR"],[1,"Nigeria","NG"],[1,"Kenya","KE"],[1,"Jamaica","JM"],[1,"Cuba","CU"],[1,"Peru","PE"],[1,"Colombia","CO"],[1,"Chile","CL"],[1,"New Zealand","NZ"],[1,"Thailand","TH"],[1,"Vietnam","VN"],[1,"Philippines","PH"],[1,"Pakistan","PK"],[1,"Saudi Arabia","SA"],[1,"Poland","PL"],[1,"Ukraine","UA"],[2,"Austria","AT"],[2,"Belgium","BE"],[2,"Denmark","DK"],[2,"Finland","FI"],[2,"Iceland","IS"],[2,"Czechia","CZ"],[2,"Hungary","HU"],[2,"Romania","RO"],[2,"Morocco","MA"],[2,"Ethiopia","ET"],[2,"Ghana","GH"],[2,"Iran","IR"],[2,"Iraq","IQ"],[2,"Bangladesh","BD"],[2,"Malaysia","MY"],[2,"Venezuela","VE"],[2,"Ecuador","EC"],[2,"Croatia","HR"],[2,"Singapore","SG"],[2,"United Arab Emirates","AE"],[3,"Kazakhstan","KZ"],[3,"Mongolia","MN"],[3,"Nepal","NP"],[3,"Bhutan","BT"],[3,"Myanmar","MM"],[3,"Laos","LA"],[3,"Cambodia","KH"],[3,"Sri Lanka","LK"],[3,"Paraguay","PY"],[3,"Uruguay","UY"],[3,"Tanzania","TZ"],[3,"Senegal","SN"],[3,"Madagascar","MG"],[3,"Estonia","EE"],[3,"Latvia","LV"],[3,"Lithuania","LT"],[3,"Slovakia","SK"],[3,"Slovenia","SI"],[3,"Georgia","GE"],[3,"Armenia","AM"],[3,"Jordan","JO"],[3,"Qatar","QA"],[3,"Fiji","FJ"],[3,"Uzbekistan","UZ"],[1,"Haiti","HT"],[1,"Dominican Republic","DO"],[1,"Panama","PA"],[1,"Costa Rica","CR"],[1,"Bahamas","BS"],[2,"Guatemala","GT"],[2,"Honduras","HN"],[2,"Bolivia","BO"],[2,"Algeria","DZ"],[2,"Tunisia","TN"],[2,"Serbia","RS"],[2,"Bulgaria","BG"],[2,"Luxembourg","LU"],[3,"Albania","AL"],[3,"Botswana","BW"],[3,"Namibia","NA"],[3,"Zambia","ZM"],[3,"Rwanda","RW"],[3,"Oman","OM"],[3,"Kyrgyzstan","KG"],[3,"Brunei","BN"],[0,"Indonesia","ID"],[0,"South Africa","ZA"],[0,"Israel","IL"],[0,"North Korea","KP"],[0,"Lebanon","LB"],[0,"Cyprus","CY"],[1,"Uganda","UG"],[1,"Zimbabwe","ZW"],[1,"Cameroon","CM"],[1,"Côte d'Ivoire","CI"],[1,"Mali","ML"],[1,"Malta","MT"],[1,"Monaco","MC"],[1,"Belarus","BY"],[1,"Bosnia and Herzegovina","BA"],[1,"El Salvador","SV"],[1,"Nicaragua","NI"],[1,"Syria","SY"],[1,"Kuwait","KW"],[1,"Afghanistan","AF"],[2,"Angola","AO"],[2,"Mozambique","MZ"],[2,"Sudan","SD"],[2,"Somalia","SO"],[2,"Libya","LY"],[2,"Liberia","LR"],[2,"Sierra Leone","SL"],[2,"Guyana","GY"],[2,"Suriname","SR"],[2,"Trinidad and Tobago","TT"],[2,"Barbados","BB"],[2,"Azerbaijan","AZ"],[2,"Moldova","MD"],[2,"Montenegro","ME"],[2,"North Macedonia","MK"],[2,"Bahrain","BH"],[2,"Yemen","YE"],[2,"Papua New Guinea","PG"],[3,"Eswatini","SZ"],[3,"Lesotho","LS"],[3,"Eritrea","ER"],[3,"Djibouti","DJ"],[3,"Malawi","MW"],[3,"Mauritius","MU"],[3,"Seychelles","SC"],[3,"Maldives","MV"],[3,"Samoa","WS"],[3,"Tonga","TO"],[3,"Tajikistan","TJ"],[3,"Turkmenistan","TM"]].map(([l,n,c])=>({l,n,f:flagOf(c)}));
 function cNear(lv,ok){return shuf(CDATA.filter(ok)).sort((a,b)=>Math.abs(a.l-lv)-Math.abs(b.l-lv))}
@@ -709,8 +722,8 @@ V.lobby=function(a){const[s0,t0]=String(a||'').split('|'),sid=SUBOF(s0)?s0:SUBJ[
    if(!/^[A-Z0-9]{4}$/.test(c)){msg($('#lbM'),'Codes are 4 letters or numbers.','err');return}needName(()=>joinLobby(c))};
   listLoop()}}};
 
-function listLoop(){const my=rid;
- const run=async()=>{if(my!==rid||!$('#lbL'))return;let d=null;try{d=await lreq('list=1&id='+encodeURIComponent(P.id))}catch(e){}
+function listLoop(){const my=rid,until=Date.now()+600000;
+ const run=async()=>{if(my!==rid||!$('#lbL'))return;if(Date.now()>until){$('#lbL').insertAdjacentHTML('beforeend','<p class="empty">Paused to save data. Reopen Lobbies to refresh.</p>');return}if(document.hidden){setTimeout(run,3000);return}let d=null;try{d=await lreq('list=1&id='+encodeURIComponent(P.id))}catch(e){}
   const box=$('#lbL');if(my!==rid||!box)return;
   if(!d||!d._ok||!Array.isArray(d.lobbies)){box.innerHTML='<p class="empty">Lobbies run on the live site, brainbrawls.net. This preview can’t reach them.</p>';return}
   box.innerHTML=d.lobbies.length?d.lobbies.map(l=>{const s=SUBOF(l.sub);return`<button class="rowc" data-act="ljoin" data-a="${esc(l.code)}">${s?tileOf(s,44):''}<div class="tx"><b>${esc(l.name)}</b><small>${esc(l.tname)} · Level ${Number(l.lv)}</small></div><span class="ljn">Join</span></button>`}).join('')
@@ -743,8 +756,8 @@ async function requestRematch(m){const sid=m.sub.id;
  if(!d._ok){toast(d.error||'Could not send a rematch.');return}
  if(d.join){joinLobby(d.code);return}
  waitRoom(d.code,sid,m.topic,{opp:m.opp})}
-function rematchWatch(m){const my=rid;let shown='';
- const poll=async()=>{if(my!==rid)return;let d=null;try{d=await lreq(stQ(m.code))}catch(e){}
+function rematchWatch(m){const my=rid,until=Date.now()+180000;let shown='';
+ const poll=async()=>{if(my!==rid||Date.now()>until)return;if(document.hidden){setTimeout(poll,2000);return}let d=null;try{d=await lreq(stQ(m.code))}catch(e){}
   if(my!==rid)return;const rm=d&&d.rematch;
   if(rm&&rm.fromId!==P.id&&!rm.declined&&shown!==rm.code){shown=rm.code;rematchAsk(m,rm)}
   if(rm&&rm.declined&&shown===rm.code&&$('#rmS')){closeLayer();toast(m.opp.name+' canceled the rematch')}
@@ -758,7 +771,7 @@ function rematchAsk(m,rm){
  layer.onclick=null;
  $('#rmY').onclick=()=>{closeLayer();joinLobby(rm.code)};
  $('#rmN').onclick=()=>{closeLayer();lreq('',{act:'decline',code:m.code}).catch(()=>{});toast('Rematch declined')}}
-function waitRoom(code,sid,tid,opt){stopMatch();const my=rid,tn=topicName(SUBOF(sid),tid),re=opt&&opt.opp;closeLayer();app.classList.add('full');
+function waitRoom(code,sid,tid,opt){stopMatch();const my=rid,tn=topicName(SUBOF(sid),tid),re=opt&&opt.opp,until=Date.now()+(re?180000:600000);closeLayer();app.classList.add('full');
  const site=location.protocol.startsWith('http')&&!location.hostname.includes('claude')?location.origin:'https://brainbrawls.net',link=site+'/?join='+code;
  view.innerHTML=re?`<div class="arena"><div class="mm"><h2>Rematch requested</h2><p class="mmsub">${esc(tn)} · Waiting for ${esc(re.name)} to accept</p>
   <div class="vs">${avatar(P.name,96,'border:5px solid var(--you)')}<div class="vsb">${bolt24()}</div><div class="pulse">${avatar(re.name,96,'border:5px solid var(--them)')}</div></div>
@@ -775,11 +788,12 @@ function waitRoom(code,sid,tid,opt){stopMatch();const my=rid,tn=topicName(SUBOF(
   if(navigator.share)navigator.share({text}).catch(err=>{if(err&&err.name!=='AbortError')copy()});else copy()};
  $('#lCancel').onclick=()=>{lreq('',{act:'leave',code}).catch(()=>{});render()};
  let beat=Date.now();
- const poll=async()=>{if(my!==rid)return;let d=null;try{d=await lreq(stQ(code))}catch(e){}
+ const poll=async()=>{if(my!==rid)return;if(document.hidden&&Date.now()<until){if(Date.now()-beat>6000){beat=Date.now();lreq('',{act:'beat',code}).catch(()=>{})}setTimeout(poll,1500);return}let d=null;try{d=await lreq(stQ(code))}catch(e){}
   if(my!==rid)return;
   if(d&&d.status==='declined'){toast(re?re.name+' declined the rematch':'That lobby closed');render();return}
   if(d&&d.status==='gone'){toast(re?'The rematch request expired':'That lobby closed');render();return}
   if(d&&d.start&&d.qs){liveMatch(code,'h',d);return}
+  if(Date.now()>until){lreq('',{act:'leave',code}).catch(()=>{});toast(re?re.name+" didn't answer the rematch":'No one joined, so the lobby closed');render();return}
   if(Date.now()-beat>6000){beat=Date.now();lreq('',{act:'beat',code}).catch(()=>{})}
   setTimeout(poll,1500)};
  setTimeout(poll,1000)}
@@ -894,10 +908,27 @@ async function tourneyHome(sid,topic){stopMatch();const my=rid,s=SUBOF(sid),tn=t
   tourneyRun(sid,topic,d.tid)}}
 
 function tourneyRun(sid,topic,tid){stopMatch();const my=rid,s=SUBOF(sid),tn=topicName(s,topic);closeLayer();app.classList.add('full');
- let D=null,sig='',tab=null,busy=false;
+ let D=null,sig='',tab=null,busy=false;const CH=[];let lastK='',seen=0;
  const leave=()=>{if(D&&D.status==='waiting')treq('',{act:'leave',tid}).catch(()=>{});render()};
- const poll=async()=>{if(my!==rid||busy)return;let d=null;try{d=await treq('tid='+encodeURIComponent(tid)+'&id='+encodeURIComponent(P.id))}catch(e){}
-  if(my!==rid)return;if(d&&d._ok){D=d;draw()}
+ const fetchState=async()=>{let d=null;try{d=await treq('tid='+encodeURIComponent(tid)+'&id='+encodeURIComponent(P.id)+'&since='+encodeURIComponent(lastK))}catch(e){}
+  if(my!==rid||!d||!d._ok)return;D=d;
+  if(Array.isArray(d.chat)&&d.chat.length){for(const m of d.chat)if(!CH.some(x=>x.k===m.k))CH.push(m);CH.sort((a,b)=>a.k<b.k?-1:1);CH.splice(0,Math.max(0,CH.length-80));lastK=CH[CH.length-1].k;paintChat()}
+  if(!busy)draw()};
+ function chatHTML(){return`<div class="tchat"><div class="tcl" id="tcl" aria-live="polite"><p class="tce">No messages yet. Say hi!</p></div>
+  <form class="tcf" id="tcf"><input id="tci" maxlength="140" placeholder="Message the other players…" autocomplete="off" enterkeyhint="send" aria-label="Chat message"><button class="sbtn pri" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21.5 12 3 3.5l.02 6.6L15 12 3.02 13.9z"/></svg></button></form>
+  <p class="tcn">Swear words are blurred automatically</p></div>`}
+ function bindChat(){const f=$('#tcf');if(!f)return;paintChat();
+  f.onsubmit=async e=>{e.preventDefault();const i=$('#tci'),text=i.value.trim();if(!text)return;i.value='';
+   const d=await treq('',{act:'chat',tid,text}).catch(()=>null);if(!d||!d._ok){toast((d&&d.error)||"Message didn't send");i.value=text;return}fetchState()}}
+ const blurTxt=n=>'#@$%&*!?'.repeat(2).slice(0,n);
+ function paintChat(){const box=$('#tcl');if(box&&CH.length){const near=box.scrollHeight-box.scrollTop-box.clientHeight<60;
+   box.innerHTML=CH.map(m=>`<div class="cm${m.id===P.id?' me':''}"><b style="color:${m.id===P.id?'var(--gold)':hue(m.n)}">${esc(m.n)}</b> ${m.s.map(x=>x.x?`<span class="blur" title="Hidden word" aria-label="hidden word">${blurTxt(x.x)}</span>`:esc(x.t||'')).join('')}</div>`).join('');
+   if(near||!box.dataset.init){box.scrollTop=box.scrollHeight;box.dataset.init=1}}
+  const btn=$('#tChat');if(btn){const un=CH.length-seen;btn.querySelector('i').textContent=un>0&&!$('#tcl')?un:'';}
+  if($('#tcl'))seen=CH.length}
+ function openChat(){layer.innerHTML=`<div class="ovl"><div class="sheet tsheet" role="dialog" aria-modal="true" aria-label="Tournament chat"><div class="tsh"><h3>Tournament chat</h3><button class="sbtn" data-close aria-label="Close chat">✕</button></div>${chatHTML()}</div></div>`;
+  layer.onclick=e=>{if(e.target.classList.contains('ovl')||e.target.closest('[data-close]'))closeLayer()};bindChat();seen=CH.length;paintChat()}
+ const poll=async()=>{if(my!==rid||busy)return;if(document.hidden){setTimeout(poll,2500);return}await fetchState();if(my!==rid)return;if(D&&D.status==='done')return;
   const soon=D&&D.match&&!D.match.done&&snow()>D.match.start-15000;setTimeout(poll,soon?1000:D&&D.status==='done'?6000:2500)};
  const tick=setInterval(()=>{if(my!==rid){clearInterval(tick);return}if(!D)return;const e=$('#tCd');if(e){const at=D.status==='waiting'?D.slot:(D.roundStart&&snow()<D.roundStart?D.roundStart:D.nextAt);e.textContent=at?mmss(at-snow()):''}
   if(D.match&&!D.match.done&&!busy&&snow()>=D.match.start-6000&&!(TPLAYED[tid]||{})[D.match.r])startTMatch()},250);
@@ -913,14 +944,13 @@ function tourneyRun(sid,topic,tid){stopMatch();const my=rid,s=SUBOF(sid),tn=topi
   return`<div class="tm">${p(x.a,x.sa,x.w==null?null:x.w===0)}${p(x.b,x.sb,x.w==null?null:x.w===1)}</div>`}
  function draw(){const d=D;
   if(d.status==='gone'){toast('That tournament was canceled');render();return}
-  if(d.status==='waiting'){const ns='w'+d.players.map(p=>p.name).join(',');if(sig===ns)return;sig=ns;
-   view.innerHTML=`<div class="arena"><div class="mm tn"><div class="ttop"><button class="quit" id="tX">✕ Leave</button></div>
-    <div class="tcup">${trophy64}</div><h2>You're in!</h2><p class="mmsub">${esc(tn)} · Tournament</p>
-    <div class="tclock"><b id="tCd"></b><small>until it starts</small></div>
-    <p class="lwait">${d.players.length}/16 players · ${16-d.players.length} CPU spot${16-d.players.length===1?'':'s'} left to fill</p>
-    <div class="tchips">${d.players.map(p=>`<span class="${p.me?'me':''}">${avatar(p.name,22)}${esc(p.name)}</span>`).join('')}</div>
-    <p class="lwait">Stay on this screen. Your first match starts automatically.</p></div></div>`;
-   $('#tX').onclick=leave;return}
+  if(d.status==='waiting'){
+   if(!$('#twait')){sig='';view.innerHTML=`<div class="arena twait" id="twait"><div class="ttop"><button class="quit" id="tX">✕ Leave</button><span class="crumb">${esc(tn)}</span></div>
+    <div class="twh"><div class="tcup sm">${trophy64}</div><div><h2>You're in!</h2><p class="mmsub">Starts in <b id="tCd"></b> · first match starts automatically</p></div></div>
+    <p class="lwait" id="tPn"></p><div class="tchips" id="tPl"></div>${chatHTML()}</div>`;$('#tX').onclick=leave;bindChat()}
+   const ns='w'+d.players.map(p=>p.name).join(',');if(sig===ns)return;sig=ns;
+   $('#tPn').textContent=`${d.players.length}/16 players · ${16-d.players.length} CPU spot${16-d.players.length===1?'':'s'} left to fill`;
+   $('#tPl').innerHTML=d.players.map(p=>`<span class="${p.me?'me':''}">${avatar(p.name,22)}${esc(p.name)}</span>`).join('');return}
   const cur=Math.max(0,Math.min(3,d.round)),done=d.status==='done';if(tab==null||(!done&&tab<cur))tab=done?3:cur;
   const champ=d.champion,meChamp=champ&&champ.me;
   if(done&&meChamp)tourneyChamp(tid,sid,topic,tn);
@@ -932,12 +962,12 @@ function tourneyRun(sid,topic,tid){stopMatch();const my=rid,s=SUBOF(sid),tn=topi
    :`Out in the ${RNAMES[d.out!=null?d.out:cur]} · next round in <b id="tCd"></b>`;
   const ns=JSON.stringify([head,tab,d.rounds,d.alive,d.match&&d.match.done]);if(ns===sig)return;sig=ns;
   const ms=d.rounds[tab]||[];
-  view.innerHTML=`<div class="arena tb"><div class="ttop"><button class="quit" id="tX">✕ ${done||!d.alive?'Close':'Leave'}</button><span class="crumb">${esc(tn)}</span></div>
+  view.innerHTML=`<div class="arena tb"><div class="ttop"><button class="quit" id="tX">✕ ${done||!d.alive?'Close':'Leave'}</button><span class="crumb">${esc(tn)}</span>${d.joined?'<button class="quit tcb" id="tChat">Chat <i></i></button>':''}</div>
    <div class="thead">${done&&meChamp?`<div class="tcup sm">${trophy64}</div>`:''}<h2>${head}</h2><p class="mmsub">${sub}</p></div>
    <div class="seg ttabs" role="tablist">${RNAMES.map((n,i)=>`<button data-t="${i}" aria-pressed="${i===tab}"${d.rounds[i]?'':' disabled'}>${['R16','QF','SF','Final'][i]}</button>`).join('')}</div>
    <div class="tlist">${ms.length?ms.map(x=>row(x,tab)).join(''):'<p class="lwait">Not decided yet</p>'}</div>
    ${done&&meChamp?'<p class="lwait">The Tournament Champion badge is on your profile</p>':''}</div>`;
-  $('#tX').onclick=leave;
+  $('#tX').onclick=leave;if($('#tChat')){$('#tChat').onclick=openChat;paintChat()}
   document.querySelectorAll('.ttabs button').forEach(b=>b.onclick=()=>{tab=+b.dataset.t;sig='';draw()})}
  view.innerHTML=`<div class="arena"><div class="mm tn"><p class="mmsub">Loading tournament…</p></div></div>`;
  poll()}
